@@ -59,9 +59,16 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+Nous avons réalisé notre plan pour pouvoir procéder à la création de nos dossiers, fichiers et classes.
+Nous avons également effectué nos diagrammes UML pour nos classes. Nous avons coder les classes Enum. Et commencer à reflechir sur la création du plateau de jeu.
+
 ### Difficultés rencontrées
 
+Nous rencontrons des difficultés sur la modélisation du plateau de jeu.
+
 ### Objectifs pour la semaine
+
+L'objectif Semaine 2 serait de commencer le code de Board.
 
 ## Semaine 2
 

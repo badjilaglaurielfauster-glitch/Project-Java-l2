@@ -64,7 +64,7 @@ Nous avons également effectué nos diagrammes UML pour nos classes. Nous avons 
 
 ### Difficultés rencontrées
 
-Nous rencontrons des difficultés sur la modélisation du plateau de jeu.
+Nous rencontrons des difficultés sur la modélisation du plateau de jeu. Probleme de pourcentage de l'occupation de la mer et la dispositiojn des îles.
 
 ### Objectifs pour la semaine
 

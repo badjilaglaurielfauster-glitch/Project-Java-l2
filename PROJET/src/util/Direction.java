@@ -4,11 +4,11 @@ public enum Direction {
 
         E(1, 0),    // East (right)
         N(0, -1),   // North (up)
-        O(-1, 0),   // West (left)
+        W(-1, 0),   // West (left)
         S(0, 1),    // South (down)
-        NO(-1, -1), // Northwest (up-left)
+        NW(-1, -1), // Northwest (up-left)
         NE(1, -1),  // Northeast (up-right)
-        SO(-1, 1),  // Southwest (down-left)
+        SW(-1, 1),  // Southwest (down-left)
         SE(1, 1);   // Southeast (down-right)
         
     

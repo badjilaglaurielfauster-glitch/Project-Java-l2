@@ -8,7 +8,7 @@ N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du proje
 
 # Equipe
 
--HUSSAIN Awshan
+- HUSSAIN Awshan
 - DEVROUX Arthur
 - BARRY Thierno Mamoudou
 - BADJILA WANDJA LEGARA Glauriel Fosther 

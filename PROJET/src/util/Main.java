@@ -5,6 +5,9 @@ public class Main {
         
         Board res = new Board(8, 8);
         res.display();
+        res.trucBoard();
+        res.display();
+        
     }
     
 }

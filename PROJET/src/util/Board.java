@@ -2,6 +2,7 @@ package util;
 
 
 import java.util.*;
+import java.util.Random;
 
 
 public class Board {
@@ -22,8 +23,6 @@ public class Board {
         this.columns = columns;
         this.grid = new Tiles[rows][columns];
         this.alea = new Random();
-        this.trucBoard();
-
     }
 
 
@@ -33,6 +32,39 @@ public void trucBoard() {
     int totalTiles = rows * columns;
     int seaTilesNeeded = (2 * totalTiles) / 3;
     int seaTilesPlaced = 0;
+    
+    while (seaTilesNeeded>=seaTilesPlaced) {
+        int y = this.alea.nextInt(this.columns);
+        int x = this.alea.nextInt(this.rows);
+        if (this.grid[y][x] == null){
+            this.grid[y][x] = Tiles.SEA;
+            seaTilesPlaced++;
+        }
+
+    }
+
+    for (int i =0;i<this.rows;i++){
+        for (int j = 0;j<this.columns;j++){
+            
+            boolean trouve = false;
+            Direction directions = Direction.values();
+            int elem = 0;
+            while (!trouve && elem<4)
+                
+                
+                try {
+                    if (this.grid[directions[elem].getDirX()][directions[elem].getDirY()] != ){
+
+
+                    }
+
+                }
+                catch(IndexOutOfBoundsException e){           
+                }
+                
+            
+        }
+    }
 
 }
 
@@ -80,19 +112,22 @@ public Tiles getTiles(){
         for(int i=0;i<this.grid.length;i++){
             for (int j=0;j<this.grid[i].length;j++){
                 if(this.grid[i][j] == Tiles.SEA){
-                    System.out.print("_ ");
+                    System.out.print(Tiles.SEA.getTiles());
                 }
                 else if(this.grid[i][j] == Tiles.PASTURE){
-                    System.out.print("P ");
+                    System.out.print(Tiles.PASTURE.getTiles());
                 }
                 else if (this.grid[i][j] == Tiles.MOUTAIN){
-                    System.out.print("M ");
+                    System.out.print(Tiles.MOUTAIN.getTiles());
                 }
                 else if(this.grid[i][j] == Tiles.FOREST){
-                    System.out.print("Fo ");
+                    System.out.print(Tiles.FOREST.getTiles());
+                }
+                else if(this.grid[i][j] == Tiles.FIELD){
+                    System.out.print(Tiles.FIELD.getTiles());
                 }
                 else {
-                    System.out.print("Fi ");
+                    System.out.print("N");
                 }
 
             }

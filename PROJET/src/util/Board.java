@@ -42,28 +42,23 @@ public void trucBoard() {
         }
 
     }
+    this.display();
 
     for (int i =0;i<this.rows;i++){
         for (int j = 0;j<this.columns;j++){
+            if (this.grid[i][j] != Tiles.SEA){
+
             
-            boolean trouve = false;
-            Direction directions = Direction.values();
-            int elem = 0;
-            while (!trouve && elem<4)
-                
-                
-                try {
-                    if (this.grid[directions[elem].getDirX()][directions[elem].getDirY()] != ){
-
-
-                    }
-
-                }
-                catch(IndexOutOfBoundsException e){           
-                }
-                
+            if (isValidTile(i, j)){
+                this.grid[i][j] = Tiles.getRandomTerrestrialTile();
+            }
+            else{
+                this.grid[i][j] = Tiles.SEA;
+            }
+            
             
         }
+    }
     }
 
 }

@@ -5,11 +5,8 @@ public enum Direction {
         E(1, 0),    // East (right)
         N(0, -1),   // North (up)
         W(-1, 0),   // West (left)
-        S(0, 1),    // South (down)
-        NW(-1, -1), // Northwest (up-left)
-        NE(1, -1),  // Northeast (up-right)
-        SW(-1, 1),  // Southwest (down-left)
-        SE(1, 1);   // Southeast (down-right)
+        S(0, 1);   // South (down)
+           
         
     
         private  int dx ;

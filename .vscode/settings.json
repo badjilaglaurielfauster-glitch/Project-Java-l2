@@ -1,0 +1,8 @@
+{
+    "java.project.sourcePaths": [
+        "PROJET\\src",
+        "PROJET\\test"
+    ],
+    "java.project.referencedLibraries": [],
+    "java.project.outputPath": "PROJET\\classes"
+}

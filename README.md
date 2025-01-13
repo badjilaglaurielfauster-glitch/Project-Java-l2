@@ -74,9 +74,15 @@ L'objectif Semaine 2 serait de commencer le code de Board.
 
 ### Ce qui a été réalisé
 
+Nous avons avancé sur notre classe Board, nous avons fini les classes et les tests des classes direction et tiles dont nous avons besoin pour la classe board. Mais aussi la classe Ressources et ses tests qui nous sont demandés pour le premier livrable. Les diagrammes UML sont mis au propre sur StarUML au fur et à mesure.
+
 ### Difficultés rencontrées
 
+Nous rencontrons encore des difficultés sur le board au niveau de la fonction principale qui gère la création aléatoire du tableau.
+
 ### Objectifs pour la semaine
+
+Finir sur la classe board afin de pouvoir continuer sur les règles et le reste du jeux.
 
 ## Semaine 3
 

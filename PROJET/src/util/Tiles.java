@@ -12,7 +12,7 @@ public enum Tiles {
     *Tiles constructor with the tiles.
     * @param tiles the tiles.
     */
-    Tiles(String tiles){
+    private Tiles(String tiles){
         this.tiles = tiles; 
     }
         

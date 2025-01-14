@@ -17,7 +17,7 @@ public enum Direction {
          * @param dx the change in the x coordinate.
          * @param dy the change in the y coordinate.
          */
-        Direction(int dx, int dy){
+        private Direction(int dx, int dy){
             this.dx = dx;
             this.dy = dy; 
         }

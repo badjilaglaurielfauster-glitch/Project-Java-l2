@@ -13,7 +13,7 @@ public enum Ressources {
     *Ressources constructor with the ressource.
     * @param ressources the ressources.
     */
-    Ressources(String ressources){
+    private Ressources(String ressources){
         this.ressources = ressources; 
     }
         

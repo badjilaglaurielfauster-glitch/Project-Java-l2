@@ -4,26 +4,12 @@ import java.util.*;
 
 public enum Tiles {
 
-    SEA("_"), MOUTAIN ("M"), FOREST("O"), FIELD("F"), PASTURE("P");
+    SEA,
+     MOUTAIN,
+      FOREST,
+       FIELD,
+        PASTURE;
 
-    private String tiles;
-
-    /**
-    *Tiles constructor with the tiles.
-    * @param tiles the tiles.
-    */
-    private Tiles(String tiles){
-        this.tiles = tiles; 
-    }
-        
-    /**
-    * Get the tiles of the constructor.
-    * @return the tiles of the constuctor.
-    */
-    public String getTiles(){
-       return this.tiles ;
-    }
-    
 
     /**
      * provide a random terrestrial tile

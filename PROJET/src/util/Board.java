@@ -9,7 +9,7 @@ public class Board {
 
     private static final int MIN_SIZE = 7;
     private static final int MAX_SIZE = 12;
-    private Tiles[][] grid;
+    private Island[][] grid;
     private int rows;
     private int columns;
     private Random alea;
@@ -21,7 +21,7 @@ public class Board {
         }
         this.rows = rows;
         this.columns = columns;
-        this.grid = new Tiles[rows][columns];
+        this.grid = new Island[rows][columns];
         this.alea = new Random();
     }
 
@@ -37,23 +37,25 @@ public void trucBoard() {
         int y = this.alea.nextInt(this.columns);
         int x = this.alea.nextInt(this.rows);
         if (this.grid[y][x] == null){
-            this.grid[y][x] = Tiles.SEA;
+            this.grid[y][x] = new Island(Tiles.SEA);
             seaTilesPlaced++;
         }
 
     }
-    this.display();
+    //this.display();
 
     for (int i =0;i<this.rows;i++){
         for (int j = 0;j<this.columns;j++){
-            if (this.grid[i][j] != Tiles.SEA){
+            if (this.grid[i][j] == null || this.grid[i][j].getType() != Tiles.SEA ){
 
             
             if (isValidTile(i, j)){
-                this.grid[i][j] = Tiles.getRandomTerrestrialTile();
+                Tiles res = Tiles.getRandomTerrestrialTile();
+                Ressources ress = Island.getResourceForTile(res);
+                this.grid[i][j] = new Island(res,ress);
             }
             else{
-                this.grid[i][j] = Tiles.SEA;
+                this.grid[i][j] = new Island(Tiles.SEA);
             }
             
             
@@ -73,13 +75,15 @@ public boolean isValidTile(int x, int y) {
         int newX = x + dir.getDirX();
         int newY = y + dir.getDirY();
 
-        if (isValidPosition(newX, newY) && grid[newX][newY] != Tiles.SEA) {
-            return true; 
-        }
+        if (this.isValidPosition(newX, newY) 
+        && grid[newX][newY] != null 
+        ) { 
+        return true; 
     }
-    return false; 
+    
 }
-
+     return false;
+}
 
 
 /**return a Tiles except a sea tile*/
@@ -106,30 +110,93 @@ public Tiles getTiles(){
     public void display(){
         for(int i=0;i<this.grid.length;i++){
             for (int j=0;j<this.grid[i].length;j++){
-                if(this.grid[i][j] == Tiles.SEA){
-                    System.out.print(Tiles.SEA.getTiles());
+               if (this.grid[i][j] != null){
+                switch ( (this.grid[i][j].getType())) {
+                    case SEA:
+                        System.out.print("_ ");
+                        break;
+                    case FOREST:
+                        System.out.print("O ");
+                        break;
+                    case MOUTAIN:
+                        System.out.print("M ");
+                        break;
+                    case FIELD:
+                         System.out.print("F ");
+                        break;
+                    case PASTURE:
+                        System.out.print("P ");
+                        break;
                 }
-                else if(this.grid[i][j] == Tiles.PASTURE){
-                    System.out.print(Tiles.PASTURE.getTiles());
-                }
-                else if (this.grid[i][j] == Tiles.MOUTAIN){
-                    System.out.print(Tiles.MOUTAIN.getTiles());
-                }
-                else if(this.grid[i][j] == Tiles.FOREST){
-                    System.out.print(Tiles.FOREST.getTiles());
-                }
-                else if(this.grid[i][j] == Tiles.FIELD){
-                    System.out.print(Tiles.FIELD.getTiles());
-                }
-                else {
-                    System.out.print("N");
-                }
+               } 
 
             }
             System.out.println();
         }
         System.out.println();
     }
+
+
+
+    public boolean validateBoard() {
+        int seaCount = 0;
+    
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+                Island tile = grid[i][j];
+                if (tile != null && tile.getType() == Tiles.SEA) {
+                    seaCount++;
+                } else if (!isValidTile(i, j)) {
+                    return false; 
+                }
+            }
+        }
+    
+        System.out.println(seaCount);
+        return seaCount >= (2 * rows * columns) / 3;
+    }
+
+
+
+    public boolean validateProximityRule() {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+                Island tile = grid[i][j];
+    
+                
+                if (tile != null && tile.getType() != Tiles.SEA) {
+                    boolean hasNonSeaNeighbor = false;
+    
+                    
+                    for (Direction dir : Direction.values()) {
+                        int neighborX = i + dir.getDirX();
+                        int neighborY = j + dir.getDirY();
+    
+                        if (isValidPosition(neighborX, neighborY)) {
+                            Island neighbor = grid[neighborX][neighborY];
+    
+                            
+                            if (neighbor != null && neighbor.getType() != Tiles.SEA) {
+                                hasNonSeaNeighbor = true;
+                                break;
+                            }
+                        }
+                    }
+    
+                    
+                    if (!hasNonSeaNeighbor) {
+                        System.out.println("Tuile terrestre sans voisin non-SEA : (" + i + ", " + j + ")");
+                        return false;
+                    }
+                }
+            }
+        }
+        
+        return true;
+    }
+    
+
+
 
     
 }

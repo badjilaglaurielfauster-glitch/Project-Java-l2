@@ -1,8 +1,12 @@
 {
     "java.project.sourcePaths": [
         "PROJET\\src",
-        "PROJET\\test"
+        "PROJET\\test",
+        "PROJET/src",
+        "PROJET/test"
     ],
-    "java.project.referencedLibraries": [],
+    "java.project.referencedLibraries": [
+        "PROJET/junit-console.jar"
+    ],
     "java.project.outputPath": "PROJET\\classes"
 }

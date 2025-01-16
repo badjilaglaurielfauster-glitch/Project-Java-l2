@@ -17,6 +17,14 @@ public class Island {
     }
 
 
+    
+    /** create a tile sea */
+    public Island(Tiles tile) {
+        this.tile = tile;
+    }
+    
+
+
     /**return the type of this island
      * @return the type of this island
      */
@@ -59,6 +67,29 @@ public class Island {
             return null;
         }
         return new Potential(ressource, 0);
+    }
+
+
+
+    /**return the type of ressource associated with this tile
+     * @param tipe a type of tiles
+     * @return the type of ressource associated with this tile
+     */
+    public static  Ressources getResourceForTile(Tiles type) {
+        Ressources ressource = null;
+        switch (type) {
+            case FOREST:
+                ressource = Ressources.WOOD;  
+            case MOUTAIN:
+                ressource = Ressources.ORE; 
+            case FIELD:
+                ressource = Ressources.WHEAT;  
+            case SEA:
+                ressource = null;             
+            case PASTURE:
+                ressource = Ressources.SHEEP;             
+        }
+                return ressource;
     }
 
 

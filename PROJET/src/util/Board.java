@@ -2,7 +2,6 @@ package util;
 
 
 import java.util.*;
-import java.util.Random;
 
 
 public class Board {
@@ -76,7 +75,7 @@ public boolean isValidTile(int x, int y) {
         int newY = y + dir.getDirY();
 
         if (this.isValidPosition(newX, newY) 
-        && grid[newX][newY] != null 
+        && this.grid[newX][newY] != null 
         ) { 
         return true; 
     }
@@ -138,6 +137,22 @@ public Tiles getTiles(){
 
 
 
+    /**return the list of Island where the player can to make these actions */
+    public List<Position> getPositions(){
+        List<Position> res = new ArrayList<>();
+        for (int i=0;i<this.grid.length;i++){
+            for(int j=0;j<this.grid[i].length;j++){
+                if (this.grid[i][j].getType() != Tiles.SEA){
+                    res.add(new Position(i, j));
+                }
+            }
+        }
+        return res;
+
+    }
+
+
+
     public boolean validateBoard() {
         int seaCount = 0;
     
@@ -195,7 +210,7 @@ public Tiles getTiles(){
         return true;
     }
     
-
+//faites pas attention aux deux dernieres methodes c'est juste pour verifier que le tableau respecte les regles
 
 
     

@@ -75,7 +75,7 @@ public boolean isValidTile(int x, int y) {
         int newY = y + dir.getDirY();
 
         if (this.isValidPosition(newX, newY) 
-        && this.grid[newX][newY] != null 
+        && (grid[newX][newY] == null || grid[newX][newY].getType() != Tiles.SEA) 
         ) { 
         return true; 
     }

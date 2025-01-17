@@ -1,31 +1,27 @@
 package util;
 
-import java.util.*;
-
-public enum Tiles {
-
-    SEA,
-     MOUTAIN,
-      FOREST,
-       FIELD,
-        PASTURE;
 
 
-    /**
-     * provide a random terrestrial tile
-     * @return the terrestrial tile
-     */
-    public static Tiles getRandomTerrestrialTile(){
-        Random random = new Random();
-        ArrayList<Tiles> tilesList = new ArrayList<>();
-        tilesList.add(FIELD);
-        tilesList.add(PASTURE);
-        tilesList.add(MOUTAIN);
-        tilesList.add(FOREST);
+public abstract class Tiles {
+    
+    protected Ressources ressources;
 
-        int index = random.nextInt(4);
 
-        return tilesList.get(index);
-
+    public Tiles(Ressources ressources){
+        this.ressources = ressources;
     }
+
+
+    /**return the type of ressource for this Tiles
+     * @return the type of ressource for this Tils
+     */
+    public Ressources getRessources(){
+        return this.ressources;
+    }
+
+    /**return a new Ressource produced by the Tile
+     * @return a new Ressource produced by the Tile
+     */
+    public abstract Potential produceRessources();
+
 }

@@ -7,7 +7,7 @@ import java.util.Map;
 
 public abstract class Player {
     private String name;
-    private List<BuildingAres> buildings;
+    private List<Building> buildings;
     private Map<Ressources, Integer> resources;
     private List<Action> actions;
 
@@ -47,11 +47,11 @@ public void removeResource(Ressources res, int quantity) {
 }
 
 
-public void addBuilding(BuildingAres bat) {
+public void addBuilding(Building bat) {
         buildings.add(bat);
     }
 
-public void removeBuilding(BuildingAres bat) {
+public void removeBuilding(Building bat) {
         buildings.remove(bat);
     }
 

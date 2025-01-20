@@ -14,8 +14,8 @@ public class PastureTile extends Tiles{
      * @return a new Ressource produced by the Tile
      */
     @Override
-    public Potential produceRessources() {
-        return new Potential(ressources, 1);
+    public Yield produceRessources() {
+        return new Yield(ressources, 1);
     }  
     
     

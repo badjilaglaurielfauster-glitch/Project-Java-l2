@@ -14,7 +14,7 @@ public class SeaTile extends Tiles{
      * @return a new Ressource produced by the Tile
      */
     @Override
-    public Potential produceRessources() {
+    public Yield produceRessources() {
         return null;
     }
     

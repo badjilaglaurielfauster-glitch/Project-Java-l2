@@ -55,7 +55,7 @@ public class Island {
     /**this island produced a new ressource
      * @return a new ressource
      */
-    public Potential produceRessource(){
+    public Yield produceRessource(){
         return this.tile.produceRessources();
     }
 

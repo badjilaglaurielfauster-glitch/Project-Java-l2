@@ -1,6 +1,6 @@
 package util;
 
-public class Potential {
+public class Yield {
     private Ressources type;
     private int quantity;
 
@@ -9,7 +9,7 @@ public class Potential {
      * @param type the type of this ressource
      * @param quantity his quantity
      */
-    public Potential(Ressources type, int quantity){
+    public Yield(Ressources type, int quantity){
         this.quantity = quantity;
         this.type = type;
     }

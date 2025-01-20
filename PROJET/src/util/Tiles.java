@@ -22,6 +22,6 @@ public abstract class Tiles {
     /**return a new Ressource produced by the Tile
      * @return a new Ressource produced by the Tile
      */
-    public abstract Potential produceRessources();
+    public abstract Yield produceRessources();
 
 }

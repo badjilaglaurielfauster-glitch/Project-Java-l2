@@ -25,12 +25,18 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ## Livrable 1
 
-![Texte alternatif](./PROJET/pictures/ClasseBoard.png) ![Texte alternatif](./PROJET/pictures/ClasseDirectionRessourcesPosition.png)![Texte alternatif](./PROJET/pictures/ClasseTile.png)![Texte alternatif](./PROJET/pictures/ClasseYielIsland.png)
+![Texte alternatif](./PROJET/pictures/ClasseBoard.png) ![Texte alternatif](./PROJET/pictures/ClasseDirectionRessourcesPosition.png)![Texte alternatif](./PROJET/pictures/ClasseTile.png)![Texte alternatif](./PROJET/pictures/ClasseYieldIsland.png)
 
 
 ### Atteinte des objectifs
 
+Nous avons atteints les objectifs à savoir la création du board et des Ressources.
+~~
+
 ### Difficultés restant à résoudre
+
+
+
 
 ## Livrable 2
 
@@ -91,9 +97,15 @@ Finir sur la classe board afin de pouvoir continuer sur les règles et le reste 
 
 ### Ce qui a été réalisé
 
+Nous avons du modifier notre facon de concevoir notre plateau et nos tuiles. Nous avons changé cela en interface afin de leurs associer les ressources qu'elles pouvaient produire au joueur.  Nous avons modifié le nom de la classe Potential en Yield. Notre plateau est terminé. Les diagrammes UML pour le premier livrable sont pret. Nous avons commencé les diagrammes UML des Building et Player(prochain livrables).
+
 ### Difficultés rencontrées
 
+La décision de changer le enum tile en interface. La compréhensoin des consignes et des règles du jeu au niveaux des Buildings.
+
 ### Objectifs pour la semaine
+
+Il nous faut maintenant finir les tests, la documentation des classes et les paragraphes du premier livrable pour la semaine prochaine.
 
 ## Semaine 4
 

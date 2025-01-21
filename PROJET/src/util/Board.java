@@ -14,6 +14,14 @@ public class Board {
     private int columns;
     private Random alea;
 
+
+
+
+    /**
+     * provide a board object  between max and min size. the board does not have to be a square.
+     * @param rows the number of rows
+     * @param columns the number of columns
+     */
     public Board(int rows,int columns){
         if (rows < MIN_SIZE || rows > MAX_SIZE || columns < MIN_SIZE || columns > MAX_SIZE) {
             throw new IllegalArgumentException("The dimensions have to be between " 
@@ -27,7 +35,7 @@ public class Board {
 
 
 
-    /** Fill the board following the rules */
+    /** Fill the board following the rules , meaning that after the call the board this board has 2/3 of sea and the board has   only terrestrial tiles that are connected to another terrestrial tile*/
 public void trucBoard() {
     int totalTiles = rows * columns;
     int seaTilesNeeded = (2 * totalTiles) / 3;
@@ -65,8 +73,8 @@ public void trucBoard() {
 }
 
 /** Check if a tile respects adjacency rules
- * @param x
- * @param y
+ * @param x the line value
+ * @param y the column value
  * @return true if a tuile non sea can be placed here
  */
 public boolean isValidTile(int x, int y) {
@@ -90,8 +98,8 @@ public boolean isValidTile(int x, int y) {
 
 
     /**check if the the indices are in the board
-     * @param x 
-     * @param y
+     * @param x the line value  
+     * @param y the column value
      * @return true if the indices respect the limits of this board
      */
     public boolean isValidPosition(int x,int y){
@@ -135,7 +143,12 @@ public boolean isValidTile(int x, int y) {
 
 
 
-    /**return the list of Island where the player can to make these actions */
+    /**
+     * returns the list of positions of grid that contains either none or a terrestrial tile 
+     * 
+     * 
+     * @return 
+     * */
     public List<Position> getPositions(){
         List<Position> res = new ArrayList<>();
         for (int i=0;i<this.grid.length;i++){
@@ -150,7 +163,10 @@ public boolean isValidTile(int x, int y) {
     }
 
 
-
+    /**
+     * this method is used to test if the grid has 2/3 of sea tiles
+     * @return true if the board has 2/3 of sea tiles
+     */
     public boolean validateBoard() {
         int seaCount = 0;
     
@@ -170,7 +186,10 @@ public boolean isValidTile(int x, int y) {
     }
 
 
-
+    /**
+     * this method is used to test if the grid validate the game rule of  adjacent terrestrial tile
+     * @return true if the grid has only terrestrial tiles connected to another terrestrial tile
+     */
     public boolean validateProximityRule() {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {

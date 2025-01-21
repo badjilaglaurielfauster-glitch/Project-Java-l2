@@ -15,9 +15,9 @@ javac -sourcepath src src/*.java -d classes
 ```
 javadoc -d doc -sourcepath src -subpackages ~
 ```
-### La création du JAR au main de MarketMain : 
+### La création du JAR au main de  : 
 ```
-jar cvfe ~.jar ~.~ -C classes market
+jar cvfe ~.jar ~.~ -C classes 
 
 ``` 
 ### L'exécution du ~.jar : 

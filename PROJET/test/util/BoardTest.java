@@ -1,9 +1,17 @@
 package util;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+
+
+
 public class BoardTest {
     
 
-
+    @Test
     public void isProximityRuleValid(){
         Board board = new Board(7, 7);
         assertTrue(board.validateProximityRule());
@@ -20,7 +28,10 @@ public class BoardTest {
 
         
     }
-    public void isProximityRuleValid(){
+
+
+    @Test
+    public void VisProximityRuleValid(){
         Board board = new Board(7, 7);
         assertTrue(board.validateBoard());
         Board board2 = new Board(7, 7);

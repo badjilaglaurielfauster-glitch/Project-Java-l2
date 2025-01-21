@@ -35,12 +35,3 @@ javac -classpath junit-console.jar:classes test/*.java -d classes
 java -jar junit-console.jar -classpath test:classes -scan-classpath
 
 ```
-
-
-
-## Récapitulatif de notre travail:
-* Documentation est faite .
-* Les tests sont fais
-
-## difficultés :
-Dans l'ensemble, le TP a été réalisé sans rencontrer de grandes difficultés.

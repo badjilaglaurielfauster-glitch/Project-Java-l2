@@ -19,16 +19,18 @@ public class IslandTest {
 
     @Test
     void getTypeTest() {
-        assertEquals("FOREST", island.getType());
+        assertEquals("ForestTile", island.getType());
     }
 
     @Test
     void getRessourcesTest() {
-        assertEquals("WOOD", island.getRessources());
+        assertEquals(Ressources.WOOD, island.getRessources());
     }
 
     @Test
     void produceRessourceTest() {
+        assertEquals(1, island.produceRessource().getQuantity());
+        assertEquals(Ressources.WOOD, island.getRessources());
        
     }
 

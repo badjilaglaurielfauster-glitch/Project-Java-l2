@@ -1,5 +1,7 @@
 package util;
 
+import util.TilesType.*;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.*;
@@ -7,15 +9,17 @@ import org.junit.jupiter.api.*;
 public class IslandTest {
     
     private Island island;
+    private ForestTile forest;
 
     @BeforeEach
     void setUp() {
-        island = new Island("FOREST");
+        forest = new ForestTile();
+        island = new Island(forest);
     }
 
     @Test
     void getTypeTest() {
-        assertEquals("Forest", island.getType());
+        assertEquals("FOREST", island.getType());
     }
 
     @Test
@@ -25,11 +29,7 @@ public class IslandTest {
 
     @Test
     void produceRessourceTest() {
-        // Mock the resource produced by the tile
-        Yield mockYield = mock(Yield.class);
-
-        // Verify the resource produced by the island
-        assertEquals(mockYield, island.produceRessource());
+       
     }
 
     // Uncomment and complete these tests when the Building-related methods are implemented

@@ -22,8 +22,8 @@ public class GameMain {
             System.out.println("( " + ress.getX() + "," + ress.getY() +")");
         }
 
+
     
-        
     }
     
 }

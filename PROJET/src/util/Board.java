@@ -231,5 +231,7 @@ public boolean isValidTile(int x, int y) {
 //faites pas attention aux deux dernieres methodes c'est juste pour verifier que le tableau respecte les regles
 
 
+
+
     
 }

@@ -25,7 +25,7 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ## Livrable 1
 
-![Texte alternatif](./PROJET/pictures/ClasseBoard.png) ![Texte alternatif](./PROJET/pictures/ClasseDirectionRessourcesPosition.png)![Texte alternatif](./PROJET/pictures/ClasseTile.png)![Texte alternatif](./PROJET/pictures/ClasseYieldIsland.png)
+![Texte alternatif](./PROJET/pictures/D1.png) ![Texte alternatif](./PROJET/pictures/D2.png)!
 
 
 ### Atteinte des objectifs

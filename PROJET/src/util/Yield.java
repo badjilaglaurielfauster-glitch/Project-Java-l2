@@ -33,7 +33,7 @@ public class Yield {
 
 
     /**add a number at the quantity of this ressource 
-     * @param x
+     * @param x add the x of the quantity
      */
     public void addQuantity(int x){
         this.quantity += x;
@@ -41,7 +41,7 @@ public class Yield {
 
 
     /**remove a number in the quantity of this ressource
-     * @param x
+     * @param x subb the x of the quantity
      */
     public void subQuantity(int x){
         this.quantity -= x; 

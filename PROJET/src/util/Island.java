@@ -7,7 +7,6 @@ public class Island {
 
    /**create a tile
     * @param tile the type of this Island
-    * @param  the type of ressource that this island produce
     */
     public Island(Tiles tile){
         this.tile = tile;

@@ -147,7 +147,7 @@ public boolean isValidTile(int x, int y) {
      * returns the list of positions of grid that contains either none or a terrestrial tile 
      * 
      * 
-     * @return 
+     * @return the list of valid position
      * */
     public List<Position> getPositions(){
         List<Position> res = new ArrayList<>();

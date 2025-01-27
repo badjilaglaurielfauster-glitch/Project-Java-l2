@@ -30,7 +30,8 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ### Atteinte des objectifs
 
-Nous avons atteints les objectifs à savoir la création du board et des Ressources. Nous avons réussi à créer le board et à implementer des tuiles. Nous pouvons ainsi le verifier avec le Main qui crée un tableau aléatoire et qui respecte les règles du sujet. Pour les Tiles, nous avons crée une classe abstraite et un héritage afin de gérer chaque tuiles et chaque ressources qu'elles produisent. Pour ce qui est des ressources, nous avons fait le choix d'une classe Enum. La classe Island fait le lien entre les ressources et les Tiles. Les tests et la documentation de chaque classes présentés en diagramme UML sont faits.
+Nous avons atteints les objectifs à savoir la création du board et des Ressources. Nous avons réussi à créer le board et à implementer des tuiles. Nous pouvons ainsi le verifier avec le Main qui crée un tableau aléatoire et qui respecte les règles du sujet. Pour les Tiles, nous avons crée une classe abstraite et un héritage afin de gérer chaque tuiles et chaque ressources qu'elles produisent. Pour ce qui est des ressources, nous avons fait le choix d'une classe Enum, car ce sont des entités qui ne sont pas modifiable et qui ne nécéssitent pas de méthode. La classe Island fait le lien entre les ressources et les Tiles. Les tests et la documentation de chaque classes présentés en diagramme UML sont faits.
+
 
 ### Difficultés restant à résoudre
 
@@ -110,9 +111,15 @@ Il nous faut maintenant finir les tests, la documentation des classes et les par
 
 ### Ce qui a été réalisé
 
+Nous avons finaliser le livrable 1, avec un makefile. Nous avons créée les diagrammes UML de nos classes Building.
+
 ### Difficultés rencontrées
 
+La réflexion sur les classes Building et sur la vision différentes des 2 mode de jeux. 
+
 ### Objectifs pour la semaine
+
+Finir les diagrammes UML et commencer le code, les test et la doc pour la partie Building.
 
 ## Semaine 5
 

@@ -30,12 +30,11 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ### Atteinte des objectifs
 
-Nous avons atteints les objectifs à savoir la création du board et des Ressources.
-~~
+Nous avons atteints les objectifs à savoir la création du board et des Ressources. Nous avons réussi à créer le board et à implementer des tuiles. Nous pouvons ainsi le verifier avec le Main qui crée un tableau aléatoire et qui respecte les règles du sujet. Pour les Tiles, nous avons crée une classe abstraite et un héritage afin de gérer chaque tuiles et chaque ressources qu'elles produisent. Pour ce qui est des ressources, nous avons fait le choix d'une classe Enum. La classe Island fait le lien entre les ressources et les Tiles. 
 
 ### Difficultés restant à résoudre
 
-
+Toutes les difficultés ont été résolu pour ce livrable. Les objectifs ont tous été atteints.
 
 
 ## Livrable 2

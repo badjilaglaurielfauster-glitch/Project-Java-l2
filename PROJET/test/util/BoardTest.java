@@ -33,12 +33,19 @@ public class BoardTest {
     @Test
     public void VisProximityRuleValid(){
         Board board = new Board(7, 7);
+        board.trucBoard();
         assertTrue(board.validateBoard());
         Board board2 = new Board(7, 7);
         Board board3 = new Board(7, 7);
         Board board4 = new Board(7, 7);
         Board board5 = new Board(7, 7);
         Board board6 = new Board(7, 7);
+        board2.trucBoard();
+        board3.trucBoard();
+        board4.trucBoard();
+        board5.trucBoard();
+        board6.trucBoard();
+
         assertTrue(board2.validateBoard());
         assertTrue(board3.validateBoard());
         assertTrue(board4.validateBoard());

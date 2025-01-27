@@ -1,5 +1,4 @@
 ## Commandes utilisés: 
-On se dirige vers le répertoire pour executer toutes les classes 
 
 ## Compilation des classes :
 ```
@@ -23,6 +22,8 @@ jar cvfe ~.jar ~.~ -C classes
 ### L'exécution du ~.jar : 
 ```
 java -jar ~.jar
+
+
 ```
 
 ### La compilation des tests : 

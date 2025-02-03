@@ -17,10 +17,8 @@ public abstract class Player {
      * and an empty list of actions.
      *
      * @param name The name of the player.
-     */ if (Army.getArmyNumber() == armyNumberWanted) {
-        return Army.WarriorsEngaged;
-    }
-}
+     */ 
+
 
 public Player(String name) {
         this.name = name;

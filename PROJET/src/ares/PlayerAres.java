@@ -1,9 +1,8 @@
 package ares;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
 
-import ares.buildingAres.Army;
+
+
 import util.*;
 
 public class PlayerAres extends Player {
@@ -15,11 +14,20 @@ public class PlayerAres extends Player {
         super(name);
         this.nbWarriors = nbWarriors;
     }
+    
 
+    /** add warriors to the numbers of warriors for this player
+     * @param quantity th number of warrior to add
+     */
     public void addWarrior(int quantity) {
         nbWarriors += quantity;
     }
+    
 
+
+    /** remove warrior to the number of warrior for this player
+     * @param quantity the number of warrior to remove
+     */
     public void removeWarrior(int quantity) {
         if (quantity >= nbWarriors) {
             nbWarriors = 0;
@@ -36,11 +44,15 @@ public class PlayerAres extends Player {
     //}
    
     
-
+    /**return the number of warrior for this player
+     * @return the number of warrior for this player
+     */
     public int getWarrior() {
         return nbWarriors;
     }
 
+
+    /** The player chooses an action and act */
     public void act(Action action) {
         
     }

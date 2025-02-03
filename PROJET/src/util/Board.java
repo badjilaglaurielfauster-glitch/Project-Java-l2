@@ -112,33 +112,48 @@ public boolean isValidTile(int x, int y) {
     public void display(){
         for(int i=0;i<this.grid.length;i++){
             for (int j=0;j<this.grid[i].length;j++){
+
+               
+
                if (this.grid[i][j] != null){
                  
                 if(this.grid[i][j].getType().equals("SeaTile")){
-                    System.out.print("_ ");
+                    System.out.print(" [ - - - -");
                 }
-                else if(this.grid[i][j].getType().equals("PastureTile")){
-                    System.out.print("P ");
-                }
-                else if(this.grid[i][j].getType().equals("MountainTile")){
-                    System.out.print("M ");
-                }
-                else if(this.grid[i][j].getType().equals("ForestTile")){
-                    System.out.print("O ");
-                }
-                else if(this.grid[i][j].getType().equals("FieldTile")){
-                    System.out.print("F ");
+                else
+                {
+                    System.out.print(" [ 0 0 0 ");
+
+                    if(this.grid[i][j].getType().equals("PastureTile")){
+                        System.out.print("P");
+                    }
+                    else if(this.grid[i][j].getType().equals("MountainTile")){
+                        System.out.print("M");
+                    }
+                    else if(this.grid[i][j].getType().equals("ForestTile")){
+                        System.out.print("O");
+                    }
+                    else if(this.grid[i][j].getType().equals("FieldTile")){
+                        System.out.print("F");
+                    }
+
+
                 }
                
+               
                 }
+
+                System.out.print(" ] ");
                } 
                System.out.println();
+
+               
 
             }
             
         
         System.out.println();
-    
+                
 }
 
 

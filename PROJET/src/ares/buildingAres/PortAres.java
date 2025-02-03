@@ -1,7 +1,7 @@
-package ares;
+package ares.buildingAres;
 
 import util.*;
 
-public class Port extends Building {
+public class PortAres extends Building {
     
 }

@@ -1,4 +1,4 @@
-package ares ;
+package ares.buildingAres ;
 
 import util.*;
 

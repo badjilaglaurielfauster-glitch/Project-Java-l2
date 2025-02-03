@@ -1,25 +1,33 @@
-package ares;
+package ares.buildingAres;
+
 
 import util.*;
 
-public class Army {
 
-    private int WarriorEngaged ;
-    static int ArmyNumber = 0;
-    private Position position;
-    static final int MINIMUM = 1;
-    
+public class Army extends Building{
+    private int wr;
 
-    public Army(Position position,int warrior) throws WarriorMinimumException{
-        ArmyNumber ++;
-        this.position = position;
-        if (warrior >= MINIMUM){
-            this.WarriorEngaged = warrior;
-        } 
-        else {
-        throw new WarriorMinimumException("One warrior required to create an army");
-        }
+    public Army(int wr, Position position){
+        super("Army",position,wr);
     }
+
+
+    /**return true if this building can evolve */
+    public boolean canEvolve(){
+     return this.wr > 5 ;        
+
+    }
+
+
+    /**this building evolve */
+    public Building evolve(){
+        if (this.canEvolve()){
+            return new Camp(position,wr);
+        }
+                return null;
+    }
+    
+    
 
 
 

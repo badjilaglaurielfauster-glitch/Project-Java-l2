@@ -1,22 +1,26 @@
 package util;
-import ares.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import ares.buildingAres.Army;
+
 public abstract class Player {
-    private String name;
-    private List<Building> buildings;
-    private Map<Ressources, Integer> resources;
-    private List<Action> actions;
+    protected String name;
+    protected List<Building> buildings;
+    protected Map<Ressources, Integer> resources;
+    protected List<Action> actions;
     /**
      * Constructor for the Player class.
      * Initializes a player with a name, an empty list of buildings, an empty resource map,
      * and an empty list of actions.
      *
      * @param name The name of the player.
-     */
+     */ if (Army.getArmyNumber() == armyNumberWanted) {
+        return Army.WarriorsEngaged;
+    }
+}
 
 public Player(String name) {
         this.name = name;
@@ -33,6 +37,17 @@ public Player(String name) {
 public String getName() {
         return name;
     }
+
+
+    /**return the list of buildings for this player
+     * @return the list of buidldings for this player
+     */
+    public List<Building> getBuildings(){
+        return this.buildings;
+    }
+
+
+
     /**
      * Adds a quantity of resources to the player.
      * If the resource already exists, the quantity is increased.

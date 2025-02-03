@@ -2,6 +2,17 @@ package ares.buildingAres;
 
 import util.*;
 
-public class PortAres extends Building {
+public class PortAres extends Port {
+
+
+    public PortAres(Position position){
+        super(position);
+    }
+
+
+
+   
+
+
     
 }

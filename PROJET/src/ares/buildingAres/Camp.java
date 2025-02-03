@@ -4,9 +4,25 @@ import util.*;
 
 public class Camp extends Building{
 
-    protected WarriorEngaged wr;
-    protected ArmyNumber army;
-    private Position position;
+    public Camp(Position position, int wr) {
+        super("Camp", position,wr );
+        
+    }
+
+    @Override
+    public boolean canEvolve() {
+       return false;
+    }
+
+    @Override
+    public Building evolve() throws CantEvolveException {
+
+        throw new CantEvolveException("The Camp can't evolve anymore");
+    }
+
+    
+   
+    
 
 
 }

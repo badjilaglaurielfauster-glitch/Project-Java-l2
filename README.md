@@ -125,9 +125,15 @@ Finir les diagrammes UML et commencer le code, les test et la doc pour la partie
 
 ### Ce qui a été réalisé
 
+Nous avons continuer la conception des buildings avec le choix de faire un héritage d'une classe abstraite. Nous avons également changé la méthode display du board afin d'améliorer visuellement le plateau et de voir les buildings présent sur chaque tuiles.
+
 ### Difficultés rencontrées
 
+Le choix d'une interface, d'un héritage et la comprehension des consignes de Building.
+
 ### Objectifs pour la semaine
+
+Terminer les buildings, pour avoir faire les tests et la docuementation avant de partir en vacances pour le prochain livrable à rendre semaine 7.
 
 ## Semaine 6
 

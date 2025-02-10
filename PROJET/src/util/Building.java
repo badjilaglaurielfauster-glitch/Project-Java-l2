@@ -82,5 +82,11 @@ public abstract class Building {
     public abstract Building evolve() throws CantEvolveException;
 
 
+    /**return the coefficient de recolte pour ce batiment
+     * @return the coefficient de recolte pour ce batiment
+     */
+    public abstract int getMultiplier();
+
+
     
 }

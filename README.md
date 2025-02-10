@@ -139,9 +139,14 @@ Terminer les buildings, pour avoir faire les tests et la docuementation avant de
 
 ### Ce qui a été réalisé
 
+Nous avons modifié notre diagramme UML pour y mettre les modifications de la classe abstraite Building ses attributs et ses methodes ainsi que celles de ses heritiers.Nous avons egalement ajouter les cardinalités associés à chaque classes.
+Nous avons notament modifié le main pour qu'il laisse une trace d'execution plus au moins semblable à celle demander pour ce livrable.
+
 ### Difficultés rencontrées
+La modelisation des recoltes par batiment a été au debut un probleme majeur mais que nous avons pu regler en fin de seance, ainsi que l'affichage des informations propres aux batiments sur des iles.
 
 ### Objectifs pour la semaine
+Pour la semaine prochaine nous chercherons a afficher sur le terminal les informations des tuiles et batiments qui y soont avec leur informations telles que leur positions et cout d'achat
 
 ## Semaine 7
 

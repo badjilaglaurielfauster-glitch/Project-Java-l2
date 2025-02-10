@@ -132,9 +132,7 @@ public void addAction(Action action) {
      *
      * @param action The action the player will perform.
      */
-
-
-public abstract void act(Action action);
+    public abstract void act(Action action);
 }
 
 

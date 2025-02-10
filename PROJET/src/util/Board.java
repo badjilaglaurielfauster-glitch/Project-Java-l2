@@ -7,8 +7,8 @@ import java.util.*;
 
 public class Board {
 
-    private static final int MIN_SIZE = 7;
-    private static final int MAX_SIZE = 12;
+    private static final int MIN_SIZE = 10;
+    private static final int MAX_SIZE = 20;
     private Island[][] grid;
     private int rows;
     private int columns;
@@ -92,8 +92,23 @@ public boolean isValidTile(int x, int y) {
      return false;
 }
 
+    /**
+     * provie the number of rows
+     * @return the nunmber of rows
+     */
+    public int getRows(){
+        return this.rows;
+    }
 
 
+
+    /**
+     * provide the number of columns
+     * @return the number of columns
+     */
+    public int getColumns(){
+        return this.columns;
+    }
 
 
 
@@ -154,7 +169,20 @@ public boolean isValidTile(int x, int y) {
         
         System.out.println();
                 
-}
+}      
+
+
+
+    public void setBuildingAtPosition(Building building,int x,int y){
+        this.grid[x][y].setBuilding(building);
+        this.grid[x][y].getBuilding().setPosition(new Position(x,y)); 
+
+
+    }
+
+    public Island getIslandAtPostion(int x,int y){
+        return this.grid[x][y];
+    }
 
 
 

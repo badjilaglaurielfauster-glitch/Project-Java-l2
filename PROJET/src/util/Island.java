@@ -2,16 +2,17 @@ package util;
 
 public class Island {
     private Tiles tile;
-   // private Building buiding;
-
-
-   /**create a tile
-    * @param tile the type of this Island
-    */
-    public Island(Tiles tile){
-        this.tile = tile;
-       
-        //this.building = null;
+    private Building building;
+    
+    
+    
+       /**create a tile
+        * @param tile the type of this Island
+        */
+        public Island(Tiles tile){
+            this.tile = tile;
+           
+            this.building = null;
     }
 
 
@@ -37,17 +38,17 @@ public class Island {
     /**return the building build on this island
      * @return the bulding build on this island
      */
-//    public Building getBuilding(){
-  //      return this.building;
-    //}
+    public Building getBuilding(){
+        return this.building;
+    }
 
 
     /**modify the building on this island
      * @param build the new building
      */
-//    public void setBuilding(Building build){
- //       this.building = build;
-  //  }
+    public void setBuilding(Building build){
+        this.building = build;
+    }
 
 
     

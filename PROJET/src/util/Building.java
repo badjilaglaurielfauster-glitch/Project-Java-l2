@@ -1,5 +1,7 @@
 package util;
 
+import util.*;
+
 
 public abstract class Building {
 
@@ -13,9 +15,9 @@ public abstract class Building {
      * @param position the position of this building
      * @param dimension the dimension of this building
      */
-    public Building(String type,Position position,int dimension){
+    public Building(String type,int dimension){
         this.type = type;
-        this.position = position;
+        this.position = null;
         this.dimension = dimension;
         this.owner = null;
     }
@@ -52,6 +54,14 @@ public abstract class Building {
      */
     public Position getPosition(){
         return this.position;
+    }
+
+    /**
+     * sets the position of the building
+     * @param position the position of the building
+     */
+    public void setPosition(Position position){
+        this.position = position;
     }
 
     

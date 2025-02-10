@@ -3,16 +3,15 @@ package util;
 public class Island {
     private Tiles tile;
     private Building building;
-    
-    
-    
-       /**create a tile
-        * @param tile the type of this Island
-        */
-        public Island(Tiles tile){
-            this.tile = tile;
-           
-            this.building = null;
+
+
+   /**create a tile
+    * @param tile the type of this Island
+    */
+    public Island(Tiles tile){
+        this.tile = tile;
+       
+        this.building = null;
     }
 
 
@@ -47,8 +46,8 @@ public class Island {
      * @param build the new building
      */
     public void setBuilding(Building build){
-        this.building = build;
-    }
+       this.building = build;
+   }
 
 
     
@@ -56,7 +55,10 @@ public class Island {
      * @return a new ressource
      */
     public Yield produceRessource(){
-        return this.tile.produceRessources();
+        int coeff = (this.building != null)? this.building.getMultiplier() : 1;
+        Yield yield = this.tile.produceRessources();
+        return new Yield(yield.getRessources(), yield.getQuantity()*coeff);
+
     }
 
 

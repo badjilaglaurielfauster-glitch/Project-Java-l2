@@ -20,6 +20,11 @@ public class Camp extends Building{
         throw new CantEvolveException("The Camp can't evolve anymore");
     }
 
+    @Override
+    public int getMultiplier() {
+       return 2;
+    }
+
     
    
     

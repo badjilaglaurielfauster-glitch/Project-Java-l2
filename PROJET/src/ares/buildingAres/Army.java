@@ -26,6 +26,12 @@ public class Army extends Building{
         }
                 return null;
     }
+
+
+    @Override
+    public int getMultiplier() {
+       return 1;
+    }
     
     
 

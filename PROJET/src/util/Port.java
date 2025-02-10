@@ -19,6 +19,11 @@ public class Port extends Building {
         throw new CantEvolveException("The Port can't evolve");
     }
 
+    @Override
+    public int getMultiplier() {
+        return 0;
+    }
+
 
 
     

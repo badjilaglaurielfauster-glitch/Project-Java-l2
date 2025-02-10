@@ -7,8 +7,8 @@ import util.*;
 public class Army extends Building{
     private int wr;
 
-    public Army(int wr, Position position){
-        super("Army",position,wr);
+    public Army(int wr){
+        super("Army",wr);
     }
 
 
@@ -22,7 +22,7 @@ public class Army extends Building{
     /**this building evolve */
     public Building evolve(){
         if (this.canEvolve()){
-            return new Camp(position,wr);
+            return new Camp(wr);
         }
                 return null;
     }

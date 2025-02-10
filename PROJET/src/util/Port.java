@@ -2,8 +2,8 @@ package util;
 
 public class Port extends Building {
 
-    public Port(Position position){
-        super("Port", position,0);
+    public Port(){
+        super("Port",0);
     }
 
      /**return true if this Building can evolve

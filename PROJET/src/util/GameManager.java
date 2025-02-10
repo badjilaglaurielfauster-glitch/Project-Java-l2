@@ -22,6 +22,27 @@ public class GameManager {
 
 
 
+    public void printAllPricesBuilds(){
+
+        System.out.println("Port, cost -> Sheep:2 Wood:1");
+        System.out.println("farm, cost -> Ore:1 Wood:1");
+        System.out.println("big farm, cost -> Wood:2 Wheat:1 Sheep:1");
+        System.out.println("camp, cost -> Ore:3 Wood:2");
+
+
+    }
+
+
+    public void setBuildingAtPosition(Building building,int x,int y){
+        this.Board.setBuildingAtPosition(building, x, y);
+        System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
+    }
+
+
+
+
+
+
     
 
 

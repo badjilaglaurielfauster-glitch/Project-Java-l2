@@ -4,8 +4,8 @@ import util.*;
 
 public class Camp extends Building{
 
-    public Camp(Position position, int wr) {
-        super("Camp", position,wr );
+    public Camp( int wr) {
+        super("Camp",wr );
         
     }
 

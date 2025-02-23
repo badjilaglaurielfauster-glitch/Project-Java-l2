@@ -124,7 +124,7 @@ public boolean isValidTile(int x, int y) {
 
 
     /**Display the board */
-    public void display(){
+    public void display(boolean affichePosOnGrid){
         for(int i=0;i<this.grid.length;i++){
             for (int j=0;j<this.grid[i].length;j++){
 
@@ -134,6 +134,7 @@ public boolean isValidTile(int x, int y) {
                  
                 if(this.grid[i][j].getType().equals("SeaTile")){
                     System.out.print(" [ - - - -");
+                    
                 }
                 else
                 {
@@ -157,7 +158,9 @@ public boolean isValidTile(int x, int y) {
                
                
                 }
-
+                if( affichePosOnGrid){
+                    System.out.print(" " + i + " " + j);
+                }
                 System.out.print(" ] ");
                } 
                System.out.println();

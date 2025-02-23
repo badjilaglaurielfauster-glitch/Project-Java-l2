@@ -1,6 +1,11 @@
 package util;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.List;
+import util.Direction;
+import util.TilesType.*;
+import util.CantPutBuildingAtThisPosition;
 
 public class GameManager {
 
@@ -33,9 +38,97 @@ public class GameManager {
     }
 
 
-    public void setBuildingAtPosition(Building building,int x,int y){
-        this.Board.setBuildingAtPosition(building, x, y);
-        System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
+    public void setBuildingAtPosition(Building building,int x,int y) throws CantPutBuildingAtThisPosition{
+        
+        
+        /*if (this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile") ){
+            
+            if( !building.getType().equals("Port")){
+            System.out.println("le batiment ne peut pas etre placé sur un tile sea ");
+            throw new CantPutBuildingAtThisPosition("le batiment ne peut pas etre placé sur un tile sea ");
+            }
+            else {
+                boolean Trouve = false;
+                for (Direction dir : Direction.values()){
+                    try{
+                        if(!(this.Board.getIslandAtPostion(x+dir.getDirX(), y+dir.getDirY()).getType().equals("SeaTile"))){
+                            this.Board.setBuildingAtPosition(building, dir.getDirX(), dir.getDirY());
+                            System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType() +"("+x+","+y+")");
+                            Trouve = true;
+                            break;
+                        }
+                    }
+                    catch (ArrayIndexOutOfBoundsException e){
+
+                    }
+                }
+                if (!Trouve) {
+                    System.out.println("le port n'a pas de tile terrestre a proximité");
+                    throw new CantPutBuildingAtThisPosition("le port n'a pas de tile terrestre a proximité");
+
+                    
+                }
+
+
+            }
+
+        }
+        else{
+            if(!building.getType().equals("Port")){
+                this.Board.setBuildingAtPosition(building, x, y);
+                System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
+            }
+            else{
+                System.out.println("you cant put terrestrial building on Sea");
+                throw new CantPutBuildingAtThisPosition("you cant put terrestrial building on Sea");
+            }
+            
+        }*/
+
+
+
+
+
+        if(building.getType().equals("Port")){
+            if (this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile")){
+
+                boolean Trouve = false;
+                for (Direction dir : Direction.values()){
+                    try{
+                        if(!(this.Board.getIslandAtPostion(x+dir.getDirX(), y+dir.getDirY()).getType().equals("SeaTile"))){
+                            this.Board.setBuildingAtPosition(building, dir.getDirX(), dir.getDirY());
+                            System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType() +"("+x+","+y+")");
+                            Trouve = true;
+                            break;
+                        }
+                    }
+                    catch (ArrayIndexOutOfBoundsException e){
+
+                    }
+                }
+                if (!Trouve) {
+                    System.out.println("le port n'a pas de tile terrestre a proximité");
+                    throw new CantPutBuildingAtThisPosition("le port n'a pas de tile terrestre a proximité");
+
+                    
+                }
+
+            }
+            else{
+                throw new CantPutBuildingAtThisPosition("le port se pose sur la mer");
+            }
+        }
+        else{
+            if(!this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile")){
+                this.Board.setBuildingAtPosition(building, x, y);
+                System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
+            }
+            else{
+                throw new CantPutBuildingAtThisPosition("can't put terrestrial building on sea");
+            }
+        }
+    
+        
     }
 
 

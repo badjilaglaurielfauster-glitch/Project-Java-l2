@@ -1,6 +1,7 @@
 package util;
 import java.lang.*;
 import java.util.*;
+import util.GameManager;
 
 import ares.buildingAres.Camp;
 
@@ -9,14 +10,35 @@ public class GameMain {
     public static void main(String[] args) {
         GameManager gManager = new GameManager(null, null);
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display();
+        gManager.getBoard().display(true);
         System.out.println("\n");
         gManager.printAllPricesBuilds();
-        gManager.setBuildingAtPosition(new Port(), 3, 4);
-        gManager.setBuildingAtPosition(new Camp(2), 5, 6);
-        gManager.setBuildingAtPosition(new Port(), 2, 2);
-        gManager.setBuildingAtPosition(new Port(), 1,1);
+        Random randomPos = new Random();
+        
+        for (int i = 0 ;i<10;i++){
+            int posX = randomPos.nextInt(10);
+            int posY = randomPos.nextInt(10);
+            try{
+                gManager.setBuildingAtPosition(new Port(),posX ,posY);
 
+            }
+            catch(CantPutBuildingAtThisPosition e){
+                System.out.println("exeption ici : " + posX + "  " + posY);
+            }
+
+        }
+        for (int i = 0 ;i<10;i++){
+            int posX = randomPos.nextInt(10);
+            int posY = randomPos.nextInt(10);
+            try{
+                gManager.setBuildingAtPosition(new Camp(1),posX ,posY);
+
+            }
+            catch(CantPutBuildingAtThisPosition e){
+                System.out.println("exeption ici : " + posX + "  " + posY);
+            }
+
+        }
 
         
 

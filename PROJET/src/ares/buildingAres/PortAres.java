@@ -6,7 +6,7 @@ public class PortAres extends Port {
 
 
     public PortAres(Position position){
-        super(position);
+        
     }
 
 

@@ -4,11 +4,12 @@ import java.util.*;
 import util.GameManager;
 
 import ares.buildingAres.Camp;
+import demeter.PlayerDemeter;
 
 public class GameMain {
 
     public static void main(String[] args) {
-        GameManager gManager = new GameManager(null, null);
+        GameManager gManager = new GameManager(new PlayerDemeter("player1"), new PlayerDemeter("player2"));
         gManager.getBoard().trucBoard();
         gManager.getBoard().display(true);
         System.out.println("\n");
@@ -39,6 +40,8 @@ public class GameMain {
             }
 
         }
+
+        System.out.println(gManager.getCurrentPlayer().getBuildings());
 
         
 

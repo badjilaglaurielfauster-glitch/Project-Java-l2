@@ -141,15 +141,14 @@ public class GameManager {
                     }
                 }
                 if (!Trouve) {
-                    System.out.println("le port n'a pas de tile terrestre a proximité");
-                    throw new CantPutBuildingAtThisPositionException("le port n'a pas de tile terrestre a proximité");
+                    throw new CantPutBuildingAtThisPositionException("le port n'a pas d'ile terrestre a proximité");
 
                     
                 }
 
             }
             else{
-                throw new CantPutBuildingAtThisPositionException("le port se pose sur la mer");
+                throw new CantPutBuildingAtThisPositionException("le port se pose uniquement sur la mer");
             }
         }
         else{

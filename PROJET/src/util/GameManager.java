@@ -11,22 +11,46 @@ public class GameManager {
 
     protected Player player1;
     protected Player player2;
+    protected Player currentPlayer;
     protected Board Board;
 
 
     public GameManager(Player player1,Player player2){
         this.player1 = player1;
         this.player2 = player2;
+        this.currentPlayer = player1;
         this.Board = new Board(10, 10);
     }
 
+    public Player getCurrentPlayer () {
 
+        return this.currentPlayer;
+    }
+
+    /*
+     * swaps the current player
+     */
+    public void swapPlayer(){
+        if (this.currentPlayer.equals(this.player1)){
+            this.currentPlayer = this.player2;
+        }
+        else {
+            this.currentPlayer = this.player1;
+        }
+    }
+
+    /**
+     * provide the Board
+     * @return the Board 
+     */
     public Board getBoard(){
         return this.Board;
     }
 
 
-
+    /**
+     * prints out a serie of information regarding the cost of each building
+     */
     public void printAllPricesBuilds(){
 
         System.out.println("Port, cost -> Sheep:2 Wood:1");
@@ -37,7 +61,13 @@ public class GameManager {
 
     }
 
-
+    /**
+     * sets a building at a wanted position in the board
+     * @param building the building
+     * @param x abciss
+     * @param y ordonee
+     * @throws CantPutBuildingAtThisPositionException if the building placement does not follow game rules
+     */
     public void setBuildingAtPosition(Building building,int x,int y) throws CantPutBuildingAtThisPositionException{
         
         
@@ -99,6 +129,7 @@ public class GameManager {
                             this.Board.setBuildingAtPosition(building, dir.getDirX(), dir.getDirY());
                             System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType() +"("+x+","+y+")");
                             Trouve = true;
+                            this.currentPlayer.addBuilding(building);
                             break;
                         }
                     }
@@ -122,6 +153,8 @@ public class GameManager {
             if(!this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile")){
                 this.Board.setBuildingAtPosition(building, x, y);
                 System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
+                this.currentPlayer.addBuilding(building);
+            
             }
             else{
                 throw new CantPutBuildingAtThisPositionException("can't put terrestrial building on sea");

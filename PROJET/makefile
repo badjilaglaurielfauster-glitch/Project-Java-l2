@@ -2,6 +2,8 @@ all: doc compiltest compilclasse exectest execmain
 
 doc:
 	javadoc -d doc -sourcepath src -subpackages demeter
+	javadoc -d doc -sourcepath src -subpackages util
+	javadoc -d doc -sourcepath src -subpackages ares
 
 compiltest:
 	javac -classpath junit-console.jar:classes test/ares/*.java -d classes

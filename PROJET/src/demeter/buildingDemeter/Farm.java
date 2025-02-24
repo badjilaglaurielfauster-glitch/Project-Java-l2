@@ -10,7 +10,10 @@ public class Farm extends Building {
     }
 
     @Override
-     /**return true if this building can evolve */
+     /**
+      * true if this building can evolve
+      * @return boolean
+      */
     public boolean canEvolve() {
         return true;
     }

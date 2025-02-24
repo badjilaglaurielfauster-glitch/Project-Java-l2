@@ -152,9 +152,13 @@ Pour la semaine prochaine nous chercherons a afficher sur le terminal les inform
 
 ### Ce qui a été réalisé
 
+Nous avons avancé sur les différents port, sur l'affichage au niveau du Board. La documentation et les tests seront bientôt terminé en vu du livrable 2.
+
 ### Difficultés rencontrées
+La modélisation des Ports et des buildings.
 
 ### Objectifs pour la semaine
+Terminer livrable 2 et commencer le livrable 3 sur les Actions.
 
 ## Semaine 8
 

@@ -1,6 +1,8 @@
 package demeter.buildingDemeter;
+import util.Building;
+import util.CantEvolveException;
 
-public class Farm {
+public class Farm extends Building {
 
     
     public Farm(int dimension){

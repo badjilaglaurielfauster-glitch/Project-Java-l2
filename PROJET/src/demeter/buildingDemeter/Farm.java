@@ -1,5 +1,38 @@
 package demeter.buildingDemeter;
 
 public class Farm {
+
+    
+    public Farm(int dimension){
+        super("Farm", dimension);
+    }
+
+    @Override
+     /**return true if this building can evolve */
+    public boolean canEvolve() {
+        return true;
+    }
+
+    @Override
+    /**return a new building evolved
+     * @return the evolution of thi building
+     * @throws CantEvolveException
+     */
+    public Building evolve() throws CantEvolveException {
+        if(this.canEvolve()){
+            return new Exploitation(this.getDimension());
+        }
+        throw new CantEvolveException("This Building can't evolve");
+    }
+
+    @Override
+    /**return the coefficient multiplicateur du Building
+     * @return the coefficient multiplicateur du Building
+     */
+    public int getMultiplier() {
+       return 1;
+    }
+
+    
     
 }

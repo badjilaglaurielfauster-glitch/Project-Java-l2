@@ -118,7 +118,9 @@ public class GameManager {
 
 
 
+        if(this.Board.getIslandAtPostion(x, y).getBuilding() == null){
 
+        
         if(building.getType().equals("Port")){
             if (this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile")){
 
@@ -130,6 +132,7 @@ public class GameManager {
                             System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType() +"("+x+","+y+")");
                             Trouve = true;
                             this.currentPlayer.addBuilding(building);
+                            building.setPosition(new Position(x, y));
                             break;
                         }
                     }
@@ -154,11 +157,15 @@ public class GameManager {
                 this.Board.setBuildingAtPosition(building, x, y);
                 System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
                 this.currentPlayer.addBuilding(building);
+                building.setPosition(new Position(x, y));
             
             }
             else{
                 throw new CantPutBuildingAtThisPositionException("can't put terrestrial building on sea");
             }
+        }}
+        else{
+            throw new CantPutBuildingAtThisPositionException("batiment deja placé ici");
         }
     
         

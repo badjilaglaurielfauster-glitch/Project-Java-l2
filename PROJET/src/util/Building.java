@@ -78,6 +78,9 @@ public abstract class Building {
     public abstract boolean canEvolve();
 
 
+    /**add a the warrior to this building */
+    public abstract void addWarrior(int n);
+
 
     /**this building evolve in other type */
     public abstract Building evolve() throws CantEvolveException;

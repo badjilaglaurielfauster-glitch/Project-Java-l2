@@ -3,9 +3,11 @@ package ares.buildingAres ;
 import util.*;
 
 public class Camp extends Building{
+    private int wr;  
 
     public Camp( int wr) {
         super("Camp",wr );
+        this.wr = wr;
         
     }
 
@@ -22,7 +24,8 @@ public class Camp extends Building{
      * @param warr nb warrior to add
      */
     public void addWarrior(int warr){
-         super.dimension += warr;
+         this.wr += warr;
+         this.dimension += this.wr;
     }
 
     @Override

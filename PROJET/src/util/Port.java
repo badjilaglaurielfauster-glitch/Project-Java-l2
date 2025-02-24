@@ -24,6 +24,12 @@ public class Port extends Building {
         return 0;
     }
 
+    @Override
+    public void addWarrior(int n) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addWarrior'");
+    }
+
 
 
     

@@ -49,6 +49,9 @@ public class BuildingTest {
         p1.addWarriorToBuilding(pos1,3);
         assertTrue(b1.canEvolve());
         Building b3 = b1.evolve();
+
+        assertNotNull(b3);
+        assertEquals(Camp.class, b3.getClass());
         assertEquals(6, b3.getDimension());
     }
     

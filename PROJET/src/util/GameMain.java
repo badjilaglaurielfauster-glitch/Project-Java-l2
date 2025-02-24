@@ -43,7 +43,9 @@ public class GameMain {
 
         System.out.println(gManager.getCurrentPlayer().getBuildings());
 
-        
+        for (Building building : gManager.getCurrentPlayer().getBuildings()){
+            System.out.println(building.getPosition().getX() + " " +building.getPosition().getY() );
+        }
 
 
     

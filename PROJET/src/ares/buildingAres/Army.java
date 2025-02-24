@@ -13,6 +13,7 @@ public class Army extends Building{
         if (wr < 1) {
             throw new WarriorMinimumException("1 warrior minimum to build an army");
         }
+        this.wr = wr;
     }
 
     /**
@@ -20,7 +21,7 @@ public class Army extends Building{
      * @return boolean
      */
     public boolean canEvolve(){
-     return this.wr > 5 ;        
+     return this.wr >= 5 ;        
 
     }
     
@@ -30,7 +31,7 @@ public class Army extends Building{
      */
     public void addWarrior(int warr){
         this.wr += warr;
-        this.dimension += wr;
+        this.dimension += this.wr;
     }
 
 
@@ -38,11 +39,11 @@ public class Army extends Building{
      * this building evolve if canEvolve is true
      * @return new Camp if can evlove is true
     */
-    public Building evolve(){
+    public Building evolve() throws CantEvolveException{
         if (this.canEvolve()){
             return new Camp(wr);
         }
-                return null;
+         throw new CantEvolveException("This building cannot evolve");
     }
 
     /**

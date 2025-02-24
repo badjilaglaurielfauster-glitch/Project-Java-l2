@@ -10,8 +10,19 @@ public class Camp extends Building{
     }
 
     @Override
+    /**return true if this building can evolve
+     * @return true if this building can evolve
+     */
     public boolean canEvolve() {
        return false;
+    }
+
+    
+    /**add a warrior to this building (special ares)
+     * @param warr nb warrior to add
+     */
+    public void addWarrior(int warr){
+         super.dimension += warr;
     }
 
     @Override

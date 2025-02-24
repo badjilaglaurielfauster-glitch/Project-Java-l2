@@ -3,6 +3,9 @@ package ares;
 
 
 
+import ares.buildingAres.Army;
+import ares.buildingAres.Camp;
+import demeter.BuildingDemeterTest;
 import util.*;
 
 public class PlayerAres extends Player {
@@ -23,6 +26,22 @@ public class PlayerAres extends Player {
         nbWarriors += quantity;
     }
     
+
+
+    /**add a warrior to the building
+     * @param warr the number of warrior to add
+     */
+    public void addWarriorToBuilding(Position pos, int number){
+        for (Building b : buildings) {
+            if (b instanceof Camp && b.getPosition().equals(pos)) {
+                ((Army) b).addWarrior(number);
+             
+            }
+        }
+    
+    }
+
+
 
 
     /** remove warrior to the number of warrior for this player

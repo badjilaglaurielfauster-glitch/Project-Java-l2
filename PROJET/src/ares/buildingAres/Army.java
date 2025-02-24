@@ -9,11 +9,9 @@ public class Army extends Building{
     private int wr;
 
     public Army(int wr) throws WarriorMinimumException{
+        super("Army",wr);
         if (wr < 1) {
             throw new WarriorMinimumException("1 warrior minimum to build an army");
-        }
-        else {
-            super("Army",wr);
         }
     }
 
@@ -24,6 +22,15 @@ public class Army extends Building{
     public boolean canEvolve(){
      return this.wr > 5 ;        
 
+    }
+    
+    
+    /**add a warrior to this building (special ares)
+     * @param warr nb warrior to add
+     */
+    public void addWarrior(int warr){
+        this.wr += warr;
+        this.dimension += wr;
     }
 
 

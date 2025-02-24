@@ -13,14 +13,14 @@ import demeter.buildingDemeter.Farm;
 public class BuildingTest {
     private Building b1;
     private Building b2;
-    private Player p1;
+    private PlayerAres p1;
     private Position pos1;
     private Position pos2;
 
 
     @BeforeEach
-    public void Initialize() {
-        b1 = new Camp(6);
+    public void Initialize() throws WarriorMinimumException {
+        b1 = new Army(3);
         b2 = new Farm(2);
         p1 = new PlayerAres("Jacques",9);
         pos1 = new Position(3, 4);
@@ -38,15 +38,18 @@ public class BuildingTest {
         assertEquals(pos1, b1.getPosition());
         assertEquals(pos2, b2.getPosition());
         assertEquals(p1, b1.getOwner());
-        assertEquals(6, b1.getDimension());
+        assertEquals(3, b1.getDimension());
         assertEquals(2, b2.getDimension());
-        assertEquals(2, b1.getMultiplier());
+        assertEquals(1, b1.getMultiplier());
 
     }
 
     @Test
-    public void WorkWell(){
-        
+    public void WorkWell() throws CantEvolveException{
+        p1.addWarriorToBuilding(pos1,3);
+        assertTrue(b1.canEvolve());
+        Building b3 = b1.evolve();
+        assertEquals(6, b3.getDimension());
     }
     
 }

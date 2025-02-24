@@ -3,9 +3,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
 import ares.buildingAres.Camp;
 import util.Building;
+import util.CantEvolveException;
 
 class ArmyTest {
 
@@ -13,7 +15,7 @@ class ArmyTest {
     private Army army2;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws WarriorMinimumException {
         army2 = new Army(3);
         army3 = new Army(6);
     }
@@ -24,7 +26,7 @@ class ArmyTest {
         assertTrue(army3.canEvolve());
     }
     @Test
-    public void evolveTest() {
+    public void evolveTest() throws CantEvolveException {
         assertNull(army2.evolve());
         Building camp = army3.evolve();
         assertTrue(camp instanceof Camp); 

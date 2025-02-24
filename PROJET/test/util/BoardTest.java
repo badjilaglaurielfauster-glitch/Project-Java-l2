@@ -13,13 +13,13 @@ public class BoardTest {
 
     @Test
     public void isProximityRuleValid(){
-        Board board = new Board(7, 7);
+        Board board = new Board(10, 10);
         assertTrue(board.validateProximityRule());
-        Board board2 = new Board(7, 7);
-        Board board3 = new Board(7, 7);
-        Board board4 = new Board(7, 7);
-        Board board5 = new Board(7, 7);
-        Board board6 = new Board(7, 7);
+        Board board2 = new Board(10, 10);
+        Board board3 = new Board(10, 10);
+        Board board4 = new Board(10, 10);
+        Board board5 = new Board(10, 10);
+        Board board6 = new Board(10, 10);
         assertTrue(board2.validateProximityRule());
         assertTrue(board3.validateProximityRule());
         assertTrue(board4.validateProximityRule());
@@ -32,14 +32,14 @@ public class BoardTest {
 
     @Test
     public void VisProximityRuleValid(){
-        Board board = new Board(7, 7);
+        Board board = new Board(10, 10);
         board.trucBoard();
         assertTrue(board.validateBoard());
-        Board board2 = new Board(7, 7);
-        Board board3 = new Board(7, 7);
-        Board board4 = new Board(7, 7);
-        Board board5 = new Board(7, 7);
-        Board board6 = new Board(7, 7);
+        Board board2 = new Board(10, 10);
+        Board board3 = new Board(10, 10);
+        Board board4 = new Board(10, 10);
+        Board board5 = new Board(10, 10);
+        Board board6 = new Board(10, 10);
         board2.trucBoard();
         board3.trucBoard();
         board4.trucBoard();

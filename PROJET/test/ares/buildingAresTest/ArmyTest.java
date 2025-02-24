@@ -1,0 +1,37 @@
+package ares.buildingAresTest;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import ares.buildingAres.Army;
+import ares.buildingAres.Camp;
+import util.Building;
+
+class ArmyTest {
+
+    private Army army3;
+    private Army army2;
+
+    @BeforeEach
+    public void setUp() {
+        army2 = new Army(3);
+        army3 = new Army(6);
+    }
+
+    @Test
+    public void canEvolveTest() {
+        assertFalse(army2.canEvolve());
+        assertTrue(army3.canEvolve());
+    }
+    @Test
+    public void evolveTest() {
+        assertNull(army2.evolve());
+        Building camp = army3.evolve();
+        assertTrue(camp instanceof Camp); 
+    }
+
+    @Test
+    public void getMultiplierTest() {
+        assertEquals(1, army2.getMultiplier());
+    }
+}

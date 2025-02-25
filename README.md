@@ -40,9 +40,16 @@ Toutes les difficultés ont été résolu pour ce livrable. Les objectifs ont to
 
 ## Livrable 2
 
+Voici les diagrammes UML des buildings :
+
 ### Atteinte des objectifs
 
+Nous avons atteints l'objectif du livrable 2 à savoir les buildings, pour ares et pour demeter. Nous avons choisis l'héritage afin de faire hériter chaque buildings des différents jeux d'une classe communes à savoir Building et le port qu'ils ont en communs. Les buildings seront ainsi modifié lors de la mise en oeuvre des règles et des actions du joueur.
+Les Test sont effectué et la documentation également.
+
 ### Difficultés restant à résoudre
+
+Les objectifs ont tous été atteints, cependant, il nous restera à résoudre les actions du joueur sur ces buildings, à voir lors du prochain livrable.
 
 ## Livrable 3
 

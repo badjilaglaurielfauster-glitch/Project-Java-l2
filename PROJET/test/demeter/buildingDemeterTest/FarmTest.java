@@ -1,4 +1,4 @@
-package demeter.buildingDemeter;
+package demeter.buildingDemeterTest;
     
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;

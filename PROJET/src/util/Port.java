@@ -21,7 +21,7 @@ public class Port extends Building {
 
     @Override
     public int getMultiplier() {
-        return 0;
+        return 1;
     }
 
     @Override

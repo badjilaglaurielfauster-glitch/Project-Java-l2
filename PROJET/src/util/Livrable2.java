@@ -88,15 +88,17 @@ public class Livrable2 {
         System.out.println();
         System.out.println();
         System.out.println();
-        System.out.println("liste de tout les batiments de Player1");
-        System.out.println(gManager.getCurrentPlayer().getBuildings());
+        System.out.println("liste de tout les batiments de Player1 : ");
+        for (Building b : gManager.getCurrentPlayer().getBuildings()) {
+            System.out.print(b.getType());
+            
+        }
+        
 
         
         
-        
-        for (Building building : gManager.getCurrentPlayer().getBuildings()){
-            System.out.println(building.getPosition().getX()+ " " + building.getPosition().getY());
-        }
+
+        gManager.getBoard().displayYield();
 
         
 

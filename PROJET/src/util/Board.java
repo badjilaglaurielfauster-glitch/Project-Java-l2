@@ -278,6 +278,22 @@ public boolean isValidTile(int x, int y) {
 
 
 
+/**manage the yield of all the islands in the board */
+public void displayYield(){
+
+    for(int i=0;i<this.rows;i++){
+        for(int j=0;j<this.columns;j++){
+            if(this.grid[i][j].getBuilding() != null){
+                Yield res = this.grid[i][j].produceRessource();
+                System.out.println("Tile(" + i + "," + j +") produces " + res.getQuantity() +" "+ res.getRessources());
+            }
+
+        }
+    }
+}
+
+
+
 
     
 }

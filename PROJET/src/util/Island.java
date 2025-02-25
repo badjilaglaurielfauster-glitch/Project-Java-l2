@@ -57,6 +57,11 @@ public class Island {
     public Yield produceRessource(){
         int coeff = (this.building != null)? this.building.getMultiplier() : 1;
         Yield yield = this.tile.produceRessources();
+
+        if (yield == null) {  
+        System.out.println("Erreur: produceRessources() a retourné null pour la tuile " + this.getType());
+        return null; 
+    }
         return new Yield(yield.getRessources(), yield.getQuantity()*coeff);
 
     }

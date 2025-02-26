@@ -22,15 +22,9 @@ exectest:
 execmain:
 	java -classpath classes util.GameMain
 
+livrable2:
+	javac -sourcepath src src/util/*.java -d classes
+	javac -sourcepath src src/ares/*.java -d classes
+	javac -sourcepath src src/demeter/*.java -d classes
+	java -classpath classes util.livrable2
 
-## Pour executer le programme on utilise la commande :
-
-### java -classpath classes ~.~
-
-### L'exécution du ~.jar : 
-
-# java -jar ~.jar
-
-### La création du JAR au main de  : 
-
-### jar cvfe ~.jar ~.~ -C classes 

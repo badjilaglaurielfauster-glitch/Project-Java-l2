@@ -26,5 +26,5 @@ livrable2:
 	javac -sourcepath src src/util/*.java -d classes
 	javac -sourcepath src src/ares/*.java -d classes
 	javac -sourcepath src src/demeter/*.java -d classes
-	java -classpath classes util.livrable2
+	java -classpath classes util.Livrable2
 

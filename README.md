@@ -47,7 +47,8 @@ Voici les diagrammes UML des buildings :
 ### Atteinte des objectifs
 
 Nous avons atteints l'objectif du livrable 2 à savoir les buildings, pour ares et pour demeter. Nous avons choisis l'héritage afin de faire hériter chaque buildings des différents jeux d'une classe communes à savoir Building et le port qu'ils ont en communs. Les buildings seront ainsi modifié lors de la mise en oeuvre des règles et des actions du joueur.
-Les Test sont effectué et la documentation également.
+Les Test sont effectué et la documentation également. Le Game manager a été modifié afin de créer les règles du jeu. On a modifié le Board afin de mieux visualiser le tableau pour le joueur. Cela se fera aux prochains livrables.
+Le livrable2.java est à execécuter avec l'aide du makefile.
 
 ### Difficultés restant à résoudre
 

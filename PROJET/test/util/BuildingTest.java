@@ -4,11 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ares.PlayerAres;
-import ares.WarriorMinimumException;
-import ares.buildingAres.Army;
-import ares.buildingAres.Camp;
-import demeter.buildingDemeter.Farm;
+import ares.*;
+import ares.buildingAres.*;
+import demeter.buildingDemeter.*;
 
 public class BuildingTest {
     private Building b1;

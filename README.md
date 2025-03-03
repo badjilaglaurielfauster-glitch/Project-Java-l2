@@ -172,11 +172,20 @@ Terminer livrable 2 et commencer le livrable 3 sur les Actions.
 
 ## Semaine 8
 
+
 ### Ce qui a été réalisé
+
+Nous avons commencé par reglé les differents problemes évoqués pour la realisation du livrable 2, notamment celui du diagramme UML complet et en pdf, celui de la compilation et l'execution des tests et les details sur l'affichage du plateau.
+Nous avons ensuite crée deux methodes dans player notamment pour verifier si le joueur a assez de ressources pour l'action et ensuite pour depenser ses ressources pour faire l'action choisie.
+Nous avons enfin commencé la modelisation des Actions. Pour cela nous avons créer une interface Action avec une methode act et une methode renvoyant le nom de l'action choisie. Nous avons choisi de modeliser l'action comme Interface car nous n'avons pas besoin de beaucoup d'element pour les actions juste de ses deux methodes donc pas de necessité de creer une classe Abstraite. Nous avons ensuite creer differentes classes selon le jeu choisie qui implementes les methodes de l'interface
 
 ### Difficultés rencontrées
 
+L'implementation de la methode principale act selon l'action choisie par le joueur notamment le fait qu'on doit gerer les entrées sur le terminal du joueur autrement dit l'interaction avec le jouer.
+
 ### Objectifs pour la semaine
+
+Finir la methode principale des actions et pouvoir ensuite gerer la relation player action et plateau. Gerer l'affichage  de tous les elements necessaire et avancer sur le livrable 3
 
 ## Semaine 9
 

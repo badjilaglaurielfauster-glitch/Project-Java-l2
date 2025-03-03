@@ -133,6 +133,35 @@ public void addAction(Action action) {
      * @param action The action the player will perform.
      */
     public abstract void act(Action action);
+
+
+
+    /**return true if the player has enough ressources for doing this action
+     * @param cost the cost of this action
+     * @return true if the ^player has enough ressources to do this action
+     */
+    public boolean hasEnoughMoney(Map<Ressources,Integer> cost){
+
+        for(Map.Entry<Ressources,Integer> entry : cost.entrySet()){
+            Ressources res = entry.getKey();
+            int amount = entry.getValue();
+
+            if (resources.getOrDefault(res, 0) < amount) {
+                return false; 
+            }
+        }
+    
+    return true;
+    }
+
+    /**spend all the ressources player needs for this action 
+     * @param cost the cost of this action
+     */
+    public void spendRessources(Map<Ressources,Integer> cost){
+        for(Map.Entry<Ressources, Integer> entry : cost.entrySet()) {
+            removeResource(entry.getKey(), entry.getValue());
+        }
+    }
 }
 
 

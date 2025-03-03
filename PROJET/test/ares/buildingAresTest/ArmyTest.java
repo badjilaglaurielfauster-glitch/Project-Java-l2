@@ -27,7 +27,7 @@ class ArmyTest {
     }
     @Test
     public void evolveTest() throws CantEvolveException {
-        assertNull(army2.evolve());
+        assertThrows(CantEvolveException.class,() ->army2.evolve());
         Building camp = army3.evolve();
         assertTrue(camp instanceof Camp); 
     }

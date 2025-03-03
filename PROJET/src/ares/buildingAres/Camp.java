@@ -25,7 +25,7 @@ public class Camp extends Building{
      */
     public void addWarrior(int warr){
          this.wr += warr;
-         this.dimension += this.wr;
+         this.dimension = this.wr;
     }
 
     @Override

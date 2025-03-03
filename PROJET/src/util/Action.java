@@ -1,5 +1,12 @@
 package util;
 
-public class Action {
+public interface Action {
+    public void act();
+    
+    
+    public String getActionName();
+
+
+
     
 }

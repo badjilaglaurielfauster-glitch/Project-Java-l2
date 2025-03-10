@@ -1,6 +1,7 @@
 package ares.actionAres;
 
 import ares.PlayerAres;
+import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
 import util.*;
 import java.util.*;
@@ -54,7 +55,7 @@ public class BuildArmy implements Action{
 
 
     @Override
-    public void act() {
+    public void act() throws CantMakeThisActionException {
         
         
         Map<Ressources,Integer> cost = new HashMap<>();
@@ -80,11 +81,18 @@ public class BuildArmy implements Action{
                     System.out.println("Le nombre doit etre entre 1 et 5");
                 }
                 else{
-                    Army army = new Army(nb_warr);
-                    p1.addBuilding(army);
-                    this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
-                }
+                    try {
+                        Army army = new Army(nb_warr);
+                        p1.addBuilding(army);
+                        this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
+                    }
+                        
+                     catch (Exception e) {
+                        System.out.println("Il faut que le nombre de joueurs soit entre 1 et 5");
+                    }
+                   
 
+                }
             }
 
           

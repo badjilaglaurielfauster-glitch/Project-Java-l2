@@ -1,14 +1,12 @@
 package ares.actionAres;
 
+
 import java.util.HashMap;
 import java.util.Map;
 
-import util.Action;
+import util.*;
 
 import ares.PlayerAres;
-import util.CantMakeThisActionException;
-import util.GameManager;
-import util.Ressources;
 
 public class Add5WarriorInStock implements Action {
 

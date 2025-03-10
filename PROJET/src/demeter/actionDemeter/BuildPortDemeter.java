@@ -1,7 +1,68 @@
 package demeter.actionDemeter;
 
+import java.util.*;
+
+import ares.PlayerAres;
 import util.*;
 
 public class BuildPortDemeter implements Action {
+
+    private GameManager g;
+
+    public BuildPortDemeter(GameManager g){
+        this.g = g;
+    }
+
+    @Override
+    public String getActionName() {
+       return "Construire un port (cout : 1 blé, 2 moutons)";
+    }
     
+    /**return the position given by the player
+     * @return the position given by the player
+     */
+    public Position getPosition(){
+
+        System.out.println("Entrez deux nombres separes par un espace (position) : ");
+        String input = scanner.nextLine().trim();
+        String [] li = input.split(" ");
+        if(li.length != 2){
+            System.out.println("Invalid input. We need two numbers");
+            return null;
+            
+        }
+        try  {
+             int l = Integer.parseInt(li[0] );
+             int c = Integer.parseInt(li[1] );
+
+             Position pos = new Position(l, c);
+
+        
+        return pos;
+            
+        } catch (Exception e) {
+           System.out.println("Entrez invalide veuillez rentrez deux nombres valides.");
+        }
+                return null;
+
+    }
+
+    @Override
+    public void act() throws CantMakeThisActionException {
+
+        Map<Ressources,Integer> cost = new HashMap<>();
+        cost.put(Ressources.WHEAT, 1);
+        cost.put(Ressources.SHEEP, 2);
+
+        PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
+
+        if(p1.hasEnoughMoney(cost)){
+            
+        }
+
+
+        
+    }
+
+   
 }

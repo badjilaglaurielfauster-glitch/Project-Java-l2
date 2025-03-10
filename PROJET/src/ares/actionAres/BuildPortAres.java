@@ -31,20 +31,17 @@ public class BuildPortAres implements Action{
      */
     public Position getPosition(){
 
-        
-        int l = -1;
-        int c = -1;
-
-
-        String input = scanner.nextLine();
+        System.out.println("Entrez deux nombres separes par un espace (position) : ");
+        String input = scanner.nextLine().trim();
         String [] li = input.split(" ");
         if(li.length != 2){
             System.out.println("Invalid input. We need two numbers");
+            return null;
             
         }
         try  {
-             l = Integer.parseInt(li[0] );
-             c = Integer.parseInt(li[1] );
+             int l = Integer.parseInt(li[0] );
+             int c = Integer.parseInt(li[1] );
 
              Position pos = new Position(l, c);
 
@@ -52,7 +49,7 @@ public class BuildPortAres implements Action{
         return pos;
             
         } catch (Exception e) {
-           System.out.println("Invalid input, we need two numbers");
+           System.out.println("Entrez invalide veuillez rentrez deux nombres valides.");
         }
                 return null;
 
@@ -80,6 +77,7 @@ public class BuildPortAres implements Action{
                 try {
                     this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
                     p1.addBuilding(port);
+                    p1.spendRessources(cost);
                     System.out.println("Le port a bien été construit à la position : ("+pos.getX() + "," + pos.getY() + ")");
 
                     

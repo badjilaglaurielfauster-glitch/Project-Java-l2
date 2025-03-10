@@ -23,20 +23,17 @@ public class BuildArmy implements Action{
      */
     public Position getPosition(){
 
-        
-        int l = -1;
-        int c = -1;
+        System.out.println("Entrez deux nombres separé par un espace : ");
 
-
-        String input = scanner.nextLine();
+        String input = scanner.nextLine().trim();
         String [] li = input.split(" ");
         if(li.length != 2){
             System.out.println("Invalid input. We need two numbers");
-            
+            return null;
         }
         try  {
-             l = Integer.parseInt(li[0] );
-             c = Integer.parseInt(li[1] );
+            int l = Integer.parseInt(li[0] );
+            int c = Integer.parseInt(li[1] );
 
              Position pos = new Position(l, c);
 
@@ -44,9 +41,11 @@ public class BuildArmy implements Action{
         return pos;
             
         } catch (Exception e) {
-           System.out.println("Invalid input, we need two numbers");
+           System.out.println("Entrez invalide veuillez rentrez deux nombres valides.");
         }
                 return null;
+        
+               
 
     }
 
@@ -75,23 +74,24 @@ public class BuildArmy implements Action{
 
                 System.out.println("Combien de guerriers voulez vous dans cette armée? (Max 5)");
 
-                int nb_warr = scanner.nextInt();
+                String input = scanner.nextLine();
+                int nb_warr;
 
-                if(nb_warr < 1 || nb_warr > 5){
-                    System.out.println("Le nombre doit etre entre 1 et 5");
+                try {
+                    nb_warr = Integer.parseInt(input);
+                    if (nb_warr < 1 || nb_warr > 5) {
+                        System.out.println("Erreur : nombre invalide car ne respecte pas les limites du nombres de guerriers dans armée");
+                        return;
+                    }
+                    Army army =  new Army(nb_warr);
+                    p1.addBuilding(army);
+                    this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
+                } catch (NumberFormatException | WarriorMinimumException e) {
+                    System.out.println("Erreur : entrée non valide. Construction annulée.");
+                    return;
                 }
-                else{
-                    try {
-                        Army army = new Army(nb_warr);
-                        p1.addBuilding(army);
-                        this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
-                        System.out.println("Une armée a bien été construite a la position : ("+pos.getX() + "," + pos.getY() + ")" );
-                    }
-                        
-                     catch (Exception e) {
-                        System.out.println("Il faut que le nombre de joueurs soit entre 1 et 5");
-                        System.out.println("Le batiment doit etre sur une tuile non mer");
-                    }
+
+                
                    
 
                 }
@@ -108,7 +108,7 @@ public class BuildArmy implements Action{
 
         
         
-    }
+    
 
     @Override
     /**return the name of this action

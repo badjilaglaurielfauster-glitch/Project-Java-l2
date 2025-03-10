@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-import ares.PlayerAres;
+
 
 
 public class BuildFarm implements Action {
@@ -39,10 +39,12 @@ public class BuildFarm implements Action {
         if(p1.hasEnoughMoney(cost)){
             System.out.println("Selectionnez une position dans le plateau");
             System.out.println("Quel est la coordonnée de X voulu pour votre action ?");
+            @SuppressWarnings("resource")
             Scanner scanner1 = new Scanner(System.in);
             int valueX = scanner1.nextInt();
 
             System.out.println("Quel est la coordonnée de Y voulu pour votre action ?");
+            @SuppressWarnings("resource")
             Scanner scanner2 = new Scanner(System.in);
             int valueY = scanner2.nextInt();
 

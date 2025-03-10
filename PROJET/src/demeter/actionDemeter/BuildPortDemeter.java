@@ -3,14 +3,17 @@ package demeter.actionDemeter;
 import java.util.*;
 
 import ares.PlayerAres;
+import ares.buildingAres.PortAres;
 import util.*;
 
 public class BuildPortDemeter implements Action {
 
     private GameManager g;
+  
 
     public BuildPortDemeter(GameManager g){
         this.g = g;
+       
     }
 
     @Override
@@ -21,7 +24,7 @@ public class BuildPortDemeter implements Action {
     /**return the position given by the player
      * @return the position given by the player
      */
-    public Position getPosition(){
+    public Position getPosition(Scanner scanner){
 
         System.out.println("Entrez deux nombres separes par un espace (position) : ");
         String input = scanner.nextLine().trim();
@@ -56,13 +59,29 @@ public class BuildPortDemeter implements Action {
 
         PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
 
-        if(p1.hasEnoughMoney(cost)){
-            
+        if (!p1.hasEnoughMoney(cost)) {
+            System.out.println("Vous n'avez pas assez de ressources.");
+            return;
         }
+
+        Scanner scanner = new Scanner(System.in);
+        Position pos = getPosition(scanner);
+        if (pos == null) return;
+
+        try {
+            PortAres port = new PortAres(pos);
+            this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
+            p1.addBuilding(port);
+            p1.spendRessources(cost);
+            System.out.println("Le port a été construit à la position : (" + pos.getX() + ", " + pos.getY() + ")");
+        } catch (Exception e) {
+            throw new CantMakeThisActionException("Le port ne peut pas être construit ici");
+        }
+    }
 
 
         
     }
 
    
-}
+

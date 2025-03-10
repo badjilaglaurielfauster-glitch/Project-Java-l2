@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-import org.hamcrest.core.Is;
 
 import ares.PlayerAres;
 import ares.buildingAres.Army;
@@ -31,10 +30,12 @@ public class UpgradeArmyInCamp implements Action {
             p1.spendRessources(cost);
             System.out.println("Selectionnez une position dans le plateau");
             System.out.println("Quel est la coordonnée de X voulu pour votre action ?");
+            @SuppressWarnings("resource")
             Scanner scanner1 = new Scanner(System.in);
             int valueX = scanner1.nextInt();
 
             System.out.println("Quel est la coordonnée de Y voulu pour votre action ?");
+            @SuppressWarnings("resource")
             Scanner scanner2 = new Scanner(System.in);
             int valueY = scanner2.nextInt();
 
@@ -48,6 +49,8 @@ public class UpgradeArmyInCamp implements Action {
                 if(army.canEvolve()){
                     try{
                         Camp camp = (Camp) army.evolve();
+                        p1.removeBuilding(army);
+                        p1.addBuilding(camp);
                     }
                     catch(Exception CantMakeThisActionException){
                         throw new CantMakeThisActionException("\"Aucune armée à cette position, amélioration impossible.");

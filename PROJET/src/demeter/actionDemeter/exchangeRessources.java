@@ -21,6 +21,7 @@ public class exchangeRessources implements Action{
      */
     public void act()throws CantMakeThisActionException{
         System.out.println("quelle ressource voulez vous obtenir? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
+        @SuppressWarnings("resource")
         Scanner scanner = new Scanner(System.in);
         int value = scanner.nextInt();
         HashMap<Ressources,Integer> ressource = new HashMap<>();

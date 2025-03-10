@@ -3,8 +3,6 @@ package ares;
 
 
 
-import ares.buildingAres.Army;
-import ares.buildingAres.Camp;
 import util.*;
 
 public class PlayerAres extends Player {

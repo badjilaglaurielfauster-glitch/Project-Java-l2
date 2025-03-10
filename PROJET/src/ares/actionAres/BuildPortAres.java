@@ -9,11 +9,10 @@ import util.*;
 
 public class BuildPortAres implements Action{
     private GameManager g;
-    private Scanner scanner;
-
+    
     public BuildPortAres(GameManager g){
         this.g = g;
-        this.scanner = new Scanner(System.in);
+       
     }
 
 
@@ -29,7 +28,7 @@ public class BuildPortAres implements Action{
     /**return the position given by the player
      * @return the position given by the player
      */
-    public Position getPosition(){
+    public Position getPosition(Scanner scanner){
 
         System.out.println("Entrez deux nombres separes par un espace (position) : ");
         String input = scanner.nextLine().trim();
@@ -61,6 +60,8 @@ public class BuildPortAres implements Action{
     @Override
     public void act() throws CantMakeThisActionException {
 
+        Scanner scanner = new Scanner(System.in);
+
         Map<Ressources,Integer> cost = new HashMap<>();
         cost.put(Ressources.WOOD,1);
         cost.put(Ressources.SHEEP,2);
@@ -69,7 +70,7 @@ public class BuildPortAres implements Action{
 
         if(p1.hasEnoughMoney(cost)){
             System.out.println("Veuillez entrez une position dans le plateau");
-            Position pos = this.getPosition();
+            Position pos = this.getPosition(scanner);
 
             if(pos != null){
                 PortAres port = new PortAres(pos);

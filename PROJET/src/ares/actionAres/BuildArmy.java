@@ -89,6 +89,7 @@ public class BuildArmy implements Action{
                         
                      catch (Exception e) {
                         System.out.println("Il faut que le nombre de joueurs soit entre 1 et 5");
+                        System.out.println("Le batiment doit etre sur une tuile non mer");
                     }
                    
 

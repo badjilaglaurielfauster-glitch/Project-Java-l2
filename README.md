@@ -191,9 +191,15 @@ Finir la methode principale des actions et pouvoir ensuite gerer la relation pla
 
 ### Ce qui a été réalisé
 
+Nous avons commencé l'implementation des differentes classes qui implementent de l'interface action. Nous avons ajouté a ses classes un attribut pour pouvoir acceder au joueur en fonction du joueur et du jeu.
+
 ### Difficultés rencontrées
 
+Les difficultés que nous avons rencontré proviennent de l'action pour le jeu Demeter notamment dans l'action consistant a utiliser le voleur. Nous avons egalemment eu du mal a géré les differentes excepetions propre au classes qui pertubaient l'interface.
+
 ### Objectifs pour la semaine
+
+Pour la semaine prochaine nous voulons finir les differentes implmentations pour toutes les actions du jeu. Nous voulons egalement terminer les tests pour les classes qui implementent l'interface Action
 
 ## Semaine 10
 

@@ -30,8 +30,14 @@ public class Army extends Building{
      * @param warr nb warrior to add
      */
     public void addWarrior(int warr){
-        this.wr += warr;
+        if(this.wr + warr <5){
+            this.wr += warr;
         this.dimension = this.wr;
+
+        }
+        else{
+            System.out.println("La dimension de l'armée ne peut pas depasser 5");
+        }
     }
 
 

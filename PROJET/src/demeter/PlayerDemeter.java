@@ -1,18 +1,28 @@
 package demeter;
 
 import util.Action;
+import util.CantMakeThisActionException;
 import util.Player;
 
 public class PlayerDemeter extends Player{
 
+    private int nbRobber;
+
     public PlayerDemeter(String name) {
             super(name);
-            
+            this.nbRobber = 0;            
         }
     
         @Override
     public void act(Action action) {
        
     }
+
+    public int getNbRobber(){
+        return this.nbRobber;
+    }
     
+     public void addRobber(){
+        this.nbRobber += 1;
+    }
 }

@@ -132,7 +132,17 @@ public void addAction(Action action) {
      *
      * @param action The action the player will perform.
      */
-    public abstract void act(Action action);
+    public void act(Action action) throws CantMakeThisActionException{
+
+        try{
+            action.act();
+
+        }
+        catch(CantMakeThisActionException e){
+            System.out.println("Impossible d'effectuer l'action : " + e.getMessage());
+        }
+
+    }
 
 
 

@@ -1,7 +1,6 @@
 package demeter;
 
 import util.Action;
-import util.CantMakeThisActionException;
 import util.Player;
 
 public class PlayerDemeter extends Player{

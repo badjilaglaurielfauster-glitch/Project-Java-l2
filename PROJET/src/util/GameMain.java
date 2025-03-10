@@ -1,8 +1,8 @@
 package util;
-import java.lang.*;
-import java.util.*;
-import util.GameManager;
 
+import java.util.*;
+
+import ares.actionAres.BuildArmy;
 import ares.buildingAres.Camp;
 import demeter.PlayerDemeter;
 
@@ -46,6 +46,28 @@ public class GameMain {
         for (Building building : gManager.getCurrentPlayer().getBuildings()){
             System.out.println(building.getPosition().getX() + " " +building.getPosition().getY() );
         }
+
+
+        //Test pour la construction d'une armée
+
+        System.out.println("\n== Test de Construction d'une armée==");
+
+        BuildArmy build = new BuildArmy(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(build);
+            System.out.println("Succes construction");
+        } catch (CantMakeThisActionException e) {
+           System.out.println("\nÉchec de la construction de l'armée : " + e.getMessage());
+
+        }
+
+        System.out.println("\nBâtiments du joueur après construction d'armée :");
+        for (Building building : gManager.getCurrentPlayer().getBuildings()) {
+            System.out.println(building.getPosition().getX() + " " + building.getPosition().getY());
+        }
+
+
 
 
     

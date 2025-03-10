@@ -1,13 +1,8 @@
 package util;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.List;
 
 import demeter.PlayerDemeter;
-import util.Direction;
-import util.TilesType.*;
-import util.CantMakeThisActionException;
+
 
 public class GameManager {
 

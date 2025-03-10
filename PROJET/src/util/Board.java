@@ -277,6 +277,13 @@ public boolean isValidTile(int x, int y) {
 //faites pas attention aux deux dernieres methodes c'est juste pour verifier que le tableau respecte les regles
 
 
+/**return the island at this position
+ * @param pos the position
+ * @return the island at this island
+ */
+public Island getIsland(Position pos){
+    return this.grid[pos.getX()][pos.getY()];
+}
 
 /**manage the yield of all the islands in the board */
 public void displayYield(){

@@ -1,4 +1,4 @@
-all: doc compiltest compilclasse exectest execmain
+all: doc compilclasse compiltest exectest execmain
 
 doc:
 	javadoc -d doc -sourcepath src -subpackages demeter

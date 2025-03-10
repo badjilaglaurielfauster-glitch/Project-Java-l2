@@ -1,4 +1,4 @@
-package ares.actionDemeter;
+package ares.actionAres;
 
 import java.util.HashMap;
 
@@ -10,6 +10,7 @@ public class BuildArmy implements Action{
     @Override
     public void act() {
         Map<Ressources,Integer> cost = new HashMap<>();
+        
         
     }
 

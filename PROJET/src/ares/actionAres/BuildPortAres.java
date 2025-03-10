@@ -4,6 +4,7 @@ package ares.actionAres;
 import java.util.*;
 
 import ares.PlayerAres;
+import ares.buildingAres.PortAres;
 import util.*;
 
 public class BuildPortAres implements Action{
@@ -70,12 +71,35 @@ public class BuildPortAres implements Action{
         PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
 
         if(p1.hasEnoughMoney(cost)){
-            System.out.println("");
+            System.out.println("Veuillez entrez une position dans le plateau");
+            Position pos = this.getPosition();
+
+            if(pos != null){
+                PortAres port = new PortAres(pos);
+
+                try {
+                    this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
+                    p1.addBuilding(port);
+                    System.out.println("Le port a bien été construit à la position : ("+pos.getX() + "," + pos.getY() + ")");
+
+                    
+                } catch (Exception e) {
+                    throw new CantMakeThisActionException("Le port ne peut pas être construit ici");
+                }
+
+
+                }
+            }
         }
+      
         
+
+
     }
+
+
 
     
     
-    
-}
+
+

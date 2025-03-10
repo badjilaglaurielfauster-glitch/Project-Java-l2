@@ -1,11 +1,9 @@
 package ares.actionAres;
 
-import java.awt.event.ActionEvent;
-import java.beans.PropertyChangeListener;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.swing.Action;
+import util.Action;
 
 import ares.PlayerAres;
 import util.CantMakeThisActionException;
@@ -42,6 +40,9 @@ public class Add5WarriorInStock implements Action {
 
 
     @Override
+    /**return the name of this action
+     * @return the name of this action
+     */
     public String getActionName() {
         return "ajouter 5 guerriers à son stock";
     }

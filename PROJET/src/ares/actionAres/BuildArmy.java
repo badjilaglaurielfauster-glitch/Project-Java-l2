@@ -85,6 +85,7 @@ public class BuildArmy implements Action{
                         Army army = new Army(nb_warr);
                         p1.addBuilding(army);
                         this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
+                        System.out.println("Une armée a bien été construite a la position : ("+pos.getX() + "," + pos.getY() + ")" );
                     }
                         
                      catch (Exception e) {

@@ -1,14 +1,58 @@
 import util.*;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
+public class exchangeRessources implements Action{
+    private GameManager gManager;
 
-public class exchangeRessources implements Actions{
 
-    public void act(Player player){
-        System.out.println("quelle ressource voulez vous echanger? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , bois");
+
+    public exchangeRessources(GameManager gManager){
+        this.gManager = gManager;
+    }
+
+    /**
+     * Makes the current player exchange ressources
+     * 
+     */
+    public void act()throws CantMakeThisActionException{
+        System.out.println("quelle ressource voulez vous obtenir? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
         Scanner scanner = new Scanner(System.in);
         int value = scanner.nextInt();
+        HashMap<Ressources,Integer> ressource = new HashMap<>();
+        ArrayList<Ressources> ressourcesOfGame = new ArrayList<>();
+        ressourcesOfGame.add(Ressources.ORE);
+        ressourcesOfGame.add(Ressources.WHEAT);
+        ressourcesOfGame.add(Ressources.SHEEP);
+        ressourcesOfGame.add(Ressources.WOOD);
+
+        
+        if(value > 0 && value <5){
+            ressource.put(ressourcesOfGame.get(value), 3);
+        }
+        else{
+            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressoure");
+        }
+
+        System.out.println("contre quelle ressource voulez vous l'echanger ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
+        int value2 = scanner.nextInt();
+
+        if(value2 > 0 && value2 <5){
+            if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
+                this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),3);
+                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),3);
+            }
+            else{
+                throw new CantMakeThisActionException("pas assez de ressources necessaires");
+            }
+
+        }
+        else {
+            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressource");
+        }
 
     }
 

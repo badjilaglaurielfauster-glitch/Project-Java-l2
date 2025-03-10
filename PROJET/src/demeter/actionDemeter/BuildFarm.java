@@ -27,7 +27,6 @@ public class BuildFarm implements Action {
     @Override
     /**
      * method to verify if the action is possible to do and do the action if it's possible
-     * @param player the player who want build a farm.
      */
     public void act() throws CantMakeThisActionException {
 

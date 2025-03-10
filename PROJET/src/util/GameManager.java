@@ -3,6 +3,8 @@ package util;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
+
+import demeter.PlayerDemeter;
 import util.Direction;
 import util.TilesType.*;
 import util.CantMakeThisActionException;
@@ -13,6 +15,7 @@ public class GameManager {
     protected Player player2;
     protected Player currentPlayer;
     protected Board Board;
+    protected int Robber; 
 
 
     public GameManager(Player player1,Player player2){
@@ -20,6 +23,7 @@ public class GameManager {
         this.player2 = player2;
         this.currentPlayer = player1;
         this.Board = new Board(10, 10);
+        this.Robber = 2;
     }
 
     public Player getCurrentPlayer () {
@@ -163,14 +167,17 @@ public class GameManager {
             throw new CantMakeThisActionException("Impossible de placer un bâtiment terrestre sur la mer !");
         }
        }
-}
+    }
 
-
-
-
-
-
+    public void addRobberTo() throws CantMakeThisActionException{
+        if (this.Robber > 0){
+            this.Robber = this.Robber - 1;
+            ((PlayerDemeter) this.currentPlayer).addRobber();
+        }
+        else {
+            throw new CantMakeThisActionException("Il n'y a plus de voleur disponible");
+        }
     
-
+    }
 
 }

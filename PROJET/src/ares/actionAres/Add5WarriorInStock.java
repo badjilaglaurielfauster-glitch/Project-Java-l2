@@ -1,0 +1,52 @@
+package ares.actionAres;
+
+import java.awt.event.ActionEvent;
+import java.beans.PropertyChangeListener;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.swing.Action;
+
+import ares.PlayerAres;
+import util.CantMakeThisActionException;
+import util.GameManager;
+import util.Ressources;
+
+public class Add5WarriorInStock implements Action {
+
+    private GameManager g;
+
+
+    @Override
+    public void act() throws CantMakeThisActionException{
+        
+        Map<Ressources, Integer> cost = new HashMap<>();
+        cost.put(Ressources.WHEAT,2);
+        cost.put(Ressources.SHEEP,2);
+        cost.put(Ressources.ORE,1);
+
+        PlayerAres p1 = (PlayerAres)this.g.getCurrentPlayer();
+        
+        if(p1.hasEnoughMoney(cost)){
+            p1.spendRessources(cost);
+            p1.addWarrior(5);
+            System.out.println("ajout de 5 guerriers dans notre stock");
+
+        }
+
+        else {
+            throw new CantMakeThisActionException("Vous n'avez pas assez de ressources pour recruter 5 guerriers");
+        }
+
+    }
+
+
+    @Override
+    public String getActionName() {
+        return "ajouter 5 guerriers à son stock";
+    }
+
+
+
+
+}

@@ -23,7 +23,7 @@ public class GameMain {
                 gManager.setBuildingAtPosition(new Port(),posX ,posY);
 
             }
-            catch(CantPutBuildingAtThisPositionException e){
+            catch(CantMakeThisActionException e){
                 System.out.println("exeption ici : " + posX + "  " + posY);
             }
 
@@ -35,7 +35,7 @@ public class GameMain {
                 gManager.setBuildingAtPosition(new Camp(1),posX ,posY);
 
             }
-            catch(CantPutBuildingAtThisPositionException e){
+            catch(CantMakeThisActionException e){
                 System.out.println("exeption ici : " + posX + "  " + posY);
             }
 

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import util.Direction;
 import util.TilesType.*;
-import util.CantPutBuildingAtThisPositionException;
+import util.CantMakeThisActionException;
 
 public class GameManager {
 
@@ -66,9 +66,9 @@ public class GameManager {
      * @param building the building
      * @param x abciss
      * @param y ordonee
-     * @throws CantPutBuildingAtThisPositionException if the building placement does not follow game rules
+     * @throws CantMakeThisActionExceptionn if the building placement does not follow game rules
      */
-    public void setBuildingAtPosition(Building building,int x,int y) throws CantPutBuildingAtThisPositionException{
+    public void setBuildingAtPosition(Building building,int x,int y) throws CantMakeThisActionException{
         
         
         /*if (this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile") ){
@@ -143,12 +143,12 @@ public class GameManager {
             }
 
             if(!trouve){
-                throw new CantPutBuildingAtThisPositionException("Le port doit être adjacent à une tuile mer !");
+                throw new CantMakeThisActionException("Le port doit être adjacent à une tuile mer !");
             }
 
         }
         else{
-            throw new CantPutBuildingAtThisPositionException("Le port ne peut pas être placé directement sur la mer !");
+            throw new CantMakeThisActionException("Le port ne peut pas être placé directement sur la mer !");
         }
 
        }else {
@@ -160,7 +160,7 @@ public class GameManager {
             building.setPosition(new Position(x, y));
         }
         else {
-            throw new CantPutBuildingAtThisPositionException("Impossible de placer un bâtiment terrestre sur la mer !");
+            throw new CantMakeThisActionException("Impossible de placer un bâtiment terrestre sur la mer !");
         }
        }
 }

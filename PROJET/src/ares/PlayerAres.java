@@ -68,7 +68,14 @@ public class PlayerAres extends Player {
 
 
     /** The player chooses an action and act */
-    public void act(Action action) {
+    public void act(Action action) throws CantMakeThisActionException{
+
+        try{
+            action.act();
+        }
+        catch(CantMakeThisActionException e){
+            throw new CantMakeThisActionException("Impossible de faire cette action : " + e.getMessage());
+        }
         
     }
 

@@ -85,6 +85,7 @@ public class BuildArmy implements Action{
                     }
                     Army army =  new Army(nb_warr);
                     p1.addBuilding(army);
+                    army.setOwner(p1);
                     this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
                 } catch (NumberFormatException | WarriorMinimumException e) {
                     System.out.println("Erreur : entrée non valide. Construction annulée.");

@@ -1,76 +1,50 @@
 package util;
 
-import java.util.*;
 
+import java.util.Random;
+
+import ares.*;
 import ares.actionAres.BuildArmy;
 import ares.buildingAres.Camp;
 import demeter.PlayerDemeter;
+import demeter.buildingDemeter.*;
+
 
 public class GameMain {
 
     public static void main(String[] args) {
-        GameManager gManager = new GameManager(new PlayerDemeter("player1"), new PlayerDemeter("player2"));
+        GameManager gManager = new GameManager(new PlayerAres("player1",30), new PlayerAres("player2",30));
         gManager.getBoard().trucBoard();
         gManager.getBoard().display(true);
         System.out.println("\n");
+
+        System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
         gManager.printAllPricesBuilds();
-        Random randomPos = new Random();
-        
-        for (int i = 0 ;i<10;i++){
-            int posX = randomPos.nextInt(10);
-            int posY = randomPos.nextInt(10);
-            try{
-                gManager.setBuildingAtPosition(new Port(),posX ,posY);
+        System.out.println("\n");
 
-            }
-            catch(CantMakeThisActionException e){
-                System.out.println("exeption ici : " + posX + "  " + posY);
-            }
+        System.out.println("\n== Tests pour les actions ==");
 
-        }
-        for (int i = 0 ;i<10;i++){
-            int posX = randomPos.nextInt(10);
-            int posY = randomPos.nextInt(10);
-            try{
-                gManager.setBuildingAtPosition(new Camp(1),posX ,posY);
-
-            }
-            catch(CantMakeThisActionException e){
-                System.out.println("exeption ici : " + posX + "  " + posY);
-            }
-
-        }
-
-        System.out.println(gManager.getCurrentPlayer().getBuildings());
-
-        for (Building building : gManager.getCurrentPlayer().getBuildings()){
-            System.out.println(building.getPosition().getX() + " " +building.getPosition().getY() );
-        }
+        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 2);
+        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 2);
+        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 2);
 
 
-        //Test pour la construction d'une armée
-
-        System.out.println("\n== Test de Construction d'une armée==");
-
-        BuildArmy build = new BuildArmy(gManager);
-
+        BuildArmy army = new BuildArmy(gManager);
         try {
-            gManager.getCurrentPlayer().act(build);
-            System.out.println("Succes construction");
+            System.out.println("Exécution de l'action BuildArmy...");
+            gManager.getCurrentPlayer().act(army);
+            System.out.println("Succès");
         } catch (CantMakeThisActionException e) {
-           System.out.println("\nÉchec de la construction de l'armée : " + e.getMessage());
+            System.out.println("Exception capturée : " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Erreur inconnue : " + e.getMessage());
+        }
+        
 
+        for(Building b : gManager.getCurrentPlayer().getBuildings()){
+            System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + b.getPosition().getX() + " " + b.getPosition().getY()));
         }
 
-        System.out.println("\nBâtiments du joueur après construction d'armée :");
-        for (Building building : gManager.getCurrentPlayer().getBuildings()) {
-            System.out.println(building.getPosition().getX() + " " + building.getPosition().getY());
-        }
+        gManager.getBoard().displayYield();
 
-
-
-
-    
-    }
-    
-}
+    }}

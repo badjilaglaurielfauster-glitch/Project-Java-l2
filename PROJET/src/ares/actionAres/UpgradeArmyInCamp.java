@@ -12,14 +12,57 @@ import util.*;
 
 public class UpgradeArmyInCamp implements Action {
     private GameManager g;
+    private Scanner scanner;
 
     public UpgradeArmyInCamp(GameManager g){
         this.g = g;
+        this.scanner = new Scanner(System.in);
 
 }
 
+
+//j'ai mis une methode pour recuperer la position a part pour pas encombrer la methode act et eviter les erreurs de scanner
+    
+    /**return the position given by the player
+     * @return the position given by the player if it's a valid possition
+     */
+    public Position getPosition(){
+
+        System.out.println("Entrez deux nombres separé par un espace : ");
+
+        String input = this.scanner.nextLine().trim();
+        String [] li = input.split(" ");
+        if(li.length != 2){
+            System.out.println("Invalid input. We need two numbers");
+            return null;
+        }
+        try  {
+            int l = Integer.parseInt(li[0] );
+            int c = Integer.parseInt(li[1] );
+
+             Position pos = new Position(l, c);
+
+        
+        return pos;
+            
+        } catch (Exception e) {
+           System.out.println("Entrez invalide veuillez rentrez deux nombres valides.");
+        }
+                return null;
+        
+               
+
+    }
+
+
+
+
+
+
+
     @Override
     public void act() throws CantMakeThisActionException {
+
         Map<Ressources, Integer> cost = new HashMap<>();
         cost.put(Ressources.WOOD,2);
         cost.put(Ressources.ORE,3);
@@ -27,51 +70,54 @@ public class UpgradeArmyInCamp implements Action {
         PlayerAres p1 = (PlayerAres)this.g.getCurrentPlayer();
         
         if(p1.hasEnoughMoney(cost)){
-            p1.spendRessources(cost);
-            System.out.println("Selectionnez une position dans le plateau");
-            System.out.println("Quel est la coordonnée de X voulu pour votre action ?");
-            @SuppressWarnings("resource")
-            Scanner scanner1 = new Scanner(System.in);
-            int valueX = scanner1.nextInt();
 
-            System.out.println("Quel est la coordonnée de Y voulu pour votre action ?");
-            @SuppressWarnings("resource")
-            Scanner scanner2 = new Scanner(System.in);
-            int valueY = scanner2.nextInt();
+           
 
-            Position pos = new Position(valueX, valueY);
+            System.out.println("Selectionnez une position dans le plateau (deux nombres separés par un espace)");
+           
+
+            Position pos = this.getPosition();
 
             Island selectedTiles =  this.g.getBoard().getIsland(pos);
 
             if(selectedTiles.getBuilding() instanceof Army){
                 Army army = (Army) selectedTiles.getBuilding();
 
-                if(army.canEvolve()){
+                if(army.canEvolve() || p1.hasEnoughMoney(cost)){
                     try{
-                        Camp camp = (Camp) army.evolve();
+                        Camp camp = (Camp) army.evolve(p1.hasEnoughMoney(cost));
                         p1.removeBuilding(army);
+                        this.g.setBuildingAtPosition(camp, pos.getX(), pos.getY());
+                        camp.setOwner(p1);
                         p1.addBuilding(camp);
+                        p1.spendRessources(cost);
+
                     }
-                    catch(Exception CantMakeThisActionException){
-                        throw new CantMakeThisActionException("\"Aucune armée à cette position, amélioration impossible.");
-                    }
+                    catch (CantEvolveException e) {
+                            System.out.println("Cette armée ne peut pas evoluer: " + e.getMessage());
+                  }
+
                     
                 }
-                System.out.println("Amélioration réussie ! L'armée est maintenant un camp.");
-                
+            } else {
+                System.out.println("Il n'y a pas d'armée sur cette case !");
+            }
+        } else {
+            System.out.println("Pas assez de ressources !");
+        }
 
-            
+            //j'ai modifié la methode evolve pour qu'elle tienne compte du faite qu'un joueur peut faire faire evoluer meme sans 5 guerriers obligatoirement s'il a l'argent
 
 
 
  
             }
-        }
+        
             
 
             
 
-}
+
             
 
     

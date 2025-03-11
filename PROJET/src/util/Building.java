@@ -83,7 +83,7 @@ public abstract class Building {
 
 
     /**this building evolve in other type */
-    public abstract Building evolve() throws CantEvolveException;
+    public abstract Building evolve(Boolean playerhasRessources) throws CantEvolveException;
 
 
     /**return the coefficient de recolte pour ce batiment

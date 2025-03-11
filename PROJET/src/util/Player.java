@@ -1,6 +1,7 @@
 package util;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -33,7 +34,7 @@ public Player(String name) {
      */
 
 public String getName() {
-        return name;
+        return this.name;
     }
 
 
@@ -57,10 +58,10 @@ public String getName() {
 
 public void addRessource(Ressources res, int quantity) {
         int currentQuantity = 0;
-        if (resources.containsKey(res)) {
+        if (this.resources.containsKey(res)) {
             currentQuantity = resources.get(res);
         }
-        resources.put(res, currentQuantity + quantity);
+        this.resources.put(res, currentQuantity + quantity);
     }
     
     /**
@@ -72,8 +73,8 @@ public void addRessource(Ressources res, int quantity) {
 
 
 public int recolte(Ressources res) {
-        if (resources.containsKey(res)) {
-            return resources.get(res);
+        if (this.resources.containsKey(res)) {
+            return this.resources.get(res);
         }
         return 0;
     }
@@ -87,8 +88,8 @@ public int recolte(Ressources res) {
      */
 
 public void removeResource(Ressources res, int quantity) {
-        if (resources.containsKey(res)) {
-            int currentQuantity = resources.get(res);
+        if (this.resources.containsKey(res)) {
+            int currentQuantity = this.resources.get(res);
             resources.put(res, currentQuantity - quantity);
             if (resources.get(res) <= 0) {
                 resources.remove(res);
@@ -103,8 +104,10 @@ public void removeResource(Ressources res, int quantity) {
      */ 
 
 public void addBuilding(Building bat) {
-        buildings.add(bat);
+        if (! this.buildings.contains(bat)){
+            this.buildings.add(bat);
     }
+}
 
     /**
      * Removes a building from the player's list of buildings.
@@ -113,7 +116,14 @@ public void addBuilding(Building bat) {
      */
 
 public void removeBuilding(Building bat) {
-        buildings.remove(bat);
+    Iterator<Building> iterator = this.buildings.iterator();
+    while (iterator.hasNext()) {
+        Building b = iterator.next();
+        if (b.getPosition().equals(bat.getPosition())) {
+            iterator.remove(); 
+            return;
+        }
+    }
     }
 
      /**
@@ -133,6 +143,30 @@ public void addAction(Action action) {
      * @param action The action the player will perform.
      */
     public abstract void act(Action action) throws CantMakeThisActionException;
+
+
+
+    /**Display the ressources for the player
+     * if he doesn't have anymore display a message
+     */
+    public void displayResources() {
+        if (this.resources.isEmpty()) {
+            System.out.println("Aucune ressource disponible.");
+            return;
+        }
+        System.out.println("Ressources du joueur :");
+        for (Map.Entry<Ressources, Integer> entry : this.resources.entrySet()) {
+            System.out.println("- " + entry.getKey() + " : " + entry.getValue());
+        }}
+
+
+        /**Display the list of buildings for this player */
+        public void displayBuildings(){
+            
+            for(Building b : this.buildings){
+                System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + b.getPosition().getX() + " " + b.getPosition().getY()));
+        }
+    }
 
 
 

@@ -12,6 +12,11 @@ public class Add5WarriorInStock implements Action {
 
     private GameManager g;
 
+    //j'ai ajouté un constructeur ici tu l'avias oublié
+    public Add5WarriorInStock(GameManager g){
+        this.g = g;
+    }
+
 
     @Override
     public void act() throws CantMakeThisActionException{
@@ -26,7 +31,7 @@ public class Add5WarriorInStock implements Action {
         if(p1.hasEnoughMoney(cost)){
             p1.spendRessources(cost);
             p1.addWarrior(5);
-            System.out.println("ajout de 5 guerriers dans notre stock");
+            System.out.println("ajout de 5 guerriers dans le stock");
 
         }
 

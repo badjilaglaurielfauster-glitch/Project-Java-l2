@@ -23,8 +23,8 @@ public class Farm extends Building {
      * @return the evolution of thi building
      * @throws CantEvolveException
      */
-    public Building evolve() throws CantEvolveException {
-        if(this.canEvolve()){
+    public Building evolve(Boolean canEvolve) throws CantEvolveException {
+        if(this.canEvolve() || canEvolve){
             return new Exploitation(this.getDimension());
         }
         throw new CantEvolveException("This Building can't evolve");

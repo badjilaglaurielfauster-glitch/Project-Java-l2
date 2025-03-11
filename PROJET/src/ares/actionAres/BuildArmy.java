@@ -65,7 +65,7 @@ public class BuildArmy implements Action{
         PlayerAres p1 =  (PlayerAres)this.g.getCurrentPlayer();
 
         if(p1.hasEnoughMoney(cost)&& p1.getWarrior()>0){
-            p1.spendRessources(cost);
+           
             System.out.println("Selectionnez une position dans le plateau (deux nombres separés par un espace)");
 
             Position pos = this.getPosition();
@@ -87,6 +87,7 @@ public class BuildArmy implements Action{
                     p1.addBuilding(army);
                     army.setOwner(p1);
                     this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
+                    p1.spendRessources(cost);
                 } catch (NumberFormatException | WarriorMinimumException e) {
                     System.out.println("Erreur : entrée non valide. Construction annulée.");
                     return;

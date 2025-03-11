@@ -28,5 +28,18 @@ public class Position {
     public int getY(){
         return this.y;
     }
+
+
+    /**return true if two positions are equals
+     * @param obs the Object position to compare
+     * @return true if two positions are equals
+     */
+    public boolean equals(Object obs){
+        if (!( obs instanceof Position)){
+            return false;
+        }
+        Position pos = (Position ) obs;
+        return this.x == pos.getX() && this.y == pos.getY();
+    }
     
 }

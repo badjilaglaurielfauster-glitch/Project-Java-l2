@@ -1,11 +1,13 @@
 package util;
 
 
+import ares.PlayerAres;
 import demeter.PlayerDemeter;
 
 
 public class GameManager {
 
+    //Juste pour tester les actions dans ares
     protected Player player1;
     protected Player player2;
     protected Player currentPlayer;
@@ -130,7 +132,6 @@ public class GameManager {
                         this.Board.setBuildingAtPosition(building, x, y);
                         System.out.println(building.getType() + " has been set " + island.getType().charAt(0) + "( "+ x +","+y+" )");
                         trouve = true;
-                        this.currentPlayer.addBuilding(building);
                         building.setPosition(new Position(x, y));
                         break;
                     }

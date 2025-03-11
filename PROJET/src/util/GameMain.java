@@ -1,19 +1,18 @@
 package util;
 
 
-import java.util.Random;
+
 
 import ares.*;
-import ares.actionAres.BuildArmy;
-import ares.buildingAres.Camp;
-import demeter.PlayerDemeter;
-import demeter.buildingDemeter.*;
+import ares.actionAres.*;
+import ares.buildingAres.*;
+
 
 
 public class GameMain {
 
     public static void main(String[] args) {
-        GameManager gManager = new GameManager(new PlayerAres("player1",30), new PlayerAres("player2",30));
+        GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
         gManager.getBoard().trucBoard();
         gManager.getBoard().display(true);
         System.out.println("\n");
@@ -22,18 +21,31 @@ public class GameMain {
         gManager.printAllPricesBuilds();
         System.out.println("\n");
 
+        System.out.println("Tour de " + gManager.getCurrentPlayer().getName());
+
         System.out.println("\n== Tests pour les actions ==");
 
-        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 2);
-        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 2);
-        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 2);
+        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
+        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
+        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
+        gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
+        
 
 
+        gManager.getCurrentPlayer().displayResources();
+
+
+        System.out.println("\n=== Construire une armée===");
         BuildArmy army = new BuildArmy(gManager);
         try {
             System.out.println("Exécution de l'action BuildArmy...");
             gManager.getCurrentPlayer().act(army);
-            System.out.println("Succès");
+            gManager.getCurrentPlayer().displayBuildings();
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+
+          
+            
         } catch (CantMakeThisActionException e) {
             System.out.println("Exception capturée : " + e.getMessage());
         } catch (Exception e) {
@@ -41,10 +53,71 @@ public class GameMain {
         }
         
 
-        for(Building b : gManager.getCurrentPlayer().getBuildings()){
-            System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + b.getPosition().getX() + " " + b.getPosition().getY()));
+        
+
+
+
+
+        System.out.println("\n=== Faire Evoluer une armée ===");
+
+        UpgradeArmyInCamp camp = new UpgradeArmyInCamp(gManager);
+        
+
+        try {
+            
+            gManager.getCurrentPlayer().act(camp);
+           gManager.getCurrentPlayer().displayBuildings();
+           gManager.getCurrentPlayer().displayResources();
+           gManager.getBoard().displayYield();
+
+            
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'executer l'action :"+ e.getMessage());
+            
         }
 
-        gManager.getBoard().displayYield();
+        gManager.swapPlayer();
+        
+        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
+        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
+        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
+        gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
+        
 
+        
+
+
+        System.out.println("Tour de " + gManager.getCurrentPlayer().getName());
+
+        System.out.println("\n=== Ajouter des guerriers a un stock ===");
+
+        Add5WarriorInStock add = new Add5WarriorInStock(gManager);
+
+
+
+        try {
+            gManager.getCurrentPlayer().act(add);
+            gManager.getCurrentPlayer().displayBuildings();
+            gManager.getCurrentPlayer().displayResources();
+            
+            System.out.println(gManager.getCurrentPlayer().getName() + " has " + ((PlayerAres) gManager.getCurrentPlayer()).getWarrior());
+            
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+        }
+
+
+
+
+
+        
+
+       
+
+        
+
+
+
+
+        
     }}

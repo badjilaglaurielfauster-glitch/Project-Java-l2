@@ -29,7 +29,7 @@ public class Camp extends Building{
     }
 
     @Override
-    public Building evolve() throws CantEvolveException {
+    public Building evolve(Boolean cantEvolve) throws CantEvolveException {
 
         throw new CantEvolveException("The Camp can't evolve anymore");
     }

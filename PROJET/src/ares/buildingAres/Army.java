@@ -21,7 +21,7 @@ public class Army extends Building{
      * @return boolean
      */
     public boolean canEvolve(){
-     return this.wr >= 5 ;        
+     return this.wr >= 5  ;        
 
     }
     
@@ -45,8 +45,8 @@ public class Army extends Building{
      * this building evolve if canEvolve is true
      * @return new Camp if can evlove is true
     */
-    public Building evolve() throws CantEvolveException{
-        if (this.canEvolve()){
+    public Building evolve(Boolean playerhasRessources) throws CantEvolveException{
+        if (this.canEvolve() || playerhasRessources){
             return new Camp(wr);
         }
          throw new CantEvolveException("This building cannot evolve");

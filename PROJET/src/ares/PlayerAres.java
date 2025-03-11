@@ -32,6 +32,7 @@ public class PlayerAres extends Player {
         for (Building b : buildings) {
             if (b.getPosition().equals(pos)) {
                 b.addWarrior(number);
+                this.nbWarriors -= number;
             }
         }
     

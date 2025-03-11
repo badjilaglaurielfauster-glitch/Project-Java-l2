@@ -183,10 +183,30 @@ public boolean isValidTile(int x, int y) {
 
     }
 
+
+
+    /**return the island at this position
+     * @param x the coordinates x
+     * @param y the coordinates y
+     * @return the isalnd at this position
+     */
     public Island getIslandAtPostion(int x,int y){
         return this.grid[x][y];
     }
 
+
+    /**return the Building at this position
+     * @param pos the position given
+     * @return the building at this position
+     */
+    public Building getBuildingAtPosition(Position pos){
+        Island ile = this.getIsland(pos);
+
+        if(ile != null){
+            return ile.getBuilding();
+        }
+        return null;
+    }
 
 
     /**

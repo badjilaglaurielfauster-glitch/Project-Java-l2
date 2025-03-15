@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import util.Building;
 import util.CantEvolveException;
+import util.CantMakeThisActionException;
 import demeter.buildingDemeter.Exploitation;
 import demeter.buildingDemeter.Farm;
 
@@ -25,8 +26,8 @@ public class FarmTest {
     
     @Test
     public void evolveTest() throws CantEvolveException {
-        assertNotNull(farm.evolve());
-        Building exploitation = farm.evolve();
+        boolean vrai = true;
+        Building exploitation = farm.evolve(vrai);
         assertTrue(exploitation instanceof Exploitation); 
     }
     

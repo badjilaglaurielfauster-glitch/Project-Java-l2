@@ -44,13 +44,16 @@ public class BuildingTest {
 
     @Test
     public void WorkWell() throws CantEvolveException{
-        p1.addWarriorToBuilding(pos1,3);
+        boolean faux = false;
+        p1.addWarriorToBuilding(pos1,2);
+        assertEquals(7, p1.getWarrior());
+        assertEquals(5, b1.getDimension());
         assertTrue(b1.canEvolve());
-        Building b3 = b1.evolve();
+        Building b3 = b1.evolve(faux);
 
         assertNotNull(b3);
         assertEquals(Camp.class, b3.getClass());
-        assertEquals(6, b3.getDimension());
+        assertEquals(5, b3.getDimension());
     }
     
 }

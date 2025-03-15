@@ -29,7 +29,7 @@ public class CampTest {
     
         @Test
         public void evolveThrowsExceptionTest() throws CantEvolveException {
-            assertThrows(CantEvolveException.class, () -> camp.evolve(), "Evolve should throw CantEvolveException");
+            assertThrows(CantEvolveException.class, () -> camp.evolve(false), "Evolve should throw CantEvolveException");
         }
     
         @Test

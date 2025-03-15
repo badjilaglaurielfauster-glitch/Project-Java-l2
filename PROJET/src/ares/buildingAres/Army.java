@@ -30,9 +30,9 @@ public class Army extends Building{
      * @param warr nb warrior to add
      */
     public void addWarrior(int warr){
-        if(this.wr + warr <5){
+        if(this.wr + warr <=5){
             this.wr += warr;
-        this.dimension = this.wr;
+          this.dimension = this.wr;
 
         }
         else{
@@ -45,7 +45,7 @@ public class Army extends Building{
      * this building evolve if canEvolve is true
      * @return new Camp if can evlove is true
     */
-    public Building evolve(Boolean playerhasRessources) throws CantEvolveException{
+    public Building evolve(boolean playerhasRessources) throws CantEvolveException{
         if (this.canEvolve() || playerhasRessources){
             return new Camp(wr);
         }

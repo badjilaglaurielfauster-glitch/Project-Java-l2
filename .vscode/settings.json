@@ -8,5 +8,6 @@
     "java.project.referencedLibraries": [
         "PROJET/junit-console.jar"
     ],
-    "java.project.outputPath": "PROJET\\classes"
+    "java.project.outputPath": "PROJET\\classes",
+    "java.debug.settings.onBuildFailureProceed": true
 }

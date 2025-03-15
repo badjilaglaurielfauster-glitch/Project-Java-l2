@@ -78,6 +78,7 @@ public class BuildPortAres implements Action{
                 try {
                     this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
                     p1.addBuilding(port);
+                    port.setOwner(p1);
                     p1.spendRessources(cost);
                     System.out.println("Le port a bien été construit à la position : ("+pos.getX() + "," + pos.getY() + ")");
 

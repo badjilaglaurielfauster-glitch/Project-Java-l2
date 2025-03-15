@@ -5,7 +5,6 @@ package util;
 
 import ares.*;
 import ares.actionAres.*;
-import ares.buildingAres.*;
 
 
 
@@ -104,6 +103,59 @@ public class GameMain {
             
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+        }
+
+
+        System.out.println("\n=== Construire un port ===");
+
+        BuildPortAres portA = new BuildPortAres(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(portA);
+            gManager.getCurrentPlayer().displayBuildings();
+            gManager.getCurrentPlayer().displayResources();
+
+        } catch (Exception e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+        }
+
+
+        
+        System.out.println("\n=== Construire une armée===");
+        BuildArmy army2 = new BuildArmy(gManager);
+        try {
+            System.out.println("Exécution de l'action BuildArmy...");
+            gManager.getCurrentPlayer().act(army2);
+            gManager.getCurrentPlayer().displayBuildings();
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+
+          
+            
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Exception capturée : " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Erreur inconnue : " + e.getMessage());
+        }
+        
+
+
+
+        System.out.println("\n=== Ajout des guerriers dans un batiment ===");
+
+        PutWarriorInArmyInCamp ajout = new PutWarriorInArmyInCamp(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(ajout);
+            gManager.getCurrentPlayer().displayBuildings();
+            gManager.getCurrentPlayer().displayResources();
+            System.out.println("ses batiments ont :");
+            for(Building b : gManager.getCurrentPlayer().getBuildings()){
+                System.out.println(b.getDimension() + "guerriers");
+            }
+
+        } catch (Exception e) {
+           System.out.println("ImImpossible d'effectuer cette action : 8" + e.getMessage());
         }
 
 

@@ -13,7 +13,10 @@ import java.util.Scanner;
 public class BuildFarm implements Action {
 
     private GameManager gamemanager;
-    private Farm farm;
+
+    public BuildFarm(GameManager gameManager){
+        this.gamemanager = gameManager;
+    }
     
     @Override
     /**
@@ -49,7 +52,10 @@ public class BuildFarm implements Action {
             int valueY = scanner2.nextInt();
 
             try {
+                Farm farm = new Farm(1);
                 gamemanager.setBuildingAtPosition(farm, valueX, valueY);
+                p1.addBuilding(farm);
+                farm.setOwner(p1);
                 p1.spendRessources(cost);
             }
             catch(Exception CantMakeThisActionException){

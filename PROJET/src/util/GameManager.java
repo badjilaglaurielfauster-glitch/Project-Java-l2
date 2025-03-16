@@ -1,6 +1,8 @@
 package util;
 
 
+import java.util.Scanner;
+
 import ares.PlayerAres;
 import demeter.PlayerDemeter;
 
@@ -19,8 +21,34 @@ public class GameManager {
         this.player1 = player1;
         this.player2 = player2;
         this.currentPlayer = player1;
-        this.Board = new Board(10, 10);
         this.Robber = 2;
+
+        Scanner scanner = new Scanner(System.in);
+        int width = 0, height =0 ;
+
+        while(width <= 10 && height <= 10){
+
+            try {
+                System.out.println("Entrez la largeur du plateau");
+                width = Integer.parseInt(scanner.nextLine());
+                System.out.println("Entrez la hauteur du plateau");
+                height = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Erreur : Veuillez entrez des nombres valides");
+
+               
+            }
+            this.Board = new Board(width, height);
+            System.out.println("Plateau créé avec une taille de " + width+ "x"+ height + ".");
+
+
+
+        }
+
+
+
+
+
     }
 
     public Player getCurrentPlayer () {

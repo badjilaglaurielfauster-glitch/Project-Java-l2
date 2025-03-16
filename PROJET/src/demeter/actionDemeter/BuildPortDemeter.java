@@ -2,8 +2,9 @@ package demeter.actionDemeter;
 
 import java.util.*;
 
-import ares.PlayerAres;
-import ares.buildingAres.PortAres;
+
+import demeter.PlayerDemeter;
+import demeter.buildingDemeter.PortDemeter;
 import util.*;
 
 public class BuildPortDemeter implements Action {
@@ -57,7 +58,7 @@ public class BuildPortDemeter implements Action {
         cost.put(Ressources.WHEAT, 1);
         cost.put(Ressources.SHEEP, 2);
 
-        PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
+        PlayerDemeter p1 = (PlayerDemeter) this.g.getCurrentPlayer();
 
         if (!p1.hasEnoughMoney(cost)) {
             System.out.println("Vous n'avez pas assez de ressources.");
@@ -69,9 +70,10 @@ public class BuildPortDemeter implements Action {
         if (pos == null) return;
 
         try {
-            PortAres port = new PortAres(pos);
+            PortDemeter port = new PortDemeter(pos);
             this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
             p1.addBuilding(port);
+            port.setOwner(p1);
             p1.spendRessources(cost);
             System.out.println("Le port a été construit à la position : (" + pos.getX() + ", " + pos.getY() + ")");
         } catch (Exception e) {

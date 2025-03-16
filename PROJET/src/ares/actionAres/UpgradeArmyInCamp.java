@@ -61,6 +61,7 @@ public class UpgradeArmyInCamp implements Action {
 
 
     @Override
+    /**The action */
     public void act() throws CantMakeThisActionException {
 
         Map<Ressources, Integer> cost = new HashMap<>();
@@ -73,7 +74,7 @@ public class UpgradeArmyInCamp implements Action {
 
            
 
-            System.out.println("Selectionnez une position dans le plateau (deux nombres separés par un espace)");
+            System.out.println("Entrez la position d'une armée a faire evoluer");
            
 
             Position pos = this.getPosition();
@@ -125,6 +126,9 @@ public class UpgradeArmyInCamp implements Action {
 
 
     @Override
+    /**return the name of this action
+     * @return the name of this action
+     */
     public String getActionName() {
         return "positionner des guerriers dans une armée ou un camp ";
     }

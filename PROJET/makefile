@@ -20,7 +20,7 @@ exectest:
 	java -jar junit-console.jar -classpath test:classes -scan-classpath
 
 execmain:
-	java -classpath classes util.GameMain
+	java -classpath classes util.GameTestD
 
 livrable2:
 	javac -sourcepath src src/util/*.java -d classes

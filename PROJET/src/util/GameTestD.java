@@ -10,7 +10,7 @@ public class GameTestD {
 
         GameManager gManager = new GameManager(new PlayerDemeter("Doppelganger"), new PlayerDemeter("Adidas"));
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display(true);
+        gManager.getBoard().display(false);
         System.out.println("\n");
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
@@ -30,7 +30,7 @@ public class GameTestD {
 
         gManager.getCurrentPlayer().displayResources();
 
-        System.out.println("\n=== Construire une armée===");
+        System.out.println("\n=== Construire une FERME ===");
 
         BuildFarm farm =  new BuildFarm(gManager);
 
@@ -39,9 +39,61 @@ public class GameTestD {
             gManager.getCurrentPlayer().displayBuildings();
             gManager.getCurrentPlayer().displayResources();
             gManager.getBoard().displayYield();
+
         } catch (Exception e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
         }
+
+
+        System.out.println("\n===Faire évoluer la ferme en Exploitation ===");
+
+        UpgrateFarmInExploitation bigFarm = new UpgrateFarmInExploitation(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(bigFarm);
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayBuildings();
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'effectuer l'action :" +e.getMessage());
+        }
+
+
+        System.out.println("\n=== Construire un Port ===");
+
+        BuildPortDemeter port = new BuildPortDemeter(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(port);
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayBuildings();
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
+        }
+
+        System.out.println("\n==== Echanger des ressources ====");
+
+        ExchangeRessources echange = new ExchangeRessources(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(echange);
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayBuildings();
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
+        }
+         
 
         
 

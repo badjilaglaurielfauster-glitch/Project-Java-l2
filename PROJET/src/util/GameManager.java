@@ -151,29 +151,29 @@ public class GameManager {
             
        Island island = this.Board.getIslandAtPostion(x, y);
 
-       if(building.getType().equals("Port")){
-
-        if(!island.getType().equals("SeaTile")){
-            
+       if (building.getType().equals("Port")) {
+        if (!island.getType().equals("SeaTile")) {
             boolean trouve = false;
-
-            for(Direction dir :Direction.values()){
-                try{
-                    Island ils2 = this.Board.getIslandAtPostion(x+dir.getDirX(), y+dir.getDirY());
-
-                    if(ils2 != null && ils2.getType().equals("SeaTile")){
+    
+            for (Direction dir : Direction.values()) {
+                int newX = x + dir.getDirX();
+                int newY = y + dir.getDirY();
+    
+                
+                if (newX >= 0 && newX < this.Board.getRows() && newY >= 0 && newY < this.Board.getColumns()) {
+                    Island adjacentIsland = this.Board.getIslandAtPostion(newX, newY);
+    
+                    if (adjacentIsland != null && adjacentIsland.getType().equals("SeaTile")) {
                         this.Board.setBuildingAtPosition(building, x, y);
-                        System.out.println(building.getType() + " has been set " + island.getType().charAt(0) + "( "+ x +","+y+" )");
+                        System.out.println(building.getType() + " has been set " + island.getType().charAt(0) + " (" + x + "," + y + ")");
                         trouve = true;
                         building.setPosition(new Position(x, y));
-                        break;
+                        break; 
                     }
-
-                }
-                catch (ArrayIndexOutOfBoundsException e){
-                    System.out.println( "Problems with the limits " + (x+dir.getDirX()) + "," + (y+dir.getDirY()));
                 }
             }
+
+      
 
             if(!trouve){
                 throw new CantMakeThisActionException("Le port doit être adjacent à une tuile mer !");
@@ -210,3 +210,5 @@ public class GameManager {
     }
 
 }
+
+// king kunta I for free U these walls to pimp a butterfly

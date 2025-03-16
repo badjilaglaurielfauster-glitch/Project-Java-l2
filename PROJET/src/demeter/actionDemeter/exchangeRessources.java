@@ -6,12 +6,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
-public class exchangeRessources implements Action{
+public class ExchangeRessources implements Action{
     private GameManager gManager;
 
 
 
-    public exchangeRessources(GameManager gManager){
+    public ExchangeRessources(GameManager gManager){
         this.gManager = gManager;
     }
 
@@ -23,7 +23,7 @@ public class exchangeRessources implements Action{
         System.out.println("quelle ressource voulez vous obtenir? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
         @SuppressWarnings("resource")
         Scanner scanner = new Scanner(System.in);
-        int value = scanner.nextInt();
+        int value = scanner.nextInt() -1;
         HashMap<Ressources,Integer> ressource = new HashMap<>();
         ArrayList<Ressources> ressourcesOfGame = new ArrayList<>();
         ressourcesOfGame.add(Ressources.ORE);
@@ -40,12 +40,12 @@ public class exchangeRessources implements Action{
         }
 
         System.out.println("contre quelle ressource voulez vous l'echanger ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        int value2 = scanner.nextInt();
+        int value2 = scanner.nextInt()-1;
 
         if(value2 > 0 && value2 <5){
             if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
                 this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),3);
-                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),3);
+                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),1);
             }
             else{
                 throw new CantMakeThisActionException("pas assez de ressources necessaires");
@@ -59,6 +59,6 @@ public class exchangeRessources implements Action{
     }
 
     public String getActionName(){
-        return "exchangeRessources";
+        return "Echange 3 ressources identiques contre 3 autres";
     }
 }

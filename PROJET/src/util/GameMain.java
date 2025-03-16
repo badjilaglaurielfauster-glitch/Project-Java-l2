@@ -75,20 +75,15 @@ public class GameMain {
             
         }
 
-        gManager.swapPlayer();
         
-        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
-        
+      
 
         
 
 
-        System.out.println("Tour de " + gManager.getCurrentPlayer().getName());
+        
 
-        System.out.println("\n=== Ajouter des guerriers a un stock ===");
+        System.out.println("\n=== Ajouter 5 guerriers a un stock ===");
 
         Add5WarriorInStock add = new Add5WarriorInStock(gManager);
 
@@ -118,26 +113,6 @@ public class GameMain {
         } catch (Exception e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
         }
-
-
-        
-        System.out.println("\n=== Construire une armée===");
-        BuildArmy army2 = new BuildArmy(gManager);
-        try {
-            System.out.println("Exécution de l'action BuildArmy...");
-            gManager.getCurrentPlayer().act(army2);
-            gManager.getCurrentPlayer().displayBuildings();
-            gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
-
-          
-            
-        } catch (CantMakeThisActionException e) {
-            System.out.println("Exception capturée : " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Erreur inconnue : " + e.getMessage());
-        }
-        
 
 
 

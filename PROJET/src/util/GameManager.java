@@ -26,20 +26,25 @@ public class GameManager {
         Scanner scanner = new Scanner(System.in);
         int width = 0, height =0 ;
 
-        while(width <= 10 && height <= 10){
+        while(width < 10 || height < 10){
 
             try {
                 System.out.println("Entrez la largeur du plateau");
                 width = Integer.parseInt(scanner.nextLine());
                 System.out.println("Entrez la hauteur du plateau");
                 height = Integer.parseInt(scanner.nextLine());
+                if (width < 10 || height < 10) {
+                    System.out.println("Erreur : La taille minimale du plateau est 10x10. Réessayez.");
+                }
             } catch (NumberFormatException e) {
                 System.out.println("Erreur : Veuillez entrez des nombres valides");
 
                
             }
+        }
             this.Board = new Board(width, height);
             System.out.println("Plateau créé avec une taille de " + width+ "x"+ height + ".");
+           
 
 
 
@@ -49,7 +54,7 @@ public class GameManager {
 
 
 
-    }
+    
 
     public Player getCurrentPlayer () {
 

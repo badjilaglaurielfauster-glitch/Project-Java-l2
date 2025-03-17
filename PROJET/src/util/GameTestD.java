@@ -93,6 +93,23 @@ public class GameTestD {
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
         }
+
+
+        System.out.println("\n==== Echanger 2 ressources ====");
+
+        ExchangeRessourcesViaPort echangeport = new ExchangeRessourcesViaPort(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(echangeport);
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayBuildings();
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+
+        } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
+        }
          
 
         

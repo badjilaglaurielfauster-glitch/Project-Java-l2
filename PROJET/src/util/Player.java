@@ -113,7 +113,7 @@ public void addBuilding(Building bat) {
      * Removes a building from the player's list of buildings.
      *
      * @param bat The building to remove.
-     */
+     */ 
 
 public void removeBuilding(Building bat) {
     Iterator<Building> iterator = this.buildings.iterator();
@@ -149,7 +149,7 @@ public void addAction(Action action) {
     /**Display the ressources for the player
      * if he doesn't have anymore display a message
      */
-    public void displayResources() {
+    public void displayResources() { 
         if (this.resources.isEmpty()) {
             System.out.println("Aucune ressource disponible.");
             return;
@@ -193,8 +193,19 @@ public void addAction(Action action) {
      */
     public void spendRessources(Map<Ressources,Integer> cost){
         for(Map.Entry<Ressources, Integer> entry : cost.entrySet()) {
-            removeResource(entry.getKey(), entry.getValue());
+            removeResource(entry.getKey(), entry.getValue()); 
         }
+    }
+
+    /*
+     * give the number of ressources for a ressources
+     * @return the number of ressources
+     */
+    public int getNumberOfRessources(Ressources r){
+        if(this.resources.containsKey(r)){
+            return this.resources.get(r);
+        }
+        return 0;
     }
 }
 

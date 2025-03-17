@@ -10,7 +10,14 @@ import util.Ressources;
 
 public class BuyRobber implements Action {
 
-        private GameManager gamemanager;
+    private GameManager gamemanager;
+
+    /*
+     * Constructor of the class 
+     */
+    public BuyRobber(GameManager g){
+        this.gamemanager = g ;
+    }
     
     @Override
     /**

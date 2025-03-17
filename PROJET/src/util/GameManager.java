@@ -55,10 +55,26 @@ public class GameManager {
 
 
     
-
+    /*
+     * Give the current player
+     * @return the current player
+     */
     public Player getCurrentPlayer () {
 
         return this.currentPlayer;
+    }
+
+    /*
+     * Give not the current player, the other player
+     * @return the other player
+     */
+    public Player getOtherPlayer(){
+        if (this.currentPlayer.equals(this.player1)){
+            return this.player2;
+        }
+        else {
+            return this.player1;
+        }
     }
 
     /*

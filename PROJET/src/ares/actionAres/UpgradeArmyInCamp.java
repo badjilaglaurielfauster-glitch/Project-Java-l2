@@ -21,7 +21,7 @@ public class UpgradeArmyInCamp implements Action {
 }
 
 
-//j'ai mis une methode pour recuperer la position a part pour pas encombrer la methode act et eviter les erreurs de scanner
+
     
     /**return the position given by the player
      * @return the position given by the player if it's a valid possition
@@ -61,7 +61,9 @@ public class UpgradeArmyInCamp implements Action {
 
 
     @Override
-    /**The action */
+    /** replace an army with a camp 
+     * @return replace an army with a camp no matter how many warriors are in the army
+     */
     public void act() throws CantMakeThisActionException {
 
         Map<Ressources, Integer> cost = new HashMap<>();
@@ -95,16 +97,16 @@ public class UpgradeArmyInCamp implements Action {
 
                     }
                     catch (CantEvolveException e) {
-                            System.out.println("Cette armée ne peut pas evoluer: " + e.getMessage());
+                            throw new CantMakeThisActionException("Cette armée ne peut pas evoluer: ");
                   }
 
                     
                 }
             } else {
-                System.out.println("Il n'y a pas d'armée sur cette case !");
+                throw new CantMakeThisActionException("Il n'y a pas d'armée sur cette case !");
             }
         } else {
-            System.out.println("Pas assez de ressources !");
+                throw new CantMakeThisActionException("Pas assez de ressources !");
         }
 
             //j'ai modifié la methode evolve pour qu'elle tienne compte du faite qu'un joueur peut faire faire evoluer meme sans 5 guerriers obligatoirement s'il a l'argent

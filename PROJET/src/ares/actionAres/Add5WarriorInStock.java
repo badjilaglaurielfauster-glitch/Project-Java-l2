@@ -12,12 +12,14 @@ public class Add5WarriorInStock implements Action {
 
     private GameManager g;
 
-    //j'ai ajouté un constructeur ici tu l'avias oublié
+   
     public Add5WarriorInStock(GameManager g){
         this.g = g;
     }
 
-
+    /**return add 5 warriors to your stock
+     * @return add 5 warriors to your stock
+     */
     @Override
     public void act() throws CantMakeThisActionException{
         

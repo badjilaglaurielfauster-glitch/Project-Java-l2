@@ -50,6 +50,11 @@ public class PutWarriorInArmyInCamp implements Action {
     }
 
     @Override
+
+    /**
+     * return the position warriors in an army or camp
+     * @return the position warriors in an army or camp
+     */
     public void act() throws CantMakeThisActionException {
         PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
         int nb_warr;
@@ -106,6 +111,9 @@ public class PutWarriorInArmyInCamp implements Action {
     
 
     @Override
+    /**return the position warriros in army or camp 
+     * @return the position warriors in army or camp 
+     */
     public String getActionName(){
         return "Positionnez des guerriers dans une armée ou un camp (Free)";
     }

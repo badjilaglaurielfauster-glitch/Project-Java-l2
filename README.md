@@ -205,9 +205,15 @@ Pour la semaine prochaine nous voulons finir les differentes implmentations pour
 
 ### Ce qui a été réalisé
 
+Nous avons finalisé la creation des classes modelisant les differentes action dans les deux jeux. Nous avons egalement commencé a écrire les tests dans un main pour gerer l'interaction avec le joueur. Le diagramme a été mis a jour selon les differentes actions et les liens entre elles et l'interface.
+
 ### Difficultés rencontrées
 
+La methode pour tester les differentes actions due au fait qu'elles necessitent une interaction direct avec le terminal.
+
 ### Objectifs pour la semaine
+
+Finir le livrable 3 notamment avec la realisation des differents mains dans les jeux. Egalament commencer a prendre en main la notion de listChooser pour la suite du project
 
 ## Semaine 11
 

@@ -58,7 +58,9 @@ public class BuildPortAres implements Action{
 
 
     @Override
-    /**the player acts */
+    /**the player acts
+     * @throws CantMakeThisActionException
+     */
     public void act() throws CantMakeThisActionException {
 
         Scanner scanner = new Scanner(System.in);

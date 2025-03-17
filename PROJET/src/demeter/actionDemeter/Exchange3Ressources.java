@@ -6,12 +6,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
-public class ExchangeRessources implements Action{
+public class Exchange3Ressources implements Action{
     private GameManager gManager;
 
 
 
-    public ExchangeRessources(GameManager gManager){
+    public Exchange3Ressources(GameManager gManager){
         this.gManager = gManager;
     }
 
@@ -57,7 +57,10 @@ public class ExchangeRessources implements Action{
         }
 
     }
-
+    /**
+     *  provide the name of the action 
+     * 
+     * */
     public String getActionName(){
         return "Echange 3 ressources identiques contre 3 autres";
     }

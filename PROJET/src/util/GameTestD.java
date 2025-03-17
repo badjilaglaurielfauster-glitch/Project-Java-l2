@@ -80,7 +80,7 @@ public class GameTestD {
 
         System.out.println("\n==== Echanger des ressources ====");
 
-        ExchangeRessources echange = new ExchangeRessources(gManager);
+        Exchange3Ressources echange = new Exchange3Ressources(gManager);
 
         try {
             gManager.getCurrentPlayer().act(echange);

@@ -54,6 +54,7 @@ public class BuildArmy implements Action{
 
 
     @Override
+    /**the player act */
     public void act() throws CantMakeThisActionException {
         
         

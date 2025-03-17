@@ -28,7 +28,7 @@ class ArmyTest {
     @Test
     public void evolveTest() throws CantEvolveException {
         boolean vrai = false;
-        assertThrows(CantEvolveException.class,() ->army2.evolve());
+        assertThrows(CantEvolveException.class,() ->army2.evolve(false), "Evolve should throw CantEvolveException");
         Building camp = army3.evolve(vrai);
         assertTrue(camp instanceof Camp); 
     }

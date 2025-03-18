@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import demeter.PlayerDemeter;
-import demeter.actionDemeter.Exchange3Ressources;
+import util.Exchange3Ressources;
 import util.GameManager;
 
 

@@ -1,0 +1,46 @@
+package ares.actionAres;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import ares.PlayerAres;
+import util.CantMakeThisActionException;
+import util.GameManager;
+import util.Ressources;
+
+import util.*;
+
+public class BuySecretWeapon implements Action {
+    
+    private GameManager gManager;
+
+    public BuySecretWeapon(GameManager gManager){
+        this.gManager = gManager;
+    } 
+
+    public void act() throws CantMakeThisActionException{
+        PlayerAres currentPlayer  = (PlayerAres)this.gManager.getCurrentPlayer();
+        HashMap<Ressources,Integer> cost = new HashMap<>();
+        cost.put(Ressources.ORE,1);
+        cost.put(Ressources.WOOD,1);
+        if(!currentPlayer.getHasSecretWeapon()){
+            if (currentPlayer.hasEnoughMoney(cost)){
+                currentPlayer.spendRessources(cost);
+                currentPlayer.setSecretWeaponValueto(true);
+            } 
+            else{
+                throw new CantMakeThisActionException("vous n'avez pas l'argent nescessaire pour acheter l'arme secrete");
+            }
+        }
+
+        else{
+            throw new CantMakeThisActionException("vous avez deja l'arme secrete");
+        }  
+
+    } 
+
+
+    public String getActionName(){
+        return "BuySecretWeapon( 1 ORE , 1 WOOD)";
+    } 
+}

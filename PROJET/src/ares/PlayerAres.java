@@ -9,10 +9,12 @@ public class PlayerAres extends Player {
 
     
     private int nbWarriors;
+    private boolean bHasSecretWeapon;
 
     public PlayerAres(String name, int nbWarriors) {
         super(name);
         this.nbWarriors = nbWarriors;
+        this.bHasSecretWeapon = false;
     }
     
 
@@ -78,6 +80,23 @@ public class PlayerAres extends Player {
             throw new CantMakeThisActionException("Impossible de faire cette action : " + e.getMessage());
         }
         
+    }
+    /**
+     * provide the value wether the player has secret weapon or not
+     * @return hasSecretweapon
+     */
+    public boolean getHasSecretWeapon(){
+        return this.bHasSecretWeapon;
+    }
+
+
+    /**
+     * sets the value of posses secret weapon to wanted value
+     * @param value the value you want to set
+     * 
+     */
+    public void setSecretWeaponValueto(boolean value){
+        this.bHasSecretWeapon = value;
     }
 
    

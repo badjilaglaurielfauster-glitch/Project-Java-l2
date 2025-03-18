@@ -124,6 +124,21 @@ public class GameTestA {
 
 
 
+        System.out.println("\n=== Ajout des guerriers dans un batiment ===");
+
+        BuySecretWeapon weapon = new BuySecretWeapon(gManager);
+        System.err.println(((PlayerAres)gManager.getCurrentPlayer()).getHasSecretWeapon());
+        try{
+            gManager.getCurrentPlayer().act(weapon);
+            System.out.println("vous avez acheté l'arme secrete");
+
+        } 
+        catch(CantMakeThisActionException e){
+            System.out.println(e.getMessage());
+        } 
+
+
+
         
         
 

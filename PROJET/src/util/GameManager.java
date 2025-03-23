@@ -51,6 +51,16 @@ public class GameManager {
         }
 
 
+        //Nouveau constructeur uniquement pur les methodes de tests
+        public GameManager(Player player1, Player player2, Board board) {
+            this.player1 = player1;
+            this.player2 = player2;
+            this.currentPlayer = player1;
+            this.Robber = 2;
+            this.Board = board;
+        }
+
+
 
 
 
@@ -224,5 +234,41 @@ public class GameManager {
         }
     
     }
+
+    //Pour les tests
+    public boolean isValidPortPosition(int x, int y, Board board) {
+        
+        Island island = board.getIslandAtPostion(x, y);
+    
+        
+        if (!island.getType().equals("SeaTile")) {
+            return false;
+        }
+    
+        
+        if (island.getBuilding() != null) {
+            return false;  
+        }
+    
+       
+        for (Direction dir : Direction.values()) {
+            int newX = x + dir.getDirX();
+            int newY = y + dir.getDirY();
+    
+           
+            if (newX >= 0 && newX < board.getRows() && newY >= 0 && newY < board.getColumns()) {
+                Island adjacentIsland = board.getIslandAtPostion(newX, newY);
+    
+               
+                if (adjacentIsland != null && adjacentIsland.getType().equals("SeaTile") && adjacentIsland.getBuilding() == null) {
+                    return true;
+                }
+            }
+        }
+       
+    
+        return false;
+    }
+    
 
 }

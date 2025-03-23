@@ -100,20 +100,13 @@ public class BuildArmy implements Action{
                    
 
                 }
+                throw new CantMakeThisActionException("Position donnée invalide");
             }
-
-          
-
-
+            throw new CantMakeThisActionException("Pas assez de ressource pour l'action");
 
         }
 
-
-        
-
-        
-        
-    
+      
 
     @Override
     /**return the name of this action

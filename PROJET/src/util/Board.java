@@ -176,6 +176,11 @@ public boolean isValidTile(int x, int y) {
 
 
 
+    /**place the building to this position
+     * @param building the building to placed
+     * @param x the coordinate x
+     * @param y the coordinate y
+     */
     public void setBuildingAtPosition(Building building,int x,int y){
         this.grid[x][y].setBuilding(building);
         this.grid[x][y].getBuilding().setPosition(new Position(x,y)); 

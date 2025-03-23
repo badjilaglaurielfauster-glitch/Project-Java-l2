@@ -87,12 +87,14 @@ public class BuildPortAres implements Action{
 
                     
                 } catch (Exception e) {
-                    throw new CantMakeThisActionException("Le port ne peut pas être construit ici");
+                    throw new CantMakeThisActionException("Le port ne peut pas être construit ici pour raison de catch");
                 }
 
 
                 }
+                
             }
+            throw new CantMakeThisActionException("Ressources inssuffisante");
         }
       
         

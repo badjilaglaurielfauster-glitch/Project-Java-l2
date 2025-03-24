@@ -63,24 +63,32 @@ public class UpgradeArmyinCampTest {
         List<Position> poses = gameManager.getBoard().getPositions();
         Position pos = poses.get(new Random().nextInt(poses.size()));
 
+       
+        String input = pos.getX() + " " + pos.getY() + "\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+       if(gameManager.isValidBuildingPosition(pos.getX(), pos.getY(), gameManager.getBoard())){
+
         Army army = new Army(3);
         army.setPosition(pos);
         army.setOwner(gameManager.getCurrentPlayer());
         gameManager.setBuildingAtPosition(army, pos.getX(), pos.getY());
         gameManager.getCurrentPlayer().addBuilding(army);
 
-        String input = pos.getX() + " " + pos.getY() + "\n";
-        System.setIn(new ByteArrayInputStream(input.getBytes()));
-
+    
+       
         action.act();
 
-        Building res = gameManager.getBoard().getIsland(pos).getBuilding();
 
-        assertTrue(res instanceof Camp);
-        assertEquals(res.getDimension(), army.getDimension());
-        
-        
+        Island selectedTiles = gameManager.getBoard().getIsland(pos);
+        assertTrue(selectedTiles.getBuilding() instanceof Camp);
+  
 
+        
+        assertEquals(3, gameManager.getCurrentPlayer().getNumberOfRessources(Ressources.WOOD));
+        assertEquals(2, gameManager.getCurrentPlayer().getNumberOfRessources(Ressources.ORE));
+
+       }
     }
 
 

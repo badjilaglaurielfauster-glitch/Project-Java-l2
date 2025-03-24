@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Random;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeEach;
 
 import ares.PlayerAres;
 

@@ -236,6 +236,12 @@ public class GameManager {
     }
 
     //Pour les tests
+    /**return true if at this position you can place a Port
+     * @param x the coordinate x
+     * @param y the coordinate y
+     * @param Board the board
+     * @return true if at this position we can place a Port
+     */
     public boolean isValidPortPosition(int x, int y, Board board) {
         
         Island island = board.getIslandAtPostion(x, y);
@@ -268,6 +274,41 @@ public class GameManager {
        
     
         return false;
+    }
+
+
+    //Pour les tests
+    /**return true if at this position we can place a building
+     * @param x the coordinate x
+     * @param y the coordinate y
+     * @param board the reference to the board
+     * @return true if at this position we can place a building
+     */
+    public boolean isValidBuildingPosition(int x, int y, Board board){
+
+        Island island = board.getIslandAtPostion(x,y);
+
+        if(island.getType().equals("SeaTile") || island.getBuilding() == null){
+            return false;
+        }
+
+        for(Direction dir : Direction.values()){
+            int newX = x + dir.getDirX();
+            int newY = y + dir.getDirY();
+
+            if (newX >= 0 && newX < board.getRows() && newY >= 0 && newY < board.getColumns()) {
+                Island adjacentIsland = board.getIslandAtPostion(newX, newY);
+
+             if(!adjacentIsland.getType().equals("SeaTile")){
+                    return true;
+                }
+
+            }
+
+        }
+                return false;
+
+
     }
     
 

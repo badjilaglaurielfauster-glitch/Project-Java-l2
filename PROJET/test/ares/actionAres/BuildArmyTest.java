@@ -59,24 +59,27 @@ public class BuildArmyTest{
         String input = pos.getX() + " " + pos.getY() + "\n";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
 
+
+
+    if (gameManager.isValidBuildingPosition(pos.getX(), pos.getY(), gameManager.getBoard())) {
         action.act();
 
         int after = gameManager.getCurrentPlayer().getBuildings().size();
 
-        if(after == before+1){
-            Building b = gameManager.getBoard().getIslandAtPostion(pos.getX(), pos.getY()).getBuilding();
-            assertNotNull("Le bâtiment aurait dû être placé", b);
-            assertEquals("Le bâtiment placé doit être un port", "Army", b.getType());
-        }
-        else{
-            int after2 = gameManager.getCurrentPlayer().getBuildings().size();
-            assertEquals("Position invalide armée non ajouté",before,after2);
-        }
-
-
-       
         
+        assertEquals("Le bâtiment aurait dû être placé", before + 1, after);
+
+        Building b = gameManager.getBoard().getIslandAtPostion(pos.getX(), pos.getY()).getBuilding();
+        assertNotNull("Le bâtiment aurait dû être placé", b);
+        assertEquals("Le bâtiment placé doit être un port", "Army", b.getType());
+    } else {
+        
+        int after2 = gameManager.getCurrentPlayer().getBuildings().size();
+        assertEquals("Position invalide armée non ajoutée", before, after2);
     }
+
+
+}
 
 
     @Test

@@ -56,9 +56,18 @@ Les objectifs ont tous été atteints, cependant, il nous restera à résoudre l
 
 ## Livrable 3
 
+![Texte alternatif](./PROJET/pictures/D5.png) ![Texte alternatif](./PROJET/pictures/D6.png)
+
 ### Atteinte des objectifs
 
+Nous avons atteints tous les objectifs, à savoir, les actions qu'on nous a demandés. Pour cela, nous avons fait une interface Action, où toutes les actions implementent l'interface Action.
+Nous avons du modifier quelques méthodes dans les classes GameManager et Player également. Le Exchange3Ressources est une action qui se trouve dans util car elle est commune au deux modes de jeu, pour le reste des action, celles-ci se trouvent dans les dossier respectif : "actionAres" et "actionDemeter".
+Pour les tests, nous avons fait des classes de test, mais nous avons surtout créé un MainAres et un MainDemeter afin de tester nos actions.
+Nous avons créé une seule Exception afin de ne pas être embetté avec l'interface de la methode act().
+
 ### Difficultés restant à résoudre
+Nous devons revoir nos tests et utiliser le listChooser, à modifier pour le livrable 4 et fin de projet.
+
 
 ## Livrable 4
 
@@ -98,10 +107,7 @@ Nous avons avancé sur notre classe Board, nous avons fini les classes et les te
 ### Difficultés rencontrées
 
 Nous rencontrons encore des difficultés sur le board au niveau de la fonction principale qui gère la création aléatoire du tableau.
-
-### Objectifs pour la semaine
-
-Finir sur la classe board afin de pouvoir continuer sur les règles et le reste du jeux.
+![Texte alternatif](./PROJET/pictures/D3.png)
 
 ## Semaine 3
 
@@ -130,10 +136,7 @@ La réflexion sur les classes Building et sur la vision différentes des 2 mode 
 ### Objectifs pour la semaine
 
 Finir les diagrammes UML et commencer le code, les test et la doc pour la partie Building.
-
-## Semaine 5
-
-### Ce qui a été réalisé
+![Texte alternatif](./PROJET/pictures/D3.png)
 
 Nous avons continuer la conception des buildings avec le choix de faire un héritage d'une classe abstraite. Nous avons également changé la méthode display du board afin d'améliorer visuellement le plateau et de voir les buildings présent sur chaque tuiles.
 
@@ -156,10 +159,7 @@ Nous avons notament modifié le main pour qu'il laisse une trace d'execution plu
 La modelisation des recoltes par batiment a été au debut un probleme majeur mais que nous avons pu regler en fin de seance, ainsi que l'affichage des informations propres aux batiments sur des iles.
 
 ### Objectifs pour la semaine
-Pour la semaine prochaine nous chercherons a afficher sur le terminal les informations des tuiles et batiments qui y soont avec leur informations telles que leur positions et cout d'achat
-
-## Semaine 7
-
+Pour la semaine prochaine nous chercherons a afficher sur le terminal les informations des tui![Texte alternatif](./PROJET/pictures/D3.png)
 ### Ce qui a été réalisé
 
 Nous avons avancé sur les différents port, sur l'affichage au niveau du Board. La documentation et les tests seront bientôt terminé en vu du livrable 2.
@@ -180,10 +180,7 @@ Nous avons ensuite crée deux methodes dans player notamment pour verifier si le
 Nous avons enfin commencé la modelisation des Actions. Pour cela nous avons créer une interface Action avec une methode act et une methode renvoyant le nom de l'action choisie. Nous avons choisi de modeliser l'action comme Interface car nous n'avons pas besoin de beaucoup d'element pour les actions juste de ses deux methodes donc pas de necessité de creer une classe Abstraite. Nous avons ensuite creer differentes classes selon le jeu choisie qui implementes les methodes de l'interface
 
 ### Difficultés rencontrées
-
-L'implementation de la methode principale act selon l'action choisie par le joueur notamment le fait qu'on doit gerer les entrées sur le terminal du joueur autrement dit l'interaction avec le jouer.
-
-### Objectifs pour la semaine
+![Texte alternatif](./PROJET/pictures/D3.png)
 
 Finir la methode principale des actions et pouvoir ensuite gerer la relation player action et plateau. Gerer l'affichage  de tous les elements necessaire et avancer sur le livrable 3
 
@@ -218,10 +215,15 @@ Finir le livrable 3 notamment avec la realisation des differents mains dans les 
 ## Semaine 11
 
 ### Ce qui a été réalisé
+Nous avons fait les digramme UML du livrable 3, nous avons fait les tests et finis les classes et la doc pour le livrable 3.
 
 ### Difficultés rencontrées
 
+La classe AttackNeigthbour nous a posé des problèmes avec les différentes tuiles, etc.
+
 ### Objectifs pour la semaine
+
+Commencer les nouveaux tests, et commencer à mettre en place une bonne synergie entre l'utilisateur et le jeu pour que le jeu soit le plus agréable possible.
 
 ## Semaine 12
 

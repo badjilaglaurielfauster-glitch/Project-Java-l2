@@ -1,83 +1,85 @@
 package ares.actionAres;
 
 
+import java.sql.Array;
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 import ares.*;
 import ares.buildingAres.*;
 import ares.buildingAres.Army;
 import util.*;
-
+import ares.*;
 
 public class AttackNeighbor implements Action {
     
     private GameManager gManager;
-
+    private Scanner scanner;
     public AttackNeighbor(GameManager gManager){
         this.gManager = gManager;
+        this.scanner = new Scanner(System.in);
     }
 
     public void act() throws CantMakeThisActionException{
         
-        Scanner scanner = new Scanner(System.in);
 
-        Building PlayerCampOrArmy  = null;
-        Building bP = this.ObtainPlayerBuildingWantedAtPosition();
-        if(bP instanceof Camp) {
-            PlayerCampOrArmy = (Camp) bP;
-            PlayerCampOrArmy = (Camp)PlayerCampOrArmy;
+        MilitaryBuilding PlayerCampOrArmy  = this.ObtainPlayerBuildingWantedAtPosition();
+        
+        MilitaryBuilding EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy);
+        
+
+        int CurrentPlayerDiceScore = this.getDiceScore(PlayerCampOrArmy,this.askForUseOfSecretWeapon());
+
+        int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false);
+
+
+        this.exectuteAttack(CurrentPlayerDiceScore, EnemyPlayerDiceScore, PlayerCampOrArmy, EnemyCampOrArmy);
+               
+    }
+
+
+
+    
+    private void exectuteAttack(int CurrentPlayerDiceScore,int EnemyPlayerDiceScore,MilitaryBuilding PlayerBuilding,MilitaryBuilding EnemyBuilding){
+        PlayerAres CurrentPlayer = (PlayerAres)this.gManager.getCurrentPlayer();
+        PlayerAres EnemyPlayer = (PlayerAres)this.gManager.getOtherPlayer();
+        PlayerAres Looser = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyPlayer:CurrentPlayer;
+        PlayerAres Winner = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? CurrentPlayer:EnemyPlayer;
+
+        System.out.println("le joueur : " + Winner.getName()  + " a gagné " + ((CurrentPlayerDiceScore >= EnemyPlayerDiceScore) ? CurrentPlayerDiceScore : EnemyPlayerDiceScore) + " a " + ((CurrentPlayerDiceScore < EnemyPlayerDiceScore) ? CurrentPlayerDiceScore : EnemyPlayerDiceScore));
+
+        MilitaryBuilding AttackedBuilding  = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyBuilding : PlayerBuilding;
+
+        AttackedBuilding = (AttackedBuilding instanceof Camp) ? (Camp)AttackedBuilding : (Army)AttackedBuilding;
+        System.out.println(AttackedBuilding.getWarriorNumber());
+        if((AttackedBuilding).getWarriorNumber() == 1){
+            this.gManager.deleteBuildingAtPosition(AttackedBuilding.getPosition().getX(),AttackedBuilding.getPosition().getY(),Looser);
+            
+            System.out.println("le batiment en position supprimé" );
+            
+
+            
         }
         else{
-            PlayerCampOrArmy = (Army)bP;
-            PlayerCampOrArmy = (Army) PlayerCampOrArmy;
-        }  
-
-        Building EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy);
-        
-        Building bE = this.ObtainPlayerBuildingWantedAtPosition();
-        if(bE instanceof Camp) {
-            EnemyCampOrArmy = (Camp) bE;
-            EnemyCampOrArmy = (Camp) EnemyCampOrArmy;
+            AttackedBuilding.setWarriorValue(AttackedBuilding.getWarriorNumber() - 1);
         }
-        else {
-            EnemyCampOrArmy = (Army)bE;
-            EnemyCampOrArmy = (Army) EnemyCampOrArmy;
-        }
-
-
-        int CountCurrentPlayerDices = 0;
-        Random dice = new Random();
-
-        if(PlayerCampOrArmy instanceof Camp && ((Camp)PlayerCampOrArmy).getWarriorNumber()>=1){
-            CountCurrentPlayerDices+=1;
-        }
-        else if(PlayerCampOrArmy instanceof Army && ((Army)PlayerCampOrArmy).getWarriorNumber()>=1){
-            CountCurrentPlayerDices+=1;
-        }
-
-        if(PlayerCampOrArmy instanceof Camp && ((Camp)PlayerCampOrArmy).getWarriorNumber()>=4){
-            CountCurrentPlayerDices+=1;
-        }
-        else if(PlayerCampOrArmy instanceof Army && ((Army)PlayerCampOrArmy).getWarriorNumber()>=4){
-            CountCurrentPlayerDices+=1;
-        }
-
-        if(PlayerCampOrArmy instanceof Camp && ((Camp)PlayerCampOrArmy).getWarriorNumber()>=8){
-            CountCurrentPlayerDices+=1;
-        }
-        else if(PlayerCampOrArmy instanceof Army && ((Army)PlayerCampOrArmy).getWarriorNumber()>=8){
-            CountCurrentPlayerDices+=1;
-        }
-
         
 
-        PlayerAres currentPlayer = (PlayerAres)this.gManager.getCurrentPlayer();
+
+
+
+
+
+    }
+    private boolean askForUseOfSecretWeapon() throws CantMakeThisActionException{
         boolean WantToUseSecretWeapon = false;
+        PlayerAres currentPlayer = ((PlayerAres)this.gManager.getCurrentPlayer());
         if(currentPlayer.getHasSecretWeapon()){
             System.out.println("voulez vous utiliser votre arme secrete 1 pour oui , 0 pour non");
             int yesOrNo = scanner.nextInt();
             if (yesOrNo == 1) {
                 WantToUseSecretWeapon = true;
+                currentPlayer.setSecretWeaponValueto(false);
             }
             else if (yesOrNo == 0){
             }
@@ -86,30 +88,19 @@ public class AttackNeighbor implements Action {
             }
         }
 
-        if (WantToUseSecretWeapon) {
-            CountCurrentPlayerDices+=1;
-        }
-
-
-        
+        return WantToUseSecretWeapon;
     }
 
-    private Building ObtainPlayerBuildingWantedAtPosition() throws CantMakeThisActionException{
+    private MilitaryBuilding ObtainPlayerBuildingWantedAtPosition() throws CantMakeThisActionException{
         System.out.println("quelle Armée ou Camp voulez vous engager? ecrivez la position");
-        Scanner scanner = new Scanner(System.in);
-        Position WantedPosition = ObtainPlayerWantedPosition(scanner);
+        
+        Position WantedPosition = ObtainPlayerWantedPosition(this.scanner);
         boolean HasCampAtThisPosition = false;
-        Building WantedBuilding = null;
+        MilitaryBuilding WantedBuilding = null;
         for (Building b : this.gManager.getCurrentPlayer().getBuildings()) {
             if (b.getPosition().equals(WantedPosition) && (b instanceof Camp || b instanceof Army)){
                 HasCampAtThisPosition = true;
-                
-                if (b instanceof Camp) {
-                    WantedBuilding = (Camp)b;
-                }
-                else {
-                    WantedBuilding = (Army)b;
-                }
+                WantedBuilding = (MilitaryBuilding)b;
                 break;
             }
         }
@@ -120,13 +111,47 @@ public class AttackNeighbor implements Action {
     }
 
 
-    private Building ObtainEnemyPlayerBuildingAtPosition(Building building) throws CantMakeThisActionException{
+
+
+    private int getDiceScore(MilitaryBuilding PlayerCampOrArmy,boolean WantToUseSecretWeapon){
+        int CountCurrentPlayerDices = 0;
+        Random dice = new Random();
+        System.out.println(PlayerCampOrArmy.getWarriorNumber());
+
+        if( PlayerCampOrArmy.getWarriorNumber() >=1){
+            CountCurrentPlayerDices+=1;
+        }
+        if(PlayerCampOrArmy.getWarriorNumber()>=4){
+            CountCurrentPlayerDices+=1;
+        }
+        if(PlayerCampOrArmy.getWarriorNumber()>=8){
+            CountCurrentPlayerDices+=1;
+        }
+        
+
+        if(WantToUseSecretWeapon) {
+            CountCurrentPlayerDices+=1;
+        }
+
+
+        int cpt = 0;
+        for (int i = 0;i<CountCurrentPlayerDices;i++){
+            int nbr = dice.nextInt(6) + 1;
+            System.out.print(nbr + " + ");
+            cpt += nbr;
+
+        }
+        System.out.println("+ 0");
+        return cpt;
+    }
+
+    private MilitaryBuilding ObtainEnemyPlayerBuildingAtPosition(MilitaryBuilding building) throws CantMakeThisActionException{
         System.out.println("quelle Armée ou Camp voulez vous attaquer? ecrivez la position");
-        Scanner scanner = new Scanner(System.in);
-        Position WantedEnemyPosition = ObtainPlayerWantedPosition(scanner);
+        
+        Position WantedEnemyPosition = ObtainPlayerWantedPosition(this.scanner);
         boolean HasEnemyCampAtThisPosition = false;
         boolean isValidPosition = false;
-        Building WantedEnemyBuilding = null;
+        MilitaryBuilding WantedEnemyBuilding = null;
         for (Direction d : Direction.values()){
             if (WantedEnemyPosition.getX() == building.getPosition().getX() + d.getDirX() && WantedEnemyPosition.getY() == building.getPosition().getY() + d.getDirY()){
                 isValidPosition = true;
@@ -141,13 +166,9 @@ public class AttackNeighbor implements Action {
             if (b.getPosition().equals(WantedEnemyPosition) && (b instanceof Camp || b instanceof Army)){
 
                 HasEnemyCampAtThisPosition = true;
+                WantedEnemyBuilding = (MilitaryBuilding)b;
                 
-                if (b instanceof Camp) {
-                    WantedEnemyBuilding = (Camp)b;
-                }
-                else {
-                    WantedEnemyBuilding = (Army)b;
-                }
+                
                 break;
             }
         }
@@ -188,6 +209,8 @@ public class AttackNeighbor implements Action {
     }
 
     public String getActionName() {
+
+        return "AttackNeighbor FREE";
 
     }
 }

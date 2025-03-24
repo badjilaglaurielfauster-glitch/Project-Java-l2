@@ -100,9 +100,15 @@ public class BuildArmy implements Action{
                    
 
                 }
-                throw new CantMakeThisActionException("Position donnée invalide");
+                else{
+                    throw new CantMakeThisActionException("Position donnée invalide");
+                }
+                
             }
-            throw new CantMakeThisActionException("Pas assez de ressource pour l'action");
+            else {
+                throw new CantMakeThisActionException("Pas assez de ressource pour l'action");
+            }
+           
 
         }
 

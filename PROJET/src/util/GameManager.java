@@ -277,6 +277,20 @@ public class GameManager {
     }
 
 
+
+    /**
+     * deletes the building at wanted position on the board and to the player
+     * @param x the absiss
+     * @param y the ordone
+     * @param player the players thats get his building removed
+     */
+    public void deleteBuildingAtPosition(int x,int y,Player player) {
+        player.removeBuilding(this.Board.getBuildingAtPosition(new Position(x, y)));
+        this.Board.getIsland(new Position(x, y)).setBuilding(null);
+        
+    }
+
+
     //Pour les tests
     /**return true if at this position we can place a building
      * @param x the coordinate x

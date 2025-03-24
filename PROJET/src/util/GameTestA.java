@@ -138,6 +138,33 @@ public class GameTestA {
         } 
 
 
+        System.out.println("ATTAQUE");
+
+        AttackNeighbor attack = new AttackNeighbor(gManager);
+
+        try{
+            gManager.swapPlayer();
+            ((PlayerAres)gManager.getCurrentPlayer()).addWarrior(15);
+            ((PlayerAres)gManager.getCurrentPlayer()).addRessource(Ressources.ORE, 10);
+            ((PlayerAres)gManager.getCurrentPlayer()).addRessource(Ressources.WHEAT, 10);
+            ((PlayerAres)gManager.getCurrentPlayer()).addRessource(Ressources.WOOD, 10);
+            ((PlayerAres)gManager.getCurrentPlayer()).addRessource(Ressources.SHEEP, 10);
+            ((PlayerAres)gManager.getOtherPlayer()).addWarrior(15);
+            ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.ORE, 10);
+            ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.WHEAT, 10);
+            ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.WOOD, 10);
+            ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.SHEEP, 10);
+            gManager.getCurrentPlayer().act(army);
+            gManager.swapPlayer();
+            gManager.getCurrentPlayer().act(attack);
+
+            
+
+        } 
+        catch(CantMakeThisActionException e){
+            System.out.println(e.getMessage());
+        } 
+
 
         
         

@@ -24,6 +24,16 @@ public class Army extends Building{
      return this.wr >= 5  ;        
 
     }
+
+    /**
+     * return the number of warrior of this Army
+     * @return the nummber of warriors
+     * 
+     */
+    public int getWarriorNumber(){
+        return this.wr;
+    }
+
     
     
     /**add a warrior to this building (special ares)

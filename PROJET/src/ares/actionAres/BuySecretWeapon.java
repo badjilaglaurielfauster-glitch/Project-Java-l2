@@ -17,7 +17,9 @@ public class BuySecretWeapon implements Action {
     public BuySecretWeapon(GameManager gManager){
         this.gManager = gManager;
     } 
-
+    /**
+     * gives a secret weapon to the player if he has enough money if not throws CantMakeThisActionException
+     */
     public void act() throws CantMakeThisActionException{
         PlayerAres currentPlayer  = (PlayerAres)this.gManager.getCurrentPlayer();
         HashMap<Ressources,Integer> cost = new HashMap<>();
@@ -39,7 +41,9 @@ public class BuySecretWeapon implements Action {
 
     } 
 
-
+    /**
+     * provide the name of the action
+     */
     public String getActionName(){
         return "BuySecretWeapon( 1 ORE , 1 WOOD)";
     } 

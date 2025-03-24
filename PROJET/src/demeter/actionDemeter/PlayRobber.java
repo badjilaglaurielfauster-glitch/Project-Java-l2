@@ -20,12 +20,13 @@ public class PlayRobber implements Action {
     public PlayRobber (GameManager g){
         this.gamemanager = g ;
     }
-
+    
 
     @Override
     /**
      * Method to Return the name of the action with his price
-     * @return a string with the name and the price of the action
+     * @return a string with the name and the price of the action    private GameManager gamemanager;
+
      */
     public String getActionName() {
         return "Utiliser un voleur";

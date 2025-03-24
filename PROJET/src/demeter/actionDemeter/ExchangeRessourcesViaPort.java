@@ -57,7 +57,7 @@ public class ExchangeRessourcesViaPort implements Action{
         if(value2 > 0 && value2 <4){
             if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
                 this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),2);
-                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),2);
+                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),1);
             }
             else{
                 throw new CantMakeThisActionException("pas assez de ressources necessaires");

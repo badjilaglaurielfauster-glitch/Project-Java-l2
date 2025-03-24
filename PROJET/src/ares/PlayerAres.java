@@ -8,8 +8,8 @@ import util.*;
 public class PlayerAres extends Player {
 
     
-    private int nbWarriors;
-    private boolean bHasSecretWeapon;
+    protected int nbWarriors;
+    protected boolean bHasSecretWeapon;
 
     public PlayerAres(String name, int nbWarriors) {
         super(name);

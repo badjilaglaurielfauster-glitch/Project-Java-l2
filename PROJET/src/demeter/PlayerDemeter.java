@@ -6,7 +6,7 @@ import util.Player;
 
 public class PlayerDemeter extends Player{
 
-    private int nbRobber;
+    protected int nbRobber;
 
     public PlayerDemeter(String name) {
             super(name);

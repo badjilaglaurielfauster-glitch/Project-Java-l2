@@ -19,6 +19,14 @@ public class Camp extends Building{
        return false;
     }
 
+    /**
+     * provide the number of warriors of this camp
+     * @return the number of warriors
+     */
+    public int getWarriorNumber(){
+        return this.wr;
+    }
+
     
     /**add a warrior to this building (special ares)
      * @param warr nb warrior to add

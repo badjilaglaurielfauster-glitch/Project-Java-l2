@@ -19,7 +19,11 @@ public class AttackNeighbor implements Action {
         this.gManager = gManager;
         this.scanner = new Scanner(System.in);
     }
-
+    
+    /**
+     * makes the action
+     * @throws CantMakeThisActionException if the player tries to enter a wrong position considering the rules of the game and grid size
+     */
     public void act() throws CantMakeThisActionException{
         
 
@@ -39,7 +43,13 @@ public class AttackNeighbor implements Action {
 
 
 
-    
+    /**
+     * exectues the attack
+     * @param CurrentPlayerDiceScore the dice score of the current player
+     * @param EnemyPlayerDiceScore  the enemy player dice score
+     * @param PlayerBuilding Current player building
+     * @param EnemyBuilding Enemy Player building 
+     */
     private void exectuteAttack(int CurrentPlayerDiceScore,int EnemyPlayerDiceScore,MilitaryBuilding PlayerBuilding,MilitaryBuilding EnemyBuilding){
         PlayerAres CurrentPlayer = (PlayerAres)this.gManager.getCurrentPlayer();
         PlayerAres EnemyPlayer = (PlayerAres)this.gManager.getOtherPlayer();
@@ -62,15 +72,16 @@ public class AttackNeighbor implements Action {
         }
         else{
             AttackedBuilding.setWarriorValue(AttackedBuilding.getWarriorNumber() - 1);
+            System.out.println(AttackedBuilding.getWarriorNumber());
         }
-        
-
-
-
-
-
-
     }
+
+
+    /**
+     * asks for the use of the secret weapon to the player
+     * @return true if the player wants to use the secret weapon
+     * @throws CantMakeThisActionException if the players tries to enter a wrong value
+     */
     private boolean askForUseOfSecretWeapon() throws CantMakeThisActionException{
         boolean WantToUseSecretWeapon = false;
         PlayerAres currentPlayer = ((PlayerAres)this.gManager.getCurrentPlayer());
@@ -91,6 +102,12 @@ public class AttackNeighbor implements Action {
         return WantToUseSecretWeapon;
     }
 
+
+    /**
+     * asks for the building position the player wants to engage
+     * @return the building at the position
+     * @throws CantMakeThisActionException if the player tries to enter a wrong position or if the position do not contain a camp or amy that belongs to the player
+     */
     private MilitaryBuilding ObtainPlayerBuildingWantedAtPosition() throws CantMakeThisActionException{
         System.out.println("quelle Armée ou Camp voulez vous engager? ecrivez la position");
         
@@ -112,7 +129,12 @@ public class AttackNeighbor implements Action {
 
 
 
-
+    /**
+     * provide a random value considering the rules of the game 
+     * @param PlayerCampOrArmy the player camp or amry the player engaged
+     * @param WantToUseSecretWeapon the value wether the player wants to use the secret weapon or not (gives another dice to the player if true)
+     * @return
+     */
     private int getDiceScore(MilitaryBuilding PlayerCampOrArmy,boolean WantToUseSecretWeapon){
         int CountCurrentPlayerDices = 0;
         Random dice = new Random();
@@ -144,7 +166,12 @@ public class AttackNeighbor implements Action {
         System.out.println("+ 0");
         return cpt;
     }
-
+    /**
+     * gets the positions of the army or camp the player wants to attack
+     * @param building the building that current player decided to engage
+     * @return the enemy MilitaryBuilding that is getting attacked  
+     * @throws CantMakeThisActionException if the players tries to enter a position that does not contain an enemy cammp or amy or is out of tab
+     */
     private MilitaryBuilding ObtainEnemyPlayerBuildingAtPosition(MilitaryBuilding building) throws CantMakeThisActionException{
         System.out.println("quelle Armée ou Camp voulez vous attaquer? ecrivez la position");
         
@@ -181,7 +208,11 @@ public class AttackNeighbor implements Action {
 
 
 
-
+    /**
+     * method that helps getting positions from player
+     * @param scanner the scanner used
+     * @return the  position player wanted 
+     */
     private Position ObtainPlayerWantedPosition(Scanner scanner){
 
         System.out.println("Entrez deux nombres separes par un espace (position) : ");
@@ -208,6 +239,11 @@ public class AttackNeighbor implements Action {
 
     }
 
+
+    /**
+     * provide the name of the action
+     * @return the name of the action
+     */
     public String getActionName() {
 
         return "AttackNeighbor FREE";

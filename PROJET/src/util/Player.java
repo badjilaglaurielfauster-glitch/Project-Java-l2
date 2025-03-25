@@ -141,6 +141,7 @@ public void addAction(Action action) {
      * by classes that extend Player.
      *
      * @param action The action the player will perform.
+     * @throws CantMakeThisActionException if the player tries to enter a position or a number that does not respect game rules
      */
     public abstract void act(Action action) throws CantMakeThisActionException;
 

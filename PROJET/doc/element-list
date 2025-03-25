@@ -1,2 +1,3 @@
-util
-util.TilesType
+demeter
+demeter.actionDemeter
+demeter.buildingDemeter

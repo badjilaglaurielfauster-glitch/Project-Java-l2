@@ -73,8 +73,25 @@ public class Livrable3demeter {
             gManager.getCurrentPlayer().displayResources();
             gManager.getBoard().displayYield();
         } catch (Exception e) {
-            // TODO: handle exception
+            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
         }
+
+        //Echange des ressources sans se servir de port 
+
+        System.out.println("echange des ressources sans utilisation de port");
+
+        Exchange3Ressources echange = new Exchange3Ressources(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(echange);
+            gManager.getCurrentPlayer().displayResources();
+            gManager.getBoard().displayYield();
+        } catch (Exception e) {
+            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+        }
+
+
+
 
 
 

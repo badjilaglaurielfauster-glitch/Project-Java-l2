@@ -224,6 +224,7 @@ La classe AttackNeigthbour nous a posé des problèmes avec les différentes tui
 ### Objectifs pour la semaine
 
 Commencer les nouveaux tests, et commencer à mettre en place une bonne synergie entre l'utilisateur et le jeu pour que le jeu soit le plus agréable possible.
+Notamment avec la mise en place de la structure listChooser pour un mode de jeu aleatoire et un mode interactif avec le joueur qui n'auras qu'à choisir parmi plusieurs options ainsi le coté scanner et interaction sera gerer hors des methodes et par consequent plus propement.
 
 ## Semaine 12
 

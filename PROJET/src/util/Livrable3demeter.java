@@ -17,6 +17,7 @@ public class Livrable3demeter {
         gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
         gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
         gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
+        gManager.getOtherPlayer().addRessource(Ressources.WOOD, 10);
         
 
         //Affiche les prix des ressources pour les joueurs
@@ -28,24 +29,40 @@ public class Livrable3demeter {
         //Affiche les ressources des joueurs
         System.out.println(gManager.getCurrentPlayer().getName() +" a");
         gManager.getCurrentPlayer().displayResources();
-
-        //Construction de la ferme
-        System.out.println(gManager.getCurrentPlayer().getName() + " veut construire une ferme \n");
-        System.out.println("Ou placez la ferme ?\n");
-
-        BuildFarm farm = new BuildFarm(gManager);
-
-        try {
-            gManager.getCurrentPlayer().act(farm);
-            gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
-        } catch (CantMakeThisActionException e) {
-            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
-        }
-
         System.out.println("\n");
 
-        //Fait evoluer une ferme en exploitation
+
+        //Construction de la ferme
+        int tentative =0;
+        boolean BuildFarm = false;
+
+
+
+        while (tentative<2 && !BuildFarm){
+
+            System.out.println(gManager.getCurrentPlayer().getName() + " veut construire une ferme ");
+            System.out.println("Ou placez la ferme ?\n");
+    
+            BuildFarm farm = new BuildFarm(gManager);
+
+            try {
+                gManager.getCurrentPlayer().act(farm);
+                System.out.println("\n");
+                gManager.getCurrentPlayer().displayResources();
+                BuildFarm =true;
+                System.out.println("\n");
+            } catch (CantMakeThisActionException e) {
+                System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+                tentative++;
+            }
+        }
+
+        if(!BuildFarm){
+            System.out.println("Le joueur a échoué à construire l'armée après deux tentatives.");
+        }
+        else{
+
+            //Fait evoluer une ferme en exploitation
         System.out.println("Quelle ferme voulez faire evoluer ?\n");
 
         UpgrateFarmInExploitation bigfarm =  new UpgrateFarmInExploitation(gManager);
@@ -53,7 +70,7 @@ public class Livrable3demeter {
         try {
             gManager.getCurrentPlayer().act(bigfarm);
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+         
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
         }
@@ -61,6 +78,15 @@ public class Livrable3demeter {
         System.out.println("\n");
 
 
+
+        }
+        
+       
+
+
+        System.out.println("\n");
+
+        
         //Construit un port
 
         System.out.println(gManager.getCurrentPlayer().getName()+ " veut construire un port");
@@ -71,10 +97,12 @@ public class Livrable3demeter {
         try {
             gManager.getCurrentPlayer().act(port);
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            System.out.println("\n");
         } catch (Exception e) {
             System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
         }
+
+        System.out.println("\n");
 
         //Echange des ressources sans se servir de port 
 
@@ -85,7 +113,43 @@ public class Livrable3demeter {
         try {
             gManager.getCurrentPlayer().act(echange);
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            System.out.println("\n");
+        } catch (Exception e) {
+            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+        }
+
+        System.out.println("\n");
+
+
+        //Echanger avec un port
+
+        System.out.println("Choisis une ressource a échanger : ");
+        Exchange3Ressources echange2 = new Exchange3Ressources(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(echange2);
+            gManager.getCurrentPlayer().displayResources();
+            System.out.println("\n");
+        } catch (Exception e) {
+            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+        }
+
+        System.out.println("\n");
+
+
+        //Achat du voleur
+        System.out.println("Achat d'un voleur");
+
+        BuyRobber rob = new BuyRobber(gManager);
+        PlayRobber play = new PlayRobber(gManager);
+
+        try {
+            gManager.getCurrentPlayer().act(rob);
+            gManager.getCurrentPlayer().displayResources();
+            System.out.println("Voleur acheté avec succes !");
+            System.out.println("\n");
+            gManager.getCurrentPlayer().act(play);
+            gManager.getCurrentPlayer().displayResources();
         } catch (Exception e) {
             System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
         }

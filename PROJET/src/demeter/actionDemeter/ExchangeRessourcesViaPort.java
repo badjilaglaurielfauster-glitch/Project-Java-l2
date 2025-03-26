@@ -45,7 +45,7 @@ public class ExchangeRessourcesViaPort implements Action{
         ressourcesOfGame.add(Ressources.WHEAT);
         ressourcesOfGame.add(Ressources.SHEEP);
         ressourcesOfGame.add(Ressources.WOOD);
-        if(value > 0 && value <4){
+        if(value >= 0 && value <4){
             ressource.put(ressourcesOfGame.get(value), 2);
         }
         else{

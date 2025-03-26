@@ -30,7 +30,7 @@ public class Exchange3Ressources implements Action{
         ressourcesOfGame.add(Ressources.WOOD);
 
         
-        if(value > 0 && value <4){
+        if(value >= 0 && value <4){
             ressource.put(ressourcesOfGame.get(value), 3);
         }
         else{
@@ -40,7 +40,7 @@ public class Exchange3Ressources implements Action{
         System.out.println("contre quelle ressource voulez vous l'echanger ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
         int value2 = scanner.nextInt()-1;
 
-        if(value2 > 0 && value2 <4){
+        if(value2 >= 0 && value2 <4){
             if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
                 this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),3);
                 this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),1);

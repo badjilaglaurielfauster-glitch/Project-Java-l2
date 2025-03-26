@@ -124,10 +124,10 @@ public class GameTestA {
 
 
 
-        System.out.println("\n=== Ajout des guerriers dans un batiment ===");
+        System.out.println("\n=== ACHAT DE L ARME SECRETE (automatisé) ===");
 
         BuySecretWeapon weapon = new BuySecretWeapon(gManager);
-        System.err.println(((PlayerAres)gManager.getCurrentPlayer()).getHasSecretWeapon());
+        
         try{
             gManager.getCurrentPlayer().act(weapon);
             System.out.println("vous avez acheté l'arme secrete");
@@ -138,12 +138,16 @@ public class GameTestA {
         } 
 
 
-        System.out.println("ATTAQUE");
+        
 
         AttackNeighbor attack = new AttackNeighbor(gManager);
 
         try{
             gManager.swapPlayer();
+
+            System.out.println("\n=== CHANGEMENT DE TOUR  ===");
+
+            System.out.println("\n=== AU TOUR DE DRAKE DE POSER UN CAMP (preferablement une case adjacente au camp de drake pour pouvoir tester l'attaque)  ===");
             ((PlayerAres)gManager.getCurrentPlayer()).addWarrior(15);
             ((PlayerAres)gManager.getCurrentPlayer()).addRessource(Ressources.ORE, 10);
             ((PlayerAres)gManager.getCurrentPlayer()).addRessource(Ressources.WHEAT, 10);
@@ -154,8 +158,16 @@ public class GameTestA {
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.WHEAT, 10);
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.WOOD, 10);
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.SHEEP, 10);
+
+
             gManager.getCurrentPlayer().act(army);
+            System.out.println("ATTAQUE");
             gManager.swapPlayer();
+
+            System.out.println("\n=== CHANGEMENT DE TOUR  ===");
+            System.out.println("\n =======ATTAQUE DE LA PART DE PRIDE ======== ");
+
+            
             gManager.getCurrentPlayer().act(attack);
 
             

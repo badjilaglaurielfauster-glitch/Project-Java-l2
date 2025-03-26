@@ -32,9 +32,9 @@ public class AttackNeighbor implements Action {
         MilitaryBuilding EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy);
         
 
-        int CurrentPlayerDiceScore = this.getDiceScore(PlayerCampOrArmy,this.askForUseOfSecretWeapon());
+        int CurrentPlayerDiceScore = this.getDiceScore(PlayerCampOrArmy,this.askForUseOfSecretWeapon(),this.gManager.getCurrentPlayer());
 
-        int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false);
+        int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false,this.gManager.getOtherPlayer());
 
 
         this.exectuteAttack(CurrentPlayerDiceScore, EnemyPlayerDiceScore, PlayerCampOrArmy, EnemyCampOrArmy);
@@ -61,18 +61,18 @@ public class AttackNeighbor implements Action {
         MilitaryBuilding AttackedBuilding  = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyBuilding : PlayerBuilding;
 
         AttackedBuilding = (AttackedBuilding instanceof Camp) ? (Camp)AttackedBuilding : (Army)AttackedBuilding;
-        System.out.println(AttackedBuilding.getWarriorNumber());
+    
         if((AttackedBuilding).getWarriorNumber() == 1){
             this.gManager.deleteBuildingAtPosition(AttackedBuilding.getPosition().getX(),AttackedBuilding.getPosition().getY(),Looser);
             
-            System.out.println("le batiment en position supprimé" );
+            System.out.println("le batiment du joueur perdant en position ("+ AttackedBuilding.getPosition().getX()+","+AttackedBuilding.getPosition().getY()+") a été supprimé" );
             
 
             
         }
         else{
             AttackedBuilding.setWarriorValue(AttackedBuilding.getWarriorNumber() - 1);
-            System.out.println(AttackedBuilding.getWarriorNumber());
+            System.out.println("le nombre de warrior du batiment du joueur perdant a été diminué a : " + AttackedBuilding.getWarriorNumber());
         }
     }
 
@@ -91,8 +91,10 @@ public class AttackNeighbor implements Action {
             if (yesOrNo == 1) {
                 WantToUseSecretWeapon = true;
                 currentPlayer.setSecretWeaponValueto(false);
+                System.out.println("\nle joueur a decidé d'utiliser l'arme secrete ");
             }
             else if (yesOrNo == 0){
+                System.out.println("\nle joueur a decidé de ne pas utiliser l'arme secrete ");
             }
             else {
                 throw new CantMakeThisActionException("il faut entrer un nombre entre 1 et 0");
@@ -133,12 +135,13 @@ public class AttackNeighbor implements Action {
      * provide a random value considering the rules of the game 
      * @param PlayerCampOrArmy the player camp or amry the player engaged
      * @param WantToUseSecretWeapon the value wether the player wants to use the secret weapon or not (gives another dice to the player if true)
-     * @return
+     * @player the player that is getting dice score assigned to 
+     * @return the score 
      */
-    private int getDiceScore(MilitaryBuilding PlayerCampOrArmy,boolean WantToUseSecretWeapon){
+    private int getDiceScore(MilitaryBuilding PlayerCampOrArmy,boolean WantToUseSecretWeapon,Player player){
         int CountCurrentPlayerDices = 0;
         Random dice = new Random();
-        System.out.println(PlayerCampOrArmy.getWarriorNumber());
+        System.out.println("le nombre de warriors dans le camp ou l'armée du joueur " + player.getName() + " en position : ("+PlayerCampOrArmy.getPosition().getX()+","+PlayerCampOrArmy.getPosition().getY()+") est de : " + PlayerCampOrArmy.getWarriorNumber());
 
         if( PlayerCampOrArmy.getWarriorNumber() >=1){
             CountCurrentPlayerDices+=1;
@@ -163,7 +166,7 @@ public class AttackNeighbor implements Action {
             cpt += nbr;
 
         }
-        System.out.println("+ 0");
+        System.out.println("0");
         return cpt;
     }
     /**

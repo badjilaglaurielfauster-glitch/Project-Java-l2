@@ -94,7 +94,10 @@ public class BuildPortAres implements Action{
                 }
                 
             }
-            throw new CantMakeThisActionException("Ressources inssuffisante");
+            else{
+                throw new CantMakeThisActionException("Ressources inssuffisante");
+            }
+            
         }
       
         

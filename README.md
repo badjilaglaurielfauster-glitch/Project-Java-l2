@@ -65,6 +65,14 @@ Nous avons du modifier quelques méthodes dans les classes GameManager et Player
 Pour les tests, nous avons fait des classes de test, mais nous avons surtout créé un MainAres et un MainDemeter afin de tester nos actions.
 Nous avons créé une seule Exception afin de ne pas être embetté avec l'interface de la methode act().
 
+
+Dans le Makefile nous avons differente commande pour executer les mains de tests et ceux attendu dans livrable
+Le plus simple restant de faire all pour effectuer toute les commandes mais neanmoins je vous laisse les commandes ci besoin
+Pour executer le main test de Ares : execMainTestares
+Pour executer le main test de Demeter : execMainTestdemeter
+Pour executer le main attendu pour le livrable 3 ares : execmainares
+Pour executer le main attendu pour le livrable 3 demeter : execmaindemeter
+
 ### Difficultés restant à résoudre
 Nous devons revoir nos tests et utiliser le listChooser, à modifier pour le livrable 4 et fin de projet.
 

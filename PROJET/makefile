@@ -1,4 +1,4 @@
-all: doc compilclasse compiltest exectest execmain
+all: doc compilclasse compiltest exectest execMainTestares execMainTestdemeter execmain
 
 doc:
 	javadoc -d doc -sourcepath src -subpackages demeter
@@ -10,7 +10,13 @@ compiltest:
 	javac -classpath junit-console.jar:classes test/demeter/*.java -d classes
 	javac -classpath junit-console.jar:classes test/util/*.java -d classes
 
-	
+execMainTestares :
+	java -classpath classes util.GameTestA
+
+
+execMainTestdemeter :
+	java -classpath classes util.GameTestD
+
 compilclasse:
 	javac -sourcepath src src/util/*.java -d classes
 	javac -sourcepath src src/ares/*.java -d classes
@@ -19,8 +25,14 @@ compilclasse:
 exectest:
 	java -jar junit-console.jar -classpath test:classes -scan-classpath
 
-execmain:
+execmaindemeter:
 	java -classpath classes util.Livrable3demeter
+
+
+
+execmainares :
+	java -classpath classes util.Livrable3ares
+
 
 livrable2:
 	javac -sourcepath src src/util/*.java -d classes

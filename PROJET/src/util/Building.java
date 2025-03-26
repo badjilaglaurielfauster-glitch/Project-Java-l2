@@ -12,7 +12,6 @@ public abstract class Building {
 
     /**create a building with
      * @param type the type of this building
-     * @param position the position of this building
      * @param dimension the dimension of this building
      */
     public Building(String type,int dimension){

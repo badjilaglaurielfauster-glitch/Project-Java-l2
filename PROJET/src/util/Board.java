@@ -123,7 +123,9 @@ public boolean isValidTile(int x, int y) {
 
 
 
-    /**Display the board */
+    /**Display the board
+     *@param affichePosOnGrid parameter that is set to true if you want to display the absciss and ordonee 
+     */
     public void display(boolean affichePosOnGrid){
         for(int i=0;i<this.grid.length;i++){
             for (int j=0;j<this.grid[i].length;j++){

@@ -4,6 +4,7 @@ package util;
 import java.util.Scanner;
 
 import ares.PlayerAres;
+import ares.buildingAres.Camp;
 import demeter.PlayerDemeter;
 
 
@@ -126,7 +127,8 @@ public class GameManager {
      * @param building the building
      * @param x abciss
      * @param y ordonee
-     * @throws CantMakeThisActionExceptionn if the building placement does not follow game rules
+     * @throws CantMakeThisActionException if the building placement does not follow game rules
+     * 
      */
     public void setBuildingAtPosition(Building building,int x,int y) throws CantMakeThisActionException{
         
@@ -176,7 +178,7 @@ public class GameManager {
         }*/
             
        Island island = this.Board.getIslandAtPostion(x, y);
-
+        
        if (building.getType().equals("Port")) {
         if (!island.getType().equals("SeaTile")) {
             boolean trouve = false;
@@ -221,7 +223,8 @@ public class GameManager {
         else {
             throw new CantMakeThisActionException("Impossible de placer un bâtiment terrestre sur la mer !");
         }
-       }
+        }
+       
     }
 
     public void addRobberTo() throws CantMakeThisActionException{
@@ -239,7 +242,7 @@ public class GameManager {
     /**return true if at this position you can place a Port
      * @param x the coordinate x
      * @param y the coordinate y
-     * @param Board the board
+     * @param board the board
      * @return true if at this position we can place a Port
      */
     public boolean isValidPortPosition(int x, int y, Board board) {

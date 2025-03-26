@@ -26,6 +26,7 @@ public class BuildPortAres implements Action{
 
 
     /**return the position given by the player
+     * @param scanner scanner that is used 
      * @return the position given by the player
      */
     public Position getPosition(Scanner scanner){

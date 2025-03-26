@@ -28,7 +28,8 @@ public class PlayerAres extends Player {
 
 
     /**add a warrior to the building
-     * @param warr the number of warrior to add
+     * @param pos the position of the building that is getting grand the warrior
+     * @param number the number of warrior to add
      */
     public void addWarriorToBuilding(Position pos, int number){
         for (Building b : buildings) {

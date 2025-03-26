@@ -17,8 +17,9 @@ public class Add5WarriorInStock implements Action {
         this.g = g;
     }
 
-    /**return add 5 warriors to your stock
-     * @return add 5 warriors to your stock
+    /**
+     * add 5 warriors to your stock
+     *@throws CantMakeThisActionException if the player does not have enough money to add 5 warrior 
      */
     @Override
     public void act() throws CantMakeThisActionException{

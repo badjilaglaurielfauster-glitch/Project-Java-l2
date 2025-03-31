@@ -1,54 +1,66 @@
 package ares.actionAres;
 
 import ares.PlayerAres;
-import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
 import util.*;
+import util.listChooser.ListChooser;
+
 import java.util.*;
 
 public class BuildArmy implements Action{
 
     private GameManager g;
-    private Scanner scanner;
+   
 
     public BuildArmy(GameManager g){
         this.g = g;
-        this.scanner = new Scanner(System.in);
+       
+    }
+
+
+    /**return the position choosen by the player
+     * @param list the listChooser
+     * @return the list choosen by the player
+     */
+    private Position choosePosition(ListChooser list){
+
+        List<Position> poses = this.g.getBoard().getPositions();
+
+        if(poses.isEmpty()){
+            return null;
+        }
+        System.out.println("===Choisiseez une position pour l'armée");
+        for(int i=0;i<poses.size();i++){
+            Position test = poses.get(i);
+            System.out.println("[ "+ (i+1)+ ". ("+test.getX()+","+test.getY()+") ]");
+        }
+        String res = "Sélectionnez une position pour l'armée :";
+        Position pos = list.choose(res, poses);
+        
+        return pos;
+    }
+
+
+
+    /**return the number of warriors choosen by the user for this army
+     * @param list the listchooser
+     * @return the number of warriors choosen by the user
+     */
+    private int chooseNumberOfWarrior(ListChooser list){
+
+        List<Integer> warriors = Arrays.asList(1,2,3,4,5);
+        System.out.println("Choisissez le nombre de guerriers dans l'armée");
+
+        String res = "Combien de guerriers voulez-vous dans cette armée ?(entre 1 et 5)";
+        int nbwarriors = list.choose(res, warriors);
+
+        return nbwarriors;
+
     }
       
     
 
-    /**return the position given by the player
-     * @return the position given by the player
-     */
-    public Position getPosition(){
-
-        System.out.println("Entrez deux nombres separé par un espace : ");
-
-        String input = scanner.nextLine().trim();
-        String [] li = input.split(" ");
-        if(li.length != 2){
-            System.out.println("Invalid input. We need two numbers");
-            return null;
-        }
-        try  {
-            int l = Integer.parseInt(li[0] );
-            int c = Integer.parseInt(li[1] );
-
-             Position pos = new Position(l, c);
-
-        
-        return pos;
-            
-        } catch (Exception e) {
-           System.out.println("Entrez invalide veuillez rentrez deux nombres valides.");
-        }
-                return null;
-        
-               
-
-    }
-
+    
 
 
 
@@ -67,49 +79,36 @@ public class BuildArmy implements Action{
 
         PlayerAres p1 =  (PlayerAres)this.g.getCurrentPlayer();
 
-        if(p1.hasEnoughMoney(cost)&& p1.getWarrior()>0){
-           
-            System.out.println("Selectionnez une position dans le plateau (deux nombres separés par un espace)");
 
-            Position pos = this.getPosition();
+        if(!p1.hasEnoughMoney(cost) || p1.getWarrior() <=0){
+            throw new CantMakeThisActionException("Pas assez de ressources ou de guerriers disponibles.");
+        }
 
-            if(pos != null){
+        ListChooser list = this.g.getConsoleChoose();
 
-                System.out.println("Combien de guerriers voulez vous dans cette armée? (Max 5)");
+        Position pos = this.choosePosition(list);
 
-                String input = scanner.nextLine();
-                int nb_warr;
+        if(pos == null){
+            throw new CantMakeThisActionException("Aucune position valide disponible pour l'armée.");
+        }
 
-                try {
-                    nb_warr = Integer.parseInt(input);
-                    if (nb_warr < 1 || nb_warr > 5) {
-                        System.out.println("Erreur : nombre invalide car ne respecte pas les limites du nombres de guerriers dans armée");
-                        return;
-                    }
-                    Army army =  new Army(nb_warr);
-                    p1.addBuilding(army);
-                    army.setOwner(p1);
-                    this.g.setBuildingAtPosition(army,pos.getX(),pos.getY());
-                    p1.spendRessources(cost);
-                } catch (NumberFormatException | WarriorMinimumException e) {
-                    System.out.println("Erreur : entrée non valide. Construction annulée.");
-                    return;
-                }
+        int nbwarriors = this.chooseNumberOfWarrior(list);
 
-                
-                   
+        if(nbwarriors<1 || nbwarriors>5){
+            throw new CantMakeThisActionException("Erreur sur le nombre de guerriers a ajouté dans le camp");
+        }
 
-                }
-                else{
-                    throw new CantMakeThisActionException("Position donnée invalide");
-                }
-                
-            }
-            else {
-                throw new CantMakeThisActionException("Pas assez de ressource pour l'action");
-            }
-           
-
+        try {
+            Army army = new Army(nbwarriors);
+            army.setOwner(p1);
+            army.setPosition(pos);
+            this.g.setBuildingAtPosition(army, pos.getX(), pos.getY());
+            p1.addBuilding(army);
+            p1.spendRessources(cost);
+        } catch (Exception e) {
+            throw new CantMakeThisActionException("Erreur lors de la création de l'armée.");
+        }
+       
         }
 
       

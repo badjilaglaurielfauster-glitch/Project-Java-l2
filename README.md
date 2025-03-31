@@ -238,6 +238,13 @@ Notamment avec la mise en place de la structure listChooser pour un mode de jeu 
 
 ### Ce qui a été réalisé
 
+Nous avons mis a jour le Board pour qu'a la creation des valeurs soit saisie directement depuis le terminal pour avoir ainsi un tableau de taille voulue par l'utilisateur. Nous avons egalement mis en place la stucture ListChooser. Pour cela nous avons deux modes un mode interactif et un mode aleatoire (random), pour le jeu nous avons preféré utiliser le mode interactif pour que le joueur puisse faire ses propres choix. Nous avons egalement modifie les actions des deux jeux pour qu'a la place du scanner une listChooser soit utilisé et ainsi les tests ont pu commencer a etre mis en place avec ses structures (celle en mode aleatoire pour les tests des actions).
+Nous avons egalement modifié le jeux de telle sorte qu'a chaque tour le joueur recolte les ressources sur les iles ou il est present.
+
 ### Difficultés rencontrées
 
+La principale difficulté rencontré etait de modifier le board pour un affichage un peu plus clair les couleurs par rapport aux joueurs.
+
 ### Objectifs pour finaliser le projet
+
+Pour finaliser nous allons tester les derniers points telle que gerer les points des joueurs dans Demeter et la destruction des camps dans Ares.

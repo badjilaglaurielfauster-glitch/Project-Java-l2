@@ -2,15 +2,11 @@ package demeter.actionDemeter;
 import util.*;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Scanner;
+import java.util.List;
+import java.util.Map;
 
 
-
-import util.Building;
-import util.CantMakeThisActionException;
-import util.GameManager;
-import util.Port;
-import util.Ressources;
+import util.listChooser.ListChooser;
 
 public class ExchangeRessourcesViaPort implements Action{
 
@@ -35,43 +31,43 @@ public class ExchangeRessourcesViaPort implements Action{
             throw new CantMakeThisActionException("you don't have a Port");
         }
 
-        System.out.println("quelle ressource voulez vous obtenir? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        @SuppressWarnings("resource")
-        Scanner scanner = new Scanner(System.in);
-        int value = scanner.nextInt() -1;
-        HashMap<Ressources,Integer> ressource = new HashMap<>();
-        ArrayList<Ressources> ressourcesOfGame = new ArrayList<>();
-        ressourcesOfGame.add(Ressources.ORE);
-        ressourcesOfGame.add(Ressources.WHEAT);
-        ressourcesOfGame.add(Ressources.SHEEP);
-        ressourcesOfGame.add(Ressources.WOOD);
-        if(value >= 0 && value <4){
-            ressource.put(ressourcesOfGame.get(value), 2);
-        }
-        else{
-            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressoure");
-        }
-        System.out.println("contre quelle ressource voulez vous l'echanger ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        int value2 = scanner.nextInt()-1;
+        ListChooser list = this.gManager.getConsoleChoose();
+        List<Ressources> ressources = new ArrayList<>();
+        ressources.add(Ressources.ORE);
+        ressources.add(Ressources.SHEEP);
+        ressources.add(Ressources.WHEAT);
+        ressources.add(Ressources.WOOD);
 
-        if(value2 > 0 && value2 <4){
-            if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
-                this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),2);
-                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),1);
-            }
-            else{
-                throw new CantMakeThisActionException("pas assez de ressources necessaires");
-            }
-
+        System.out.println("Quelle ressource voulez-vous obtenir ?");
+        for (int i = 0; i < ressources.size(); i++) {
+            System.out.println((i + 1) + ". " + ressources.get(i).toString());
         }
-        else {
-            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressource");
+        Ressources ressourceToObtainName = list.choose("Entrez le numéro de votre choix :", ressources);
+
+        // Afficher les options pour la ressource à échanger
+        System.out.println("Contre quelle ressource voulez-vous l'échanger ?");
+        for (int i = 0; i < ressources.size(); i++) {
+            System.out.println((i + 1) + ". " + ressources.get(i).toString());
+        }
+        Ressources ressourceToExchangeName = list.choose("Entrez le numéro de votre choix :", ressources);
+
+
+
+
+        Map<Ressources,Integer>cost = new HashMap<>();
+
+        if (this.gManager.getCurrentPlayer().hasEnoughMoney(cost)) {
+            this.gManager.getCurrentPlayer().removeResource(ressourceToExchangeName, 2);
+            this.gManager.getCurrentPlayer().addRessource(ressourceToObtainName, 1);
+            System.out.println("Échange effectué : 2 " + ressourceToExchangeName + " contre 1 " + ressourceToObtainName + ".");
+        } else {
+            throw new CantMakeThisActionException("Pas assez de ressources nécessaires pour l'échange.");
         }
 
 
 
         
-    } 
+    }
 
 
     /**

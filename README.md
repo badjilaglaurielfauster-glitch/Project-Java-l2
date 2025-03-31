@@ -243,8 +243,9 @@ Nous avons egalement modifié le jeux de telle sorte qu'a chaque tour le joueur 
 
 ### Difficultés rencontrées
 
-La principale difficulté rencontré etait de modifier le board pour un affichage un peu plus clair les couleurs par rapport aux joueurs.
+La principale difficulté rencontré était de modifier le board pour un affichage un peu plus clair les couleurs par rapport aux joueurs. 
 
 ### Objectifs pour finaliser le projet
 
 Pour finaliser nous allons tester les derniers points telle que gerer les points des joueurs dans Demeter et la destruction des camps dans Ares.
+Nous allons egalment mettre a jour le fait qu'une ile peut avoir plusieurs Building (2 au max)

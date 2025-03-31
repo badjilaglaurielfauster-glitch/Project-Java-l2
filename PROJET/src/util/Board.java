@@ -312,14 +312,17 @@ public Island getIsland(Position pos){
     return this.grid[pos.getX()][pos.getY()];
 }
 
-/**manage the yield of all the islands in the board */
-public void displayYield(){
+/**manage the yield of all the islands in the board
+ * @param p the player who recolts
+ */
+public void displayYield(Player p){
 
     for(int i=0;i<this.rows;i++){
         for(int j=0;j<this.columns;j++){
             if(this.grid[i][j].getBuilding() != null){
                 Yield res = this.grid[i][j].produceRessource();
                 System.out.println("Tile(" + i + "," + j +") produces " + res.getQuantity() +" "+ res.getRessources());
+                p.addRessource(res.getRessources(), res.getQuantity());
             }
 
         }

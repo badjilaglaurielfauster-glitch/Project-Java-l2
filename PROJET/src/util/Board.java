@@ -44,8 +44,8 @@ public void trucBoard() {
     while (seaTilesPlaced < seaTilesNeeded) {
         int y = this.alea.nextInt(this.columns);
         int x = this.alea.nextInt(this.rows);
-        if (this.grid[y][x] == null){
-            this.grid[y][x] = new Island(new SeaTile());
+        if (this.grid[x][y] == null){
+            this.grid[x][y] = new Island(new SeaTile());
             seaTilesPlaced++;
         }
 

@@ -42,7 +42,7 @@ public class GameTestD {
             gManager.getCurrentPlayer().act(farm);
             gManager.getCurrentPlayer().displayBuildings();
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            gManager.getBoard().displayYield(gManager.getCurrentPlayer());
 
         } catch (Exception e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
@@ -59,7 +59,7 @@ public class GameTestD {
             gManager.getCurrentPlayer().displayBuildings();
             System.out.println("\n");
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            gManager.getBoard().displayYield(gManager.getCurrentPlayer());
 
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer l'action :" +e.getMessage());
@@ -76,7 +76,7 @@ public class GameTestD {
             gManager.getCurrentPlayer().displayBuildings();
             System.out.println("\n");
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            gManager.getBoard().displayYield(gManager.getCurrentPlayer());
 
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
@@ -92,7 +92,7 @@ public class GameTestD {
             gManager.getCurrentPlayer().displayBuildings();
             System.out.println("\n");
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            gManager.getBoard().displayYield(gManager.getCurrentPlayer());
 
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
@@ -109,7 +109,7 @@ public class GameTestD {
             gManager.getCurrentPlayer().displayBuildings();
             System.out.println("\n");
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            gManager.getBoard().displayYield(gManager.getCurrentPlayer());
 
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );

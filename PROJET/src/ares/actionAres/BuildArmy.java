@@ -22,7 +22,7 @@ public class BuildArmy implements Action{
      * @param list the listChooser
      * @return the list choosen by the player
      */
-    private Position choosePosition(ListChooser list){
+    public Position choosePosition(ListChooser list){
 
         List<Position> poses = this.g.getBoard().getPositions();
 
@@ -46,7 +46,7 @@ public class BuildArmy implements Action{
      * @param list the listchooser
      * @return the number of warriors choosen by the user
      */
-    private int chooseNumberOfWarrior(ListChooser list){
+    public int chooseNumberOfWarrior(ListChooser list){
 
         List<Integer> warriors = Arrays.asList(1,2,3,4,5);
         System.out.println("Choisissez le nombre de guerriers dans l'armée");

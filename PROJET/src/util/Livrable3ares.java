@@ -41,7 +41,7 @@ public class Livrable3ares {
             gManager.getCurrentPlayer().act(army);
             gManager.getCurrentPlayer().displayBuildings();
             gManager.getCurrentPlayer().displayResources();
-            gManager.getBoard().displayYield();
+            gManager.getBoard().displayYield(gManager.getCurrentPlayer());
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
         } catch (Exception e) {
@@ -59,7 +59,7 @@ public class Livrable3ares {
             gManager.getCurrentPlayer().act(camp);
            gManager.getCurrentPlayer().displayBuildings();
            gManager.getCurrentPlayer().displayResources();
-           gManager.getBoard().displayYield();
+           gManager.getBoard().displayYield(gManager.getCurrentPlayer());
 
             
         } catch (CantMakeThisActionException e) {

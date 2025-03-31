@@ -407,6 +407,36 @@ public class GameManager {
         return poses;
 
     }
+
+
+    /**return the list of adjacents position
+     * @param pos the position where we want to find his adjacents position
+     * @return the list of adjacents position
+     */
+    public List<Position> getAdjacentPositions(Position pos){
+        int rows = this.Board.getRows();
+        int col = this.Board.getColumns();
+        List<Position> poses = new ArrayList<>();
+
+       for(Direction dir : Direction.values()){
+        int newX = pos.getX() + dir.getDirX();
+        int newY = pos.getY() + dir.getDirY();
+
+        if (newX >= 0 && newX < rows && newY >= 0 && newY <col) {
+
+            Position test = new Position(newX, newY);
+            Island ile = this.Board.getIsland(pos);
+
+            if(! ile.getType().equals("Seatile")){
+                poses.add(test);
+            }
+          
+       }
+
+    }
+    return poses;
     
+    }
+
 
 }

@@ -22,6 +22,10 @@ public class GameTestD {
         gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
         gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
         gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
+        gManager.getOtherPlayer().addRessource(Ressources.WOOD, 10);
+        gManager.getOtherPlayer().addRessource(Ressources.WHEAT, 10);
+        gManager.getOtherPlayer().addRessource(Ressources.ORE, 10);
+        gManager.getOtherPlayer().addRessource(Ressources.SHEEP, 10);
 
 
         System.out.println("Tour de " + gManager.getCurrentPlayer().getName());
@@ -110,16 +114,29 @@ public class GameTestD {
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
         }
-         
 
-        
-
+        System.out.println("\n");
 
 
-        
+         //Achat du voleur
+         System.out.println("====Achat d'un voleur====");
 
-
-
+         BuyRobber rob = new BuyRobber(gManager);
+         PlayRobber play = new PlayRobber(gManager);
+ 
+         try {
+             gManager.getCurrentPlayer().act(rob);
+             gManager.getCurrentPlayer().displayResources();
+             System.out.println("Voleur acheté avec succes !");
+             System.out.println("\n");
+             gManager.getCurrentPlayer().act(play);
+             gManager.getCurrentPlayer().displayResources();
+             System.out.println("\n");
+         } catch (Exception e) {
+             System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+         }
+ 
+    
 
     }
     

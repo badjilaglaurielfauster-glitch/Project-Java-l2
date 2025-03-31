@@ -1,10 +1,11 @@
 package util;
 
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
-import ares.PlayerAres;
-import ares.buildingAres.Camp;
+import util.listChooser.*;
 import demeter.PlayerDemeter;
 
 
@@ -16,6 +17,8 @@ public class GameManager {
     protected Player currentPlayer;
     protected Board Board;
     protected int Robber; 
+    protected ConsoleListChooser console;
+    protected RandomListChooser random;
 
 
     public GameManager(Player player1,Player player2){
@@ -23,6 +26,8 @@ public class GameManager {
         this.player2 = player2;
         this.currentPlayer = player1;
         this.Robber = 2;
+        this.console = new ConsoleListChooser();
+        this.random = new RandomListChooser();
 
         Scanner scanner = new Scanner(System.in);
         int width = 0, height =0 ;
@@ -73,6 +78,21 @@ public class GameManager {
     public Player getCurrentPlayer () {
 
         return this.currentPlayer;
+    }
+
+    /**return the console listChooser
+     * @return the console listChooser
+     */
+    public ConsoleListChooser getConsoleChoose(){
+        return this.console;
+    }
+
+
+    /**return the random listChooser
+     * @return the random listChooser
+     */
+    public RandomListChooser getRandomChoose(){
+        return this.random;
     }
 
     /*
@@ -250,7 +270,7 @@ public class GameManager {
         Island island = board.getIslandAtPostion(x, y);
     
         
-        if (!island.getType().equals("SeaTile")) {
+        if (island.getType().equals("SeaTile")) {
             return false;
         }
     
@@ -269,7 +289,7 @@ public class GameManager {
                 Island adjacentIsland = board.getIslandAtPostion(newX, newY);
     
                
-                if (adjacentIsland != null && adjacentIsland.getType().equals("SeaTile") && adjacentIsland.getBuilding() == null) {
+                if (adjacentIsland != null && adjacentIsland.getType().equals("SeaTile")) {
                     return true;
                 }
             }
@@ -325,6 +345,50 @@ public class GameManager {
         }
                 return false;
 
+
+    }
+
+
+
+    /**return the list of building with the same type of the parameter
+     * @param buildingType
+     * @return a list of the building who have the same type that parameter
+     */
+    public List<Position> getPositionByType (Class<?> buildingType){
+        int rows = this.Board.getRows();
+        int col = this.Board.getColumns();
+        List<Position> poses = new ArrayList<>();
+
+        for(int x=0;x<rows;x++){
+            for(int y=0;y<col;y++){
+                Island ile = this.Board.getIslandAtPostion(x, y);
+                if(ile.getBuilding() != null && buildingType.isInstance(ile.getBuilding())){
+                    poses.add(new Position(x, y));
+
+                }
+            }
+        }
+        return poses;
+    }
+
+
+    /**return a list of Position where a port can be build
+     * @return a list of Position where a port can be build
+     */
+    public List<Position> gePositionsForPort(){
+
+        int rows = this.Board.getRows();
+        int col = this.Board.getColumns();
+        List<Position> poses = new ArrayList<>();
+
+        for(int x=0;x<rows;x++){
+            for(int y=0;y<col;y++){
+                if(this.isValidPortPosition(x, y, this.Board)){
+                    poses.add(new Position(x, y));
+                }
+            }
+        }
+        return poses;
 
     }
     

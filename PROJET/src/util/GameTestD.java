@@ -10,7 +10,7 @@ public class GameTestD {
 
         GameManager gManager = new GameManager(new PlayerDemeter("Doppelganger"), new PlayerDemeter("Adidas"));
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display(false);
+        gManager.getBoard().display(false,gManager);
         System.out.println("\n");
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");

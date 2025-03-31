@@ -13,7 +13,7 @@ public class Livrable3ares {
     public static void main(String[] args) {
         GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display(true);
+        gManager.getBoard().display(true,gManager);
         System.out.println("\n");
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");

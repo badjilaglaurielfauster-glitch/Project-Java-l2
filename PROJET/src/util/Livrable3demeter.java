@@ -10,7 +10,7 @@ public class Livrable3demeter {
         //creation du plateau avec les valeurs fournies par les utilisateurs
         GameManager gManager = new GameManager(new PlayerDemeter("leon"), new PlayerDemeter("Daniel"));
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display(false);
+        gManager.getBoard().display(false,gManager);
 
         //Ajout des ressources
         gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 10);

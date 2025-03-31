@@ -66,7 +66,23 @@ public class GameManager {
             this.Board = board;
         }
 
+    
 
+    /***
+     * provide the player number 1
+     * @return the player 1
+     */
+    public Player getPlayer1(){
+        return this.player1;
+    }
+
+    /***
+     * provide the player number 2
+     * @return the player 2
+     */
+    public Player getPlayer2(){
+        return this.player2;
+    }
 
 
 

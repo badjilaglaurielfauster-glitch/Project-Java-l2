@@ -3,6 +3,13 @@ package util;
 
 import util.TilesType.*;
 import java.util.*;
+import util.*;
+import ares.*;
+import ares.buildingAres.Army;
+import ares.buildingAres.Camp;
+import demeter.*;
+import demeter.buildingDemeter.Exploitation;
+import demeter.buildingDemeter.Farm;
 
 
 public class Board {
@@ -13,7 +20,15 @@ public class Board {
     private int rows;
     private int columns;
     private Random alea;
-
+    public static final String ANSI_RESET = "\u001B[0m";
+    public static final String ANSI_BLACK = "\u001B[30m";
+    public static final String ANSI_RED = "\u001B[31m";
+    public static final String ANSI_GREEN = "\u001B[32m";
+    public static final String ANSI_YELLOW = "\u001B[33m";
+    public static final String ANSI_BLUE = "\u001B[34m";
+    public static final String ANSI_PURPLE = "\u001B[35m";
+    public static final String ANSI_CYAN = "\u001B[36m";
+    public static final String ANSI_WHITE = "\u001B[37m";
 
 
 
@@ -126,21 +141,61 @@ public boolean isValidTile(int x, int y) {
     /**Display the board
      *@param affichePosOnGrid parameter that is set to true if you want to display the absciss and ordonee 
      */
-    public void display(boolean affichePosOnGrid){
+    public void display(boolean affichePosOnGrid,GameManager gManager){
         for(int i=0;i<this.grid.length;i++){
             for (int j=0;j<this.grid[i].length;j++){
+                String color = ANSI_WHITE;
+                if(this.grid[i][j].getBuilding() != null){
+                    Building b = this.grid[i][j].getBuilding();
+                    if(this.grid[i][j].getBuilding().getOwner().equals(gManager.getPlayer1())){
 
+                    color = ANSI_GREEN;
+                    
+                    System.out.print(color + "[ "+gManager.getPlayer2().getName().charAt(0)+ ANSI_RESET );
+                    }
+
+                    else if(this.grid[i][j].getBuilding().getOwner().equals(gManager.getPlayer2())) {
+                        color = ANSI_RED;
+                        System.out.print(color + "[ "+gManager.getPlayer2().getName().charAt(0)+ ANSI_RESET );
+                    }
+
+                    if(b instanceof Army){
+                        System.out.print(color + "A " +  "0" + ((Army)b).getWarriorNumber()  + ANSI_RESET );
+                    }
+                    else if(b instanceof Camp){
+                        System.out.print(color + "C " + ((((Camp)b).getWarriorNumber()>=10) ? ((Camp)b).getWarriorNumber(): "0" +  ((Camp)b).getWarriorNumber()) + " " + ANSI_RESET);
+                    }
+                    else if(b instanceof Farm){
+                        System.out.print(color + "F " + "00 " + ANSI_RESET);
+                    }
+                    else if(b instanceof Exploitation){
+                        System.out.print(color + "E " +"00 "+ ANSI_RESET);
+                    }
+
+
+
+
+
+
+                    
+                }else {
+                    if(this.grid[i][j].getType().equals("SeaTile")) color = ANSI_BLUE;
+                    else color = ANSI_WHITE;
+                }
+                
+               System.out.print(color + "[ "+ ANSI_RESET );
+               
                
 
                if (this.grid[i][j] != null){
                  
                 if(this.grid[i][j].getType().equals("SeaTile")){
-                    System.out.print(" [ - - - -");
+                    System.out.print(color + "[ - - -- - -" + ANSI_RESET );
                     
                 }
                 else
                 {
-                    System.out.print(" [ 0 0 0 ");
+                    System.out.print("[ 0 0 0 0 ");
 
                     if(this.grid[i][j].getType().equals("PastureTile")){
                         System.out.print("P");
@@ -163,7 +218,7 @@ public boolean isValidTile(int x, int y) {
                 if( affichePosOnGrid){
                     System.out.print(" " + i + " " + j);
                 }
-                System.out.print(" ] ");
+                System.out.print(color +" ] " + ANSI_RESET);
                } 
                System.out.println();
 

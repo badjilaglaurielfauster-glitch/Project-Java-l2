@@ -60,7 +60,7 @@ public void trucBoard() {
         int y = this.alea.nextInt(this.columns);
         int x = this.alea.nextInt(this.rows);
         if (this.grid[x][y] == null){
-            this.grid[x][y] = new Island(new SeaTile());
+            this.grid[x][y] = new Island(new SeaTile(),new Position(x, y));
             seaTilesPlaced++;
         }
 
@@ -74,10 +74,10 @@ public void trucBoard() {
             
             if (isValidTile(i, j)){
                 Tiles res = TilesFactory.getRandomTerrestrialTile();
-                this.grid[i][j] = new Island(res);
+                this.grid[i][j] = new Island(res,new Position(i, j));
             }
             else{
-                this.grid[i][j] = new Island(new SeaTile());
+                this.grid[i][j] = new Island(new SeaTile(),new Position(i, j));
             }
             
             

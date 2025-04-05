@@ -1,5 +1,7 @@
 package util;
 
+import java.util.ArrayList;
+
 import ares.PlayerAres;
 import ares.actionAres.Add5WarriorInStock;
 import ares.actionAres.AttackNeighbor;
@@ -14,6 +16,13 @@ public class Livrable3ares {
         GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
         gManager.getBoard().trucBoard();
         gManager.getBoard().display(true,gManager);
+        gManager.DetectAllIslands();
+        for (Integer NumeroIle : gManager.getDetectedIslands().keySet()){
+            System.out.print(NumeroIle);
+            for (Island ile : gManager.getDetectedIslands().get(NumeroIle)){
+                System.out.print("("+ ile.getPosition().getX()+"," + ile.getPosition().getY()+")");
+            }
+        }
         System.out.println("\n");
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");

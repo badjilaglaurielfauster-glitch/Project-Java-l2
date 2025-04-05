@@ -2,11 +2,14 @@ package util;
 
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
-
+import java.util.HashMap;
 import util.listChooser.*;
 import demeter.PlayerDemeter;
+
+import util.*;
 
 
 public class GameManager {
@@ -19,6 +22,7 @@ public class GameManager {
     protected int Robber; 
     protected ConsoleListChooser console;
     protected RandomListChooser random;
+    protected HashMap<Integer,ArrayList<Island>> detectedIsland;
 
 
     public GameManager(Player player1,Player player2){
@@ -28,6 +32,7 @@ public class GameManager {
         this.Robber = 2;
         this.console = new ConsoleListChooser();
         this.random = new RandomListChooser();
+        this.detectedIsland = new HashMap<>();
 
         Scanner scanner = new Scanner(System.in);
         int width = 0, height =0 ;
@@ -436,6 +441,55 @@ public class GameManager {
     }
     return poses;
     
+    }
+
+    public HashMap<Integer,ArrayList<Island>> getDetectedIslands(){
+        return this.detectedIsland;
+    }
+
+    public void DetectAllIslands(){
+        
+        for (int i = 0;i<this.Board.getRows();i++){
+            for(int j = 0;j<this.Board.getColumns();j++){
+                Island ile = this.Board.getIslandAtPostion(i, j);
+                boolean isAlreadyDetectedIsland = false;
+                if(!ile.getType().equals("SeaTile")){
+                    for(ArrayList<Island> visitedIsland : this.detectedIsland.values()){
+                        if (visitedIsland.contains(ile)){
+                            isAlreadyDetectedIsland = true;
+                            break;
+                        }
+                    }
+
+                    if(!isAlreadyDetectedIsland){
+                        ArrayList<Island> newIslandDetected = new ArrayList<>();
+                        this.getallRecursiveAdjacentIslands(i, j, newIslandDetected);
+                        this.detectedIsland.put(this.detectedIsland.isEmpty() ? 1 : Collections.max(this.detectedIsland.keySet()) + 1, newIslandDetected);
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    private void getallRecursiveAdjacentIslands(int x,int y,ArrayList<Island> visitedIslands){
+        if(x<0 || x >= this.Board.getRows() || y <0 || y >= this.Board.getColumns()){
+            return ;
+        }
+        Island island = this.Board.getIslandAtPostion(x, y);
+        
+        if(visitedIslands.contains(island) || island.getType().equals("SeaTile")) return ;
+
+        List<Position> adjacent = this.getAdjacentPositions(new Position(x, y));
+
+        visitedIslands.add(island);
+
+        for (Position adjaPosition : adjacent){
+            this.getallRecursiveAdjacentIslands(adjaPosition.getX(), adjaPosition.getY(), visitedIslands);
+        }
+
+
     }
 
 

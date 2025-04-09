@@ -443,10 +443,22 @@ public class GameManager {
     
     }
 
+
+    
+    /**
+     * provide the detected island attribute value
+     * @return  the hashMap of detected island in the current game
+     */
     public HashMap<Integer,ArrayList<Island>> getDetectedIslands(){
         return this.detectedIsland;
     }
 
+
+
+
+    /**
+     * function that set into detectedIsland attribute all the big islands of the map of Board attribute
+     */
     public void DetectAllIslands(){
         
         for (int i = 0;i<this.Board.getRows();i++){
@@ -472,7 +484,12 @@ public class GameManager {
     }
 
 
-
+    /**
+     * recursive funtion that sets into the visitedIsland parameter the adjacents cells
+     * @param x abciss
+     * @param y ordone
+     * @param visitedIslands the liste that will be modified to put in all adjacent cell
+     */
     private void getallRecursiveAdjacentIslands(int x,int y,ArrayList<Island> visitedIslands){
         if(x<0 || x >= this.Board.getRows() || y <0 || y >= this.Board.getColumns()){
             return ;

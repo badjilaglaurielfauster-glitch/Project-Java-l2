@@ -57,6 +57,7 @@ public class BuildFarm implements Action {
     @Override
     /**
      * method to verify if the action is possible to do and do the action if it's possible
+     * @throws CantMakeThisActionException if the current player don't have enough ressources 
      */
     public void act() throws CantMakeThisActionException {
 

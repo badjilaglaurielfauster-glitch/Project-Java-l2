@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"ares"},{"l":"ares.actionAres"},{"l":"ares.buildingAres"}]
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ares"},{"l":"ares.actionAres"},{"l":"ares.buildingAres"}];updateSearchResults();

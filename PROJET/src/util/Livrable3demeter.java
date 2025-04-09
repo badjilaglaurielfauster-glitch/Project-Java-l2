@@ -56,6 +56,7 @@ public class Livrable3demeter {
                 tentative++;
             }
         }
+        gManager.getBoard().display(false,gManager);
 
         if(!BuildFarm){
             System.out.println("Le joueur a échoué à construire l'armée après deux tentatives.");
@@ -80,6 +81,7 @@ public class Livrable3demeter {
 
 
         }
+        gManager.getBoard().display(false,gManager);
         
        
 
@@ -102,6 +104,7 @@ public class Livrable3demeter {
             System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
         }
 
+        gManager.getBoard().display(false,gManager);
         System.out.println("\n");
 
         //Echange des ressources sans se servir de port 
@@ -154,7 +157,7 @@ public class Livrable3demeter {
             System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
         }
 
-
+        gManager.getBoard().display(false,gManager);
 
 
 

@@ -15,7 +15,7 @@ public class Livrable3ares {
     public static void main(String[] args) {
         GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display(true,gManager);
+        gManager.getBoard().display(false,gManager);
         gManager.DetectAllIslands();
         for (Integer NumeroIle : gManager.getDetectedIslands().keySet()){
             System.out.print(NumeroIle);
@@ -56,12 +56,14 @@ public class Livrable3ares {
         } catch (Exception e) {
             System.out.println("Erreur inconnue : " + e.getMessage());
         }
+        gManager.getBoard().display(false,gManager);
         
 
         System.out.println("\n=== Faire Evoluer une armée ===");
 
         UpgradeArmyInCamp camp = new UpgradeArmyInCamp(gManager);
         
+
 
         try {
             
@@ -75,6 +77,7 @@ public class Livrable3ares {
             System.out.println("Impossible d'executer l'action :"+ e.getMessage());
             
         }
+        gManager.getBoard().display(false,gManager);
 
         System.out.println("\n ==== echange de 3 ressources contre une  ===== ");
         
@@ -109,6 +112,7 @@ public class Livrable3ares {
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
         }
+        gManager.getBoard().display(false,gManager);
 
 
         System.out.println("\n=== Construire un port ===");
@@ -125,6 +129,7 @@ public class Livrable3ares {
         } catch (Exception e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
         }
+        gManager.getBoard().display(false,gManager);
 
 
 
@@ -146,6 +151,8 @@ public class Livrable3ares {
         }
 
 
+        gManager.getBoard().display(false, gManager);
+        
 
 
         System.out.println("\n=== Ajout des guerriers dans un batiment ===");
@@ -179,8 +186,10 @@ public class Livrable3ares {
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.WOOD, 10);
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.SHEEP, 10);
             gManager.getCurrentPlayer().act(army);
+            gManager.getBoard().display(false,gManager);
             gManager.swapPlayer();
             gManager.getCurrentPlayer().act(attack);
+            gManager.getBoard().display(false,gManager);
 
             
 

@@ -55,13 +55,7 @@ public class PlayerAres extends Player {
         }
     }
 
-    //public int getWarriorEngaged(int armyNumberWanted){
-       
-
-        
-
-    //}
-   
+    
     
     /**return the number of warrior for this player
      * @return the number of warrior for this player

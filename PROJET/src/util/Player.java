@@ -64,20 +64,6 @@ public void addRessource(Ressources res, int quantity) {
         this.resources.put(res, currentQuantity + quantity);
     }
     
-    /**
-     * Retrieves the amount of a specific resource the player has.
-     *
-     * @param res The resource to check the amount of.
-     * @return The quantity of the resource, or 0 if the player does not have that resource.
-     */
-
-
-public int recolte(Ressources res) {
-        if (this.resources.containsKey(res)) {
-            return this.resources.get(res);
-        }
-        return 0;
-    }
 
         /**
      * Removes a quantity of resources from the player.

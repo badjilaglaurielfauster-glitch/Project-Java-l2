@@ -1,8 +1,8 @@
 package util;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Scanner;
+import java.util.*;
+
+import util.listChooser.*;
 
 public class Exchange3Ressources implements Action{
     private GameManager gManager;
@@ -13,46 +13,79 @@ public class Exchange3Ressources implements Action{
         this.gManager = gManager;
     }
 
+    /**list of ressources
+     * @return the list of ressources
+     */
+    public List<Ressources> getRessources(){
+        List<Ressources> list = new ArrayList<Ressources>();
+        for(Ressources r : Ressources.values()){
+            list.add(r);
+        }
+        return list;
+
+    }
+
+
+
+
+
+    /**return the ressources wanted by the player
+     * @param list the listchooser
+     * @return the ressources wanted by the player
+     */
+    public Ressources chooseWantedRessources(ListChooser list){
+        int i = 1;
+
+       System.out.println("Ressources disponibles :");
+        for(Ressources r : Ressources.values()){
+            System.out.println(i + ". "+r);
+            i++;
+        }
+        return list.choose("Quelle ressource voulez-vous obtenir ?", this.getRessources());
+    }
+
+
+
+    /**return the ressources we give
+     * @param list the listchooser
+     * @return the ressources we give
+     */
+    public Ressources chooseGiveRessources(ListChooser list){
+        int i = 1;
+
+       System.out.println("Vos ressources disponibles :");
+       for(Ressources r : Ressources.values()){
+            System.out.println(i+". "+r);
+            i++;
+        }
+        return list.choose("Quelle ressource voulez-vous donner ?", this.getRessources());
+    }
+
+
+
+
+
+
     /**
      * Makes the current player exchange ressources
      * 
      */
     public void act()throws CantMakeThisActionException{
-        System.out.println("quelle ressource voulez vous obtenir? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        @SuppressWarnings("resource")
-        Scanner scanner = new Scanner(System.in);
-        int value = scanner.nextInt() -1;
-        HashMap<Ressources,Integer> ressource = new HashMap<>();
-        ArrayList<Ressources> ressourcesOfGame = new ArrayList<>();
-        ressourcesOfGame.add(Ressources.ORE);
-        ressourcesOfGame.add(Ressources.WHEAT);
-        ressourcesOfGame.add(Ressources.SHEEP);
-        ressourcesOfGame.add(Ressources.WOOD);
+        ListChooser list = this.gManager.getConsoleChoose();
+        Ressources wantedRessource = this.chooseWantedRessources(list);
+        Ressources giveRessource = chooseGiveRessources(list);
+
+        Map<Ressources,Integer> cost = new HashMap<>();
+        cost.put(giveRessource, 3);
+        Player player = gManager.getCurrentPlayer();
+
+        if(! player.hasEnoughMoney(cost)){
+            throw new CantMakeThisActionException("Vous n'avez pas assez de ressources");
+        }
+        player.spendRessources(cost);
+        player.addRessource(wantedRessource, 1);
 
         
-        if(value >= 0 && value <4){
-            ressource.put(ressourcesOfGame.get(value), 3);
-        }
-        else{
-            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressoure");
-        }
-
-        System.out.println("contre quelle ressource voulez vous l'echanger ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        int value2 = scanner.nextInt()-1;
-
-        if(value2 >= 0 && value2 <4){
-            if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
-                this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),3);
-                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),1);
-            }
-            else{
-                throw new CantMakeThisActionException("pas assez de ressources necessaires");
-            }
-
-        }
-        else {
-            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressource");
-        }
 
     }
     /**

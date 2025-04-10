@@ -33,7 +33,7 @@ public class BuildFarm implements Action {
      * @param list the listChooser
      * @return the list choosen by the player
      */
-    private Position choosePosition(ListChooser list){
+    public Position choosePosition(ListChooser list){
 
         List<Position> poses = this.gamemanager.getBoard().getPositions();
 

@@ -1,15 +1,15 @@
 package util;
 
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Scanner;
-import java.util.HashMap;
+import java.util.*;
+
+import ares.actionAres.*;
+
 import util.listChooser.*;
 import demeter.PlayerDemeter;
 
-import util.*;
+import demeter.actionDemeter.*;
+
 
 
 public class GameManager {
@@ -508,6 +508,110 @@ public class GameManager {
 
 
     }
+
+
+    /**Ask to the player wich action he wants to do
+     * @param list the listChooser
+     * @throws CantMakeThisActionException 
+     */
+    public void AskActionAres(ListChooser list) throws CantMakeThisActionException{
+
+        List<String> actionCodes = List.of("construire une armée", "construire un port", "ajoutez 5 guerriers", "faire evoluez une armée en camp", "Mettre des guerriers dans une base", "echanger des ressources", "attaquer un voisin" );
+
+        
+
+        String choix = list.choose("Quelle action voulez-vous faire ?", actionCodes);
+
+        switch (choix) {
+            case "construire une armée":
+                BuildArmy b = new BuildArmy(this);
+                this.currentPlayer.act(b);
+                break;
+            case "construire un port":
+                BuildPortAres bp = new BuildPortAres(this);
+                this.currentPlayer.act(bp);
+                break;
+            case "ajoutez 5 guerriers":
+                Add5WarriorInStock a5ws = new Add5WarriorInStock(this);
+                this.currentPlayer.act(a5ws);
+                break;
+            case "faire evoluez une armée en camp":
+                UpgradeArmyInCamp uic = new UpgradeArmyInCamp(this);
+                this.currentPlayer.act(uic);
+                break;  
+            case "Mettre des guerriers dans une base":
+                PutWarriorInArmyInCamp pwac = new PutWarriorInArmyInCamp(this);
+                this.currentPlayer.act(pwac);
+                break;
+            case "echanger des ressources":
+                Exchange3Ressources e3r = new Exchange3Ressources(this);
+                this.currentPlayer.act(e3r);
+                break;
+            case "attaquer un voisin":
+                AttackNeighbor an = new AttackNeighbor(this);
+                this.currentPlayer.act(an);
+                break; 
+            default:
+                System.out.println("Action non reconnue.");
+                break;
+
+        }
+
+
+    }
+
+
+    /**Ask to the player wich action he wants to do
+     * @param list the listChooser
+     * @throws CantMakeThisActionException 
+     */
+    public void AskActionDemeter(ListChooser list) throws CantMakeThisActionException{
+
+        List<String> actionCodes = List.of("construire une ferme", "faire evoluer une ferme en exploitation", "echanger 3 ressources sans port", "construire un port", "echanger les ressources via un port", "jouez le voleur" );
+
+        System.out.println("Voici les actions disponibles : ");
+        for(int i = 0; i < actionCodes.size(); i++){
+            System.out.println(i + 1 + ". " + actionCodes.get(i));
+        }
+
+        
+
+        String choix = list.choose("Quelle action voulez-vous faire ?", actionCodes);
+
+        switch (choix) {
+            case "construire une ferme":
+                BuildFarm b = new BuildFarm(this);
+                this.currentPlayer.act(b);
+                break;
+            case "faire evoluer une ferme en exploitation":
+                UpgrateFarmInExploitation uf = new UpgrateFarmInExploitation(this);
+                this.currentPlayer.act(uf);
+                break;
+            case "echanger 3 ressources sans port":
+                Exchange3Ressources e3r = new Exchange3Ressources(this);
+                this.currentPlayer.act(e3r);
+                break;
+            case "construire un port":
+                BuildPortDemeter bp = new BuildPortDemeter(this);
+                this.currentPlayer.act(bp);
+                break;
+            case "echanger les ressources via un port":
+                ExchangeRessourcesViaPort evp = new ExchangeRessourcesViaPort(this);
+                this.currentPlayer.act(evp);
+                break;
+            case "jouez le voleur":
+                PlayRobber pr = new PlayRobber(this);
+                this.currentPlayer.act(pr);
+                break;
+            default:
+                System.out.println("Action non reconnue.");
+                break;
+                
+
+        }
+
+    }
+
 
 
 }

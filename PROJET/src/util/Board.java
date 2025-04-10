@@ -286,7 +286,7 @@ public boolean isValidTile(int x, int y) {
         List<Position> res = new ArrayList<>();
         for (int i=0;i<this.grid.length;i++){
             for(int j=0;j<this.grid[i].length;j++){
-                if ( ! this.grid[i][j].getType().equals("SeaTile")){
+                if ( ! this.grid[i][j].getType().equals("SeaTile") && this.grid[i][j].getBuilding() == null){
                     res.add(new Position(i, j));
                 }
             }

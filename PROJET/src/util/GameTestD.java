@@ -64,6 +64,7 @@ public class GameTestD {
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer l'action :" +e.getMessage());
         }
+        gManager.getBoard().display(true,gManager);
 
 
         System.out.println("\n=== Construire un Port ===");
@@ -81,6 +82,7 @@ public class GameTestD {
         } catch (CantMakeThisActionException e) {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
         }
+        gManager.getBoard().display(true,gManager);
 
         System.out.println("\n==== Echanger des ressources ====");
 

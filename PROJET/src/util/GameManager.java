@@ -516,47 +516,72 @@ public class GameManager {
      */
     public void AskActionAres(ListChooser list) throws CantMakeThisActionException{
 
-        List<String> actionCodes = List.of("construire une armée", "construire un port", "ajoutez 5 guerriers", "faire evoluez une armée en camp", "Mettre des guerriers dans une base", "echanger des ressources", "attaquer un voisin" );
+        Map<String, String> actions = Map.of(
+        "none", "ne fait rien",
+        "exchange", "échange des ressources",
+        "army", "déploie une armée",
+        "camp", "updrage vers un camp",
+        "port", "construit un port",
+        "base", "deployer des guerriers",
+        "warrior", "achete 5 guerriers",
+        "secret", "achete une arme secrete",
+        "attack", "attaque"
+    );
 
-        
+    List<String> codes = new ArrayList<>(actions.keySet());
 
-        String choix = list.choose("Quelle action voulez-vous faire ?", actionCodes);
+    
+    System.out.println("Choisissez une action");
+    for (int i = 0; i < codes.size(); i++) {
+        System.out.println("[" + i + " - " + actions.get(codes.get(i)) + "]");
+    }
 
-        switch (choix) {
-            case "construire une armée":
-                BuildArmy b = new BuildArmy(this);
-                this.currentPlayer.act(b);
-                break;
-            case "construire un port":
-                BuildPortAres bp = new BuildPortAres(this);
-                this.currentPlayer.act(bp);
-                break;
-            case "ajoutez 5 guerriers":
-                Add5WarriorInStock a5ws = new Add5WarriorInStock(this);
-                this.currentPlayer.act(a5ws);
-                break;
-            case "faire evoluez une armée en camp":
-                UpgradeArmyInCamp uic = new UpgradeArmyInCamp(this);
-                this.currentPlayer.act(uic);
-                break;  
-            case "Mettre des guerriers dans une base":
-                PutWarriorInArmyInCamp pwac = new PutWarriorInArmyInCamp(this);
-                this.currentPlayer.act(pwac);
-                break;
-            case "echanger des ressources":
-                Exchange3Ressources e3r = new Exchange3Ressources(this);
-                this.currentPlayer.act(e3r);
-                break;
-            case "attaquer un voisin":
-                AttackNeighbor an = new AttackNeighbor(this);
-                this.currentPlayer.act(an);
-                break; 
-            default:
-                System.out.println("Action non reconnue.");
-                break;
+    String choix = list.choose("action choisie : ", codes);
 
-        }
-
+    switch (choix) {
+        case "none":
+            System.out.println("Vous ne faites rien ce tour.");
+            break;
+        case "exchange":
+            Exchange3Ressources e3r = new Exchange3Ressources(this);
+            this.currentPlayer.act(e3r);
+            break;
+        case "army":
+            System.out.println("Vous déployez une armée.");
+            BuildArmy b = new BuildArmy(this);
+            this.currentPlayer.act(b);
+            break;
+        case "camp":
+            System.out.println("Vous faites evoluez en camp.");
+            UpgradeArmyInCamp uac = new UpgradeArmyInCamp(this);
+            this.currentPlayer.act(uac);
+            break;
+        case "port":
+            System.out.println("Vous construisez un port.");
+            BuildPortAres bpa = new BuildPortAres(this);
+            this.currentPlayer.act(bpa);
+            break;
+        case "base":
+            System.out.println("Vous déployez des guerriers.");
+            PutWarriorInArmyInCamp pwa = new PutWarriorInArmyInCamp(this);
+            this.currentPlayer.act(pwa);
+            break;
+        case "warrior":
+            System.out.println("Vous achetez 5 guerriers.");
+            Add5WarriorInStock add5 = new Add5WarriorInStock(this);
+            this.currentPlayer.act(add5);
+            break;
+        case "attack":
+            System.out.println("Vous attaquez un voisin.");
+            BuySecretWeapon bsw = new BuySecretWeapon(this);
+            this.currentPlayer.act(bsw);
+            AttackNeighbor an = new AttackNeighbor(this);
+            this.currentPlayer.act(an);
+            break;
+        default:
+            System.out.println("Action inconnue.");
+            break;
+    }
 
     }
 
@@ -567,49 +592,56 @@ public class GameManager {
      */
     public void AskActionDemeter(ListChooser list) throws CantMakeThisActionException{
 
-        List<String> actionCodes = List.of("construire une ferme", "faire evoluer une ferme en exploitation", "echanger 3 ressources sans port", "construire un port", "echanger les ressources via un port", "jouez le voleur" );
-
-        System.out.println("Voici les actions disponibles : ");
-        for(int i = 0; i < actionCodes.size(); i++){
-            System.out.println(i + 1 + ". " + actionCodes.get(i));
+        Map<String, String> actions = Map.of(
+            "farm", "construire une ferme",
+            "upgrade", "faire evoluer une ferme en exploitation",
+            "exchange3", "echanger 3 ressources sans port",
+            "port", "construire un port",
+            "exchangePort", "echanger les ressources via un port",
+            "robber", "jouez le voleur"
+        );
+    
+        List<String> codes = new ArrayList<>(actions.keySet());
+    
+        System.out.println("Voici les actions disponibles :");
+        for (int i = 0; i < codes.size(); i++) {
+            System.out.println("[" + i + " - " + actions.get(codes.get(i)) + "]");
         }
-
-        
-
-        String choix = list.choose("Quelle action voulez-vous faire ?", actionCodes);
-
+    
+        String choix = list.choose("Quelle action voulez-vous faire ?", codes);
+    
         switch (choix) {
-            case "construire une ferme":
-                BuildFarm b = new BuildFarm(this);
-                this.currentPlayer.act(b);
+            case "farm":
+                System.out.println("Vous construisez une ferme.");
+                this.currentPlayer.act(new BuildFarm(this));
                 break;
-            case "faire evoluer une ferme en exploitation":
-                UpgrateFarmInExploitation uf = new UpgrateFarmInExploitation(this);
-                this.currentPlayer.act(uf);
+            case "upgrade":
+                System.out.println("Vous faites évoluer une ferme en exploitation.");
+                this.currentPlayer.act(new UpgrateFarmInExploitation(this));
                 break;
-            case "echanger 3 ressources sans port":
-                Exchange3Ressources e3r = new Exchange3Ressources(this);
-                this.currentPlayer.act(e3r);
+            case "exchange3":
+                System.out.println("Vous échangez 3 ressources sans port.");
+                this.currentPlayer.act(new Exchange3Ressources(this));
                 break;
-            case "construire un port":
-                BuildPortDemeter bp = new BuildPortDemeter(this);
-                this.currentPlayer.act(bp);
+            case "port":
+                System.out.println("Vous construisez un port.");
+                this.currentPlayer.act(new BuildPortDemeter(this));
                 break;
-            case "echanger les ressources via un port":
-                ExchangeRessourcesViaPort evp = new ExchangeRessourcesViaPort(this);
-                this.currentPlayer.act(evp);
+            case "exchangePort":
+                System.out.println("Vous échangez des ressources via un port.");
+                this.currentPlayer.act(new ExchangeRessourcesViaPort(this));
                 break;
-            case "jouez le voleur":
-                PlayRobber pr = new PlayRobber(this);
-                this.currentPlayer.act(pr);
+            case "robber":
+                System.out.println("Vous jouez le voleur.");
+                this.currentPlayer.act(new BuyRobber(this));
+                this.currentPlayer.act(new PlayRobber(this));
                 break;
             default:
                 System.out.println("Action non reconnue.");
                 break;
-                
-
         }
 
+        
     }
 
 

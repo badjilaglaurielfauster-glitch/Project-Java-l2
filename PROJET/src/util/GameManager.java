@@ -7,9 +7,19 @@ import ares.actionAres.*;
 
 import util.listChooser.*;
 import demeter.PlayerDemeter;
+<<<<<<< HEAD
 
 import demeter.actionDemeter.*;
 
+=======
+import demeter.actionDemeter.BuildFarm;
+import demeter.actionDemeter.BuildPortDemeter;
+import demeter.actionDemeter.BuyRobber;
+import demeter.actionDemeter.ExchangeRessourcesViaPort;
+import demeter.actionDemeter.PlayRobber;
+import demeter.actionDemeter.UpgrateFarmInExploitation;
+import util.*;
+>>>>>>> c09f0ac80de8c4c11cce1ee0d4e6aee36cc136e6
 
 
 public class GameManager {
@@ -506,6 +516,96 @@ public class GameManager {
             this.getallRecursiveAdjacentIslands(adjaPosition.getX(), adjaPosition.getY(), visitedIslands);
         }
 
+
+    }
+    
+
+    /**
+     * sets to the 2 players the starting ressources
+     */
+    private void setPlayersRessources(){
+        this.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
+        this.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
+        this.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
+        this.getCurrentPlayer().addRessource(Ressources.ORE, 10);
+        this.getOtherPlayer().addRessource(Ressources.WOOD, 10);
+        this.getOtherPlayer().addRessource(Ressources.WHEAT, 10);
+        this.getOtherPlayer().addRessource(Ressources.ORE, 10);
+        this.getOtherPlayer().addRessource(Ressources.SHEEP, 10);
+
+    }
+
+    /**
+     * fills the given hashMap with demeter actions
+     * @param actionHashMap the HashMap with demeter actions
+     */
+    private  void initializeDemeterActionsHasMap(HashMap<Integer,Action> actionHashMap){
+        BuildFarm buildFarm = new BuildFarm(this);
+        BuildPortDemeter BuildPort = new BuildPortDemeter(this);
+        UpgrateFarmInExploitation upgradeFarm = new UpgrateFarmInExploitation(this);
+        ExchangeRessourcesViaPort exchangeViaPort = new ExchangeRessourcesViaPort(this);
+        Exchange3Ressources exchange3Ressources = new Exchange3Ressources(this);
+        BuyRobber buyRobber = new BuyRobber(this);
+        PlayRobber playRobber = new PlayRobber(this);
+        actionHashMap.put(1, buildFarm);
+        actionHashMap.put(2, BuildPort);
+        actionHashMap.put(3, upgradeFarm);
+        actionHashMap.put(4, exchangeViaPort);
+        actionHashMap.put(5, exchange3Ressources);
+        actionHashMap.put(6, buyRobber);
+        actionHashMap.put(7,  playRobber);
+
+    }
+
+
+
+    private void askForAction(){
+        Scanner scanner = new Scanner(System.in)
+    }
+
+    public void playDemeterGame(){
+        this.setPlayersRessources();
+        this.Board.trucBoard();
+        this.Board.display(false, this);
+        int cpt = 1;
+        int cptTours = 1;
+
+        
+
+
+
+        HashMap<Integer,Action> actionHashMap = new HashMap<>();
+
+        this.initializeDemeterActionsHasMap(actionHashMap);
+
+
+        for (ArrayList<Island> islands : this.detectedIsland.values()){
+            System.out.print("positions des tiles de l'ile numero " + cpt + " :   " );
+            for (Island i : islands){
+                System.out.print("("+ i.getPosition().getX() + "," + i.getPosition().getY() + ")   " );
+            }
+            cpt ++; 
+            System.out.println("\n");
+            System.out.println("\n");
+        }
+
+        while(!(((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations() >= 12) && !(((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations() >= 12)){
+            System.out.println("------------- TOUR " + cptTours + "------------");
+
+            boolean HasFinishedTurn = false;
+
+            while(!HasFinishedTurn){
+                try{
+
+                }
+            }
+
+
+
+
+
+
+        }
 
     }
 

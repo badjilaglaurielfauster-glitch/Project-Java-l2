@@ -82,7 +82,7 @@ public class GameTestD {
             System.out.println("Impossible d'effectuer cette action : " +e.getMessage() );
         }
 
-        System.out.println("\n==== Echanger des ressources ====");
+        System.out.println("\n==== Echanger des ressources sans port ====");
 
         Exchange3Ressources echange = new Exchange3Ressources(gManager);
 
@@ -99,7 +99,7 @@ public class GameTestD {
         }
 
 
-        System.out.println("\n==== Echanger 2 ressources ====");
+        System.out.println("\n==== Echanger 2 ressources avec un port ====");
 
         ExchangeRessourcesViaPort echangeport = new ExchangeRessourcesViaPort(gManager);
 

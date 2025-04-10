@@ -1,19 +1,24 @@
 package util;
 
 import util.TilesType.*;
+
+import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.*;
+
+import ares.buildingAres.Camp;
 
 public class IslandTest {
     
     private Island island;
     private ForestTile forest;
+    private Position pos;
 
     @BeforeEach
     void setUp() {
         forest = new ForestTile();
-        island = new Island(forest);
+        island = new Island(forest, pos);
     }
 
     @Test
@@ -34,17 +39,19 @@ public class IslandTest {
        
     }
 
-    // Uncomment and complete these tests when the Building-related methods are implemented
-//    @Test
-//    void testGetBuilding() {
-//        assertNull(island.getBuilding());
-//    }
+    
+    @Test
+    void testGetBuilding() {
+        assertNull(island.getBuilding());
+    }
 
-//    @Test
-//    void testSetBuilding() {
-//        Building mockBuilding = mock(Building.class);
-//        island.setBuilding(mockBuilding);
-//        assertEquals(mockBuilding, island.getBuilding());
-//    }
+    @Test
+    void testSetBuilding() {
+        Camp camp = new Camp(4);
+        island.setBuilding(camp);
+        assertEquals(camp, island.getBuilding());
+    }
+
+   
 }
 

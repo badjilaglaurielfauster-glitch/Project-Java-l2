@@ -42,12 +42,15 @@ public class PutWarriorInArmyCampTest {
         action = new PutWarriorInArmyInCamp(gameManager);
         list = new FixedListChooser();
         alea = new Random();
+        gameManager.setListChooser(list);
     }
 
 
 
     @Test
     public void testAddWarriorInCamp() throws CantMakeThisActionException, WarriorMinimumException{
+
+        ((FixedListChooser) list).setFixedValues(1,0,1);
 
         PlayerAres player = (PlayerAres)gameManager.getCurrentPlayer();
         Army army = new Army(1);
@@ -57,25 +60,25 @@ public class PutWarriorInArmyCampTest {
 
         Position posArmy = poses.get(alea.nextInt(poses.size()));
         Position posCamp = poses.get(alea.nextInt(poses.size()));
+
         while(posArmy.equals(posCamp)){
             posCamp = poses.get(alea.nextInt(poses.size()));
         }
 
         army.setPosition(posArmy);
         camp.setPosition(posCamp);
+        player.addBuilding(army);
+        player.addBuilding(camp);
+        gameManager.setBuildingAtPosition(army, posArmy.getX(), posArmy.getY());
+        gameManager.setBuildingAtPosition(camp, posCamp.getX(), posCamp.getY());
 
-        gameManager.setBuildingAtPosition(camp, posArmy.getX(), posArmy.getY());
-        gameManager.setBuildingAtPosition(army, posCamp.getX(), posCamp.getY());
+        action.act();
 
-        int nbCamp = action.askWarrior(camp, list);
-        int nbArmy = action.askWarrior(army, list);
-
-        player.addWarriorToBuilding(posCamp, nbCamp);
-        player.addWarriorToBuilding(posArmy, nbArmy);
+        assertEquals(1, army.getDimension());
+        assertEquals(4, camp.getDimension());
 
 
-        assertEquals(nbArmy, army.getDimension());
-        assertEquals(nbCamp+3, camp.getDimension());       
+             
 
     }
 

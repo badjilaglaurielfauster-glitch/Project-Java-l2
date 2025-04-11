@@ -9,10 +9,11 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.BeforeEach;
 
 import ares.PlayerAres;
-import ares.buildingAres.PortAres;
+
 import util.*;
+import util.listChooser.FixedListChooser;
 import util.listChooser.ListChooser;
-import util.listChooser.RandomListChooser;
+
 
 
 public class BuildPortAresTest {
@@ -33,25 +34,23 @@ public class BuildPortAresTest {
         gameManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 5);
         gameManager.getCurrentPlayer().addRessource(Ressources.WOOD, 5);
         action = new BuildPortAres(gameManager);
-        list = new RandomListChooser();
+        list = new FixedListChooser();
+        gameManager.setListChooser(list);
     }
 
    
 
     @Test
     public void testCreationPort() throws CantMakeThisActionException{
+
+        ((FixedListChooser) list).setFixedValues(0,0);
     	
     	int before = gameManager.getCurrentPlayer().getBuildings().size();
     	
-    	Position pos = action.choosePosition(list);
-    	
-    	PortAres port = new PortAres(pos);
-    	
-    	gameManager.setBuildingAtPosition(port, pos.getX(), pos.getY());
-    	
+    	action.act();
     	int after = gameManager.getCurrentPlayer().getBuildings().size();
     	
-    	assertEquals(after, before);  
+    	assertEquals(after, before+1);  
 
     }
 

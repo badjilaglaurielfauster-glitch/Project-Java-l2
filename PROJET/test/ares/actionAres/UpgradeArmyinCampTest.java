@@ -3,38 +3,37 @@ package ares.actionAres;
 
 
 import util.*;
+import util.listChooser.FixedListChooser;
 
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.PrintStream;
+
 import java.util.List;
 import java.util.Random;
 
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import ares.PlayerAres;
 import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
 import ares.buildingAres.Camp;
+import util.listChooser.*;
 
 
 
 public class UpgradeArmyinCampTest {
-    private final ByteArrayOutputStream testOut = new ByteArrayOutputStream();
-    private final InputStream systemIn = System.in;
-    private final PrintStream systemOut = System.out;
+   
     private GameManager gameManager;
     private UpgradeArmyInCamp action;
+    private ListChooser list;
 
 
     @BeforeEach
     public void setUp(){
-        System.setOut(new PrintStream(testOut));
+        
        
         Board testBoard = new Board(10, 10);
         gameManager = new GameManager(new PlayerAres("Pride", 30), new PlayerAres("Daniel", 0),testBoard);
@@ -44,14 +43,9 @@ public class UpgradeArmyinCampTest {
         gameManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 5);
         gameManager.getCurrentPlayer().addRessource(Ressources.WOOD, 5);
         action = new UpgradeArmyInCamp(gameManager);
+        list = new FixedListChooser();
+        gameManager.setListChooser(list);
      
-    }
-
-
-    @AfterEach
-    public void restoreSystemInOut(){
-    System.setIn(systemIn);
-    System.setOut(systemOut);
     }
 
 
@@ -61,14 +55,12 @@ public class UpgradeArmyinCampTest {
     @Test
     public void UpgradeWell() throws CantMakeThisActionException, WarriorMinimumException{
 
+        ((FixedListChooser) list).setFixedValues(0);
+
         List<Position> poses = gameManager.getBoard().getPositions();
         Position pos = poses.get(new Random().nextInt(poses.size()));
 
        
-        String input = pos.getX() + " " + pos.getY() + "\n";
-        System.setIn(new ByteArrayInputStream(input.getBytes()));
-
-       if(gameManager.isValidBuildingPosition(pos.getX(), pos.getY(), gameManager.getBoard())){
 
         Army army = new Army(3);
         army.setPosition(pos);
@@ -89,7 +81,7 @@ public class UpgradeArmyinCampTest {
         assertEquals(3, gameManager.getCurrentPlayer().getNumberOfRessources(Ressources.WOOD));
         assertEquals(2, gameManager.getCurrentPlayer().getNumberOfRessources(Ressources.ORE));
 
-       }
+       
     }
 
 

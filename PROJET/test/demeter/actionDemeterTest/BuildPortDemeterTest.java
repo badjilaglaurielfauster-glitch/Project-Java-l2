@@ -22,8 +22,8 @@ public class BuildPortDemeterTest {
     public void setUp() {
         gameManager = new GameManager(new PlayerDemeter("Pride"), new PlayerDemeter("Doppelganger"), new Board(10, 10)); 
         action = new BuildPortDemeter(gameManager);
-        list = new RandomListChooser(); 
-        action = new BuildPortDemeter(gameManager);
+        list = new FixedListChooser();
+        gameManager.setListChooser(list);
         gameManager.getBoard().trucBoard();
         gameManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
         gameManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
@@ -35,21 +35,17 @@ public class BuildPortDemeterTest {
 
     @Test
     public void testBuildPortDemeterSuccess() throws CantMakeThisActionException {
-        Position pos = action.choosePosition(list);
+        ((FixedListChooser) list).setFixedValues(0, 0); 
 
         int before = gameManager.getCurrentPlayer().getBuildings().size();
 
-        PortDemeter port = new PortDemeter(pos);
-        port.setOwner(gameManager.getCurrentPlayer());
-        gameManager.getCurrentPlayer().addBuilding(port);
-
-        gameManager.setBuildingAtPosition(port, pos.getX(), pos.getY());
-
+       
+        action.act(); 
         int after = gameManager.getCurrentPlayer().getBuildings().size();
 
         assertEquals(after, before + 1);
-        assertEquals(pos, port.getPosition());
-        assertEquals(gameManager.getCurrentPlayer(), port.getOwner());
+        assertEquals(gameManager.getCurrentPlayer().getBuildings().get(0).getClass(), PortDemeter.class);
+
         
 
     }

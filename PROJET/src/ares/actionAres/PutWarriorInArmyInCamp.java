@@ -74,7 +74,7 @@ public class PutWarriorInArmyInCamp implements Action {
      * @param list the listchooser
      * @return the selected position
      */
-    private Position choosePosition(ListChooser list){
+    Position choosePosition(ListChooser list){
 
         List<Position> poses = this.TakePositions(list);
 
@@ -96,7 +96,7 @@ public class PutWarriorInArmyInCamp implements Action {
      * @param building the building where warriors will be added
      * @return the valid number of warriors to add
      */
-    private int askWarrior(Building building, ListChooser list) {
+    public int askWarrior(Building building, ListChooser list) {
         PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
         int max;
         if (building instanceof Army) {

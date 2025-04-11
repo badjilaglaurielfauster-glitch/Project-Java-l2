@@ -19,7 +19,7 @@ public class Add5WarriorsInStockTest {
 
     @BeforeEach
     public void Initialize(){
-        Board testBoard = new Board(10, 10);
+        testBoard = new Board(10, 10);
         testBoard = new Board(10, 10);
         gameManager = new GameManager(new PlayerAres("Pride", 30), new PlayerAres("Daniel", 30),testBoard);
         gameManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 5);

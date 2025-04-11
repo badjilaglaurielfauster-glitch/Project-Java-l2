@@ -26,7 +26,7 @@ public class UpgradeArmyInCamp implements Action {
      * @param list the listChooser
      * @return the position given by the user
      */
-    private Position choosePosition(ListChooser list){
+    Position choosePosition(ListChooser list){
 
         List<Position> poses = this.g.getPositionByType(Army.class);
 

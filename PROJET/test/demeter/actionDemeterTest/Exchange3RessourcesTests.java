@@ -1,7 +1,7 @@
 package demeter.actionDemeterTest;
 import static org.junit.jupiter.api.Assertions.*;
 
-
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,7 +23,7 @@ public class Exchange3RessourcesTests {
     private PlayerDemeter player2;
     private GameManager gameManager;
     private Exchange3Ressources exchangeRessources;
-    private ListChooser list;
+    private FixedListChooser list;
 
 
 
@@ -38,34 +38,35 @@ public class Exchange3RessourcesTests {
         this.player1.addRessource(Ressources.ORE, 10);
         this.player1.addRessource(Ressources.SHEEP, 10);
         this.player1.addRessource(Ressources.WOOD, 10);
-        list = new FixedListChooser();
+        this.list = new FixedListChooser();
+        gameManager.setListChooser(list);
        
+    }
+
+    @Test
+    public void testGetRessources(){
+        List<Ressources> expectedRessources = List.of(Ressources.values());
+        assertEquals(expectedRessources, exchangeRessources.getRessources());
     }
 
 
     @Test
+    public void testChooseWantedRessources() throws CantMakeThisActionException {
+        
+    }
+
+
+
+
+    @Test
     public void testExchange3Ressources() throws CantMakeThisActionException {
-
+        list.setFixedValues(0,1,2,3);
         Ressources wanted = exchangeRessources.chooseWantedRessources(list);
-        Ressources give = exchangeRessources.chooseGiveRessources(list);
+        assertEquals(Ressources.WHEAT, wanted);
 
-        int wantedAmount = 1;
-        int giveAmount = 3;
-
-        // Calculer avant l'échange
-        int before = player1.getNumberOfRessources(wanted);
-        int beforeGive = player1.getNumberOfRessources(give);
-
-        // S'assurer que le joueur a suffisamment de ressources à donner
-        assertTrue(player1.getNumberOfRessources(give) >= giveAmount);
-
-        // Effectuer l'échange
-        player1.removeResource(give, giveAmount);
-        player1.addRessource(wanted, wantedAmount);
-
-        // Vérifier que le joueur a le bon nombre de ressources après l'échange
-        assertEquals(player1.getNumberOfRessources(wanted), before + 1);
-        assertEquals(player1.getNumberOfRessources(give), beforeGive - giveAmount);
+       
+        Ressources wanted2 = exchangeRessources.chooseWantedRessources(list);
+        assertEquals(Ressources.WOOD, wanted2);
     }
 
        

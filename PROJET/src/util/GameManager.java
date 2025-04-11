@@ -2,24 +2,13 @@ package util;
 
 
 import java.util.*;
-
 import ares.actionAres.*;
-
 import util.listChooser.*;
 import demeter.PlayerDemeter;
-<<<<<<< HEAD
-
 import demeter.actionDemeter.*;
 
-=======
-import demeter.actionDemeter.BuildFarm;
-import demeter.actionDemeter.BuildPortDemeter;
-import demeter.actionDemeter.BuyRobber;
-import demeter.actionDemeter.ExchangeRessourcesViaPort;
-import demeter.actionDemeter.PlayRobber;
-import demeter.actionDemeter.UpgrateFarmInExploitation;
-import util.*;
->>>>>>> c09f0ac80de8c4c11cce1ee0d4e6aee36cc136e6
+
+
 
 
 public class GameManager {
@@ -30,8 +19,8 @@ public class GameManager {
     protected Player currentPlayer;
     protected Board Board;
     protected int Robber; 
-    protected ConsoleListChooser console;
-    protected RandomListChooser random;
+    protected ListChooser console;
+    protected ListChooser random;
     protected HashMap<Integer,ArrayList<Island>> detectedIsland;
 
 
@@ -114,7 +103,7 @@ public class GameManager {
     /**return the console listChooser
      * @return the console listChooser
      */
-    public ConsoleListChooser getConsoleChoose(){
+    public ListChooser getConsoleChoose(){
         return this.console;
     }
 
@@ -122,8 +111,15 @@ public class GameManager {
     /**return the random listChooser
      * @return the random listChooser
      */
-    public RandomListChooser getRandomChoose(){
+    public ListChooser getRandomChoose(){
         return this.random;
+    }
+
+    /**modify the listchooser
+     * @param list the listChooser
+     */
+    public void setListChooser(ListChooser list){
+        this.console = list;
     }
 
     /*
@@ -560,9 +556,9 @@ public class GameManager {
 
 
     private void askForAction(){
-        Scanner scanner = new Scanner(System.in)
+        Scanner scanner = new Scanner(System.in);
     }
-
+/* 
     public void playDemeterGame(){
         this.setPlayersRessources();
         this.Board.trucBoard();
@@ -608,7 +604,7 @@ public class GameManager {
         }
 
     }
-
+*/
 
     /**Ask to the player wich action he wants to do
      * @param list the listChooser

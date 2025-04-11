@@ -1,19 +1,16 @@
 package ares.actionAres;
 
 import static org.junit.Assert.*;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.*;
-import java.util.List;
-import java.util.Random;
 
-import org.junit.jupiter.api.AfterEach;
+
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import ares.PlayerAres;
 import ares.WarriorMinimumException;
-import ares.actionAres.BuildArmy;
+
 import ares.buildingAres.Army;
 import util.*;
 import util.listChooser.ListChooser;

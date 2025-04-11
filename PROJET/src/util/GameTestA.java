@@ -15,7 +15,7 @@ public class GameTestA {
     public static void main(String[] args) {
         GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
         gManager.getBoard().trucBoard();
-        gManager.getBoard().display(true,gManager);
+        gManager.getBoard().display(false,gManager);
         System.out.println("\n");
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
@@ -33,6 +33,8 @@ public class GameTestA {
         } catch (Exception e) {
             System.out.println("Erreur lors de l'exécution de l'action : " + e.getMessage());
         }
+
+        gManager.getBoard().display(false, gManager);
 
 
         

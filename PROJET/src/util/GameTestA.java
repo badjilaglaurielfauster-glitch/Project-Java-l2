@@ -50,7 +50,7 @@ public class GameTestA {
             System.out.println("Erreur inconnue : " + e.getMessage());
         }
         
-
+/* 
         System.out.println("\n=== Faire Evoluer une armée ===");
 
         UpgradeArmyInCamp camp = new UpgradeArmyInCamp(gManager);
@@ -122,7 +122,7 @@ public class GameTestA {
         }
 
 
-
+*/
 
         System.out.println("\n=== ACHAT DE L ARME SECRETE (automatisé) ===");
 
@@ -159,8 +159,11 @@ public class GameTestA {
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.WOOD, 10);
             ((PlayerAres)gManager.getOtherPlayer()).addRessource(Ressources.SHEEP, 10);
 
+            gManager.swapPlayer();
+            BuildAdjacent build = new BuildAdjacent(gManager);
 
-            gManager.getCurrentPlayer().act(army);
+
+            gManager.getCurrentPlayer().act(build);
             System.out.println("ATTAQUE");
             gManager.swapPlayer();
 

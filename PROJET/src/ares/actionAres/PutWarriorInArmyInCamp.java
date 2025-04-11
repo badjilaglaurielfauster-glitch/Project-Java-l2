@@ -43,7 +43,7 @@ public class PutWarriorInArmyInCamp implements Action {
         String type = this.chooseBuildingType(list);
         
         Class<?> buildingClass;
-        if (type.equals("Army")) {
+        if (type.equals("Armée")) {
             buildingClass = Army.class;
         } else if (type.equals("Camp")) {
             buildingClass = Camp.class;
@@ -54,14 +54,9 @@ public class PutWarriorInArmyInCamp implements Action {
 
 
         List<Position> positions = this.g.getPositionByType(buildingClass);
-        if (!positions.isEmpty()) {
-            System.out.println("Positions disponibles pour " + type + " :");
-            for (int i = 0; i < positions.size(); i++) {
-                Position pos = positions.get(i);
-                System.out.println((i + 1) + ". (" + pos.getX() + ", " + pos.getY() + ")");
-            }
-        } else {
-            System.out.println("Aucune position disponible pour " + type + ".");
+        if (positions.isEmpty()) {
+            System.out.println("Aucune position disponible pour ajouter des guerriers.");
+            return new ArrayList<>(); 
         }
         return positions;
 
@@ -155,7 +150,9 @@ public class PutWarriorInArmyInCamp implements Action {
         int nbWar = this.askWarrior(building, list);
         if (nbWar > 0) {
             p1.addWarriorToBuilding(pos, nbWar);
-            System.out.println(nbWar + " guerriers ajoutés à la position " + pos);
+            System.out.println(nbWar + " guerriers ajoutés à la position " + "("+pos.getX() + "," + pos.getY() + ")");
+            System.out.println("Il vous reste " + p1.getWarrior() + " guerriers.");
+            System.out.println("Il y a " + building.getDimension() + " guerriers dans le bâtiment.");
         }
         else {
             System.out.println("Ajout annulé.");

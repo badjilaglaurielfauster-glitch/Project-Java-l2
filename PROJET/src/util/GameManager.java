@@ -612,70 +612,69 @@ public class GameManager {
      */
     public void AskActionAres(ListChooser list) throws CantMakeThisActionException{
 
-        Map<String, String> actions = Map.of(
-        "none", "ne fait rien",
-        "exchange", "échange des ressources",
-        "army", "déploie une armée",
-        "camp", "updrage vers un camp",
-        "port", "construit un port",
-        "base", "deployer des guerriers",
-        "warrior", "achete 5 guerriers",
-        "secret", "achete une arme secrete",
-        "attack", "attaque"
-    );
+        Map<String, String> actions = new LinkedHashMap<>();
+        actions.put("none", "ne fait rien");
+        actions.put("exchange", "échange des ressources");
+        actions.put("army", "déploie une armée");
+        actions.put("camp", "upgrade vers un camp");
+        actions.put("port", "construit un port");
+        actions.put("base", "déployer des guerriers");
+        actions.put("warrior", "achète 5 guerriers");
+        actions.put("attack", "attaque");
 
     List<String> codes = new ArrayList<>(actions.keySet());
 
     
     System.out.println("Choisissez une action");
     for (int i = 0; i < codes.size(); i++) {
-        System.out.println("[" + i + " - " + actions.get(codes.get(i)) + "]");
+        System.out.println("[" + (i+1) + " - " + actions.get(codes.get(i)) + "]");
     }
 
     String choix = list.choose("action choisie : ", codes);
 
     switch (choix) {
         case "none":
-            System.out.println("Vous ne faites rien ce tour.");
+            System.out.println("Vous ne faites rien ce tour.\n");
             break;
         case "exchange":
+            System.out.println("Vous échangez des ressources.\n");
             Exchange3Ressources e3r = new Exchange3Ressources(this);
             this.currentPlayer.act(e3r);
             break;
         case "army":
-            System.out.println("Vous déployez une armée.");
+            System.out.println("Vous déployez une armée.\n");
             BuildArmy b = new BuildArmy(this);
             this.currentPlayer.act(b);
             break;
         case "camp":
-            System.out.println("Vous faites evoluez en camp.");
+            System.out.println("Vous faites evoluez en camp.\n");
             UpgradeArmyInCamp uac = new UpgradeArmyInCamp(this);
             this.currentPlayer.act(uac);
             break;
         case "port":
-            System.out.println("Vous construisez un port.");
+            System.out.println("Vous construisez un port.\n");
             BuildPortAres bpa = new BuildPortAres(this);
             this.currentPlayer.act(bpa);
             break;
         case "base":
-            System.out.println("Vous déployez des guerriers.");
+            System.out.println("Vous déployez des guerriers.\n");
             PutWarriorInArmyInCamp pwa = new PutWarriorInArmyInCamp(this);
             this.currentPlayer.act(pwa);
             break;
         case "warrior":
-            System.out.println("Vous achetez 5 guerriers.");
+            System.out.println("Vous achetez 5 guerriers.\n");
             Add5WarriorInStock add5 = new Add5WarriorInStock(this);
             this.currentPlayer.act(add5);
             break;
         case "attack":
-            System.out.println("Vous attaquez un voisin.");
+            System.out.println("Vous attaquez un voisin.\n");
             BuySecretWeapon bsw = new BuySecretWeapon(this);
             this.currentPlayer.act(bsw);
             AttackNeighbor an = new AttackNeighbor(this);
             this.currentPlayer.act(an);
             break;
         default:
-            System.out.println("Action inconnue.");
+            System.out.println("Action inconnue.\n");
             break;
     }
 
@@ -688,14 +687,16 @@ public class GameManager {
      */
     public void AskActionDemeter(ListChooser list) throws CantMakeThisActionException{
 
-        Map<String, String> actions = Map.of(
-            "farm", "construire une ferme",
-            "upgrade", "faire evoluer une ferme en exploitation",
-            "exchange3", "echanger 3 ressources sans port",
-            "port", "construire un port",
-            "exchangePort", "echanger les ressources via un port",
-            "robber", "jouez le voleur"
-        );
+        Map<String, String> actions = new LinkedHashMap<>();
+        actions.put("none", "ne fait rien");
+        actions.put("exchangePort", "échange des ressources via un port");
+        actions.put("farm", "construire une ferme");
+        actions.put("upgrade", "upgrade une ferme en exploitation");
+        actions.put("port", "construire un port");
+        actions.put("exchange3", "échange 3 ressources sans port");
+        actions.put("robber", "jouer le voleur");
+
+        
     
         List<String> codes = new ArrayList<>(actions.keySet());
     

@@ -28,7 +28,16 @@ public class GameTestA {
         gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
         gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
 
+        try {
+            gManager.AskActionAres(gManager.getConsoleChoose());
+        } catch (Exception e) {
+            System.out.println("Erreur lors de l'exécution de l'action : " + e.getMessage());
+        }
 
+
+        
+
+/* 
         System.out.println("Tour de " + gManager.getCurrentPlayer().getName());
 
         System.out.println("\n== Tests pour les actions du jeu Ares ==");
@@ -122,7 +131,7 @@ public class GameTestA {
         }
 
 
-*/
+
 
         System.out.println("\n=== ACHAT DE L ARME SECRETE (automatisé) ===");
 
@@ -180,7 +189,7 @@ public class GameTestA {
             System.out.println(e.getMessage());
         } 
 
-
+*/
         
         
 

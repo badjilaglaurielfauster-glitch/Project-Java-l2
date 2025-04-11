@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import demeter.PlayerDemeter;
+import util.Board;
 import util.CantMakeThisActionException;
 import util.Exchange3Ressources;
 import util.GameManager;
@@ -30,15 +31,12 @@ public class Exchange3RessourcesTests {
 
     @BeforeEach
     public void before(){
-        this.player1 = new PlayerDemeter("Pride");
-        this.player2 = new PlayerDemeter("Doppelganger");
-        this.gameManager = new GameManager(player1, player2);
-        this.exchangeRessources = new Exchange3Ressources(gameManager);
-        this.player1.addRessource(Ressources.WHEAT, 10);
-        this.player1.addRessource(Ressources.ORE, 10);
-        this.player1.addRessource(Ressources.SHEEP, 10);
-        this.player1.addRessource(Ressources.WOOD, 10);
-        this.list = new FixedListChooser();
+        player1 = new PlayerDemeter("Pride");
+        player2 = new PlayerDemeter("Doppelganger");
+        gameManager = new GameManager(player1, player2, new Board(10, 10));
+        gameManager.getBoard().trucBoard();
+        exchangeRessources = new Exchange3Ressources(gameManager);
+        list = new FixedListChooser();
         gameManager.setListChooser(list);
        
     }
@@ -52,6 +50,13 @@ public class Exchange3RessourcesTests {
 
     @Test
     public void testChooseWantedRessources() throws CantMakeThisActionException {
+        list.setFixedValues(0,1,2,3);
+        Ressources wanted = exchangeRessources.chooseWantedRessources(list);
+        assertEquals(Ressources.WOOD, wanted);
+
+       
+        Ressources wanted2 = exchangeRessources.chooseWantedRessources(list);
+        assertEquals(Ressources.SHEEP, wanted2);
         
     }
 
@@ -60,19 +65,31 @@ public class Exchange3RessourcesTests {
 
     @Test
     public void testExchange3Ressources() throws CantMakeThisActionException {
-        list.setFixedValues(0,1,2,3);
-        Ressources wanted = exchangeRessources.chooseWantedRessources(list);
-        assertEquals(Ressources.WHEAT, wanted);
 
-       
-        Ressources wanted2 = exchangeRessources.chooseWantedRessources(list);
-        assertEquals(Ressources.WOOD, wanted2);
+        player1.addRessource(Ressources.WHEAT, 0);
+        player1.addRessource(Ressources.WOOD, 3);
+        player1.addRessource(Ressources.SHEEP, 3);
+        player1.addRessource(Ressources.ORE, 3);
+
+        list.setFixedValues(1,0);
+
+        exchangeRessources.act();
+
+    
+        assertEquals(0, player1.getNumberOfRessources(Ressources.WOOD));
+        assertEquals(4, player1.getNumberOfRessources(Ressources.SHEEP));
+        assertEquals(3, player1.getNumberOfRessources(Ressources.ORE));
+
+
+    }
+
+
     }
 
        
 
         
-    }
+    
 
 
 

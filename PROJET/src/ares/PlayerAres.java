@@ -3,6 +3,7 @@ package ares;
 
 
 
+import ares.objective.Objective;
 import util.*;
 
 public class PlayerAres extends Player {
@@ -10,11 +11,13 @@ public class PlayerAres extends Player {
     
     protected int nbWarriors;
     protected boolean bHasSecretWeapon;
+    protected Objective objective;
 
     public PlayerAres(String name, int nbWarriors) {
         super(name);
         this.nbWarriors = nbWarriors;
         this.bHasSecretWeapon = false;
+        this.objective = null;
     }
     
 
@@ -23,6 +26,37 @@ public class PlayerAres extends Player {
      */
     public void addWarrior(int quantity) {
         nbWarriors += quantity;
+    }
+
+
+    /**add an objective to the player
+     * @param obj the objective to add
+     */
+    public void setObjective(Objective obj){
+        this.objective = obj;
+    }
+
+
+    
+    /**return the objective of the player
+     * @return the objective of the player
+     */
+    public Objective getObjective(){
+        return this.objective; 
+    }
+
+
+
+    
+    /**return true if the objectif is accomplished
+     * @param gm the game manager to check the objective
+     * @return true if the objective is accomplished, false otherwise
+     */
+    public boolean isObjectiveAccomplished(GameManager gm){
+        if(this.objective != null){
+            return this.objective.isAccomplished(this, gm);
+        }
+        return false;
     }
     
 

@@ -4,7 +4,9 @@ package util;
 import java.util.*;
 
 import ares.PlayerAres;
+import ares.WarriorMinimumException;
 import ares.actionAres.*;
+import ares.buildingAres.Army;
 import util.listChooser.*;
 import demeter.PlayerDemeter;
 import demeter.actionDemeter.*;
@@ -323,9 +325,22 @@ public class GameManager {
 
     /**ask to the players where they want to place their free army
      * @param list listchooser
+     * @throws WarriorMinimumException 
      */
-    public void AskForFreeArmy(ListChooser list){
-        System.out
+    public void AskForFreeArmy(ListChooser list) throws WarriorMinimumException{
+        System.out.println("Ou voulez vous placer votre armée gratuite ?");
+        System.out.println("Voici les positions possibles : ");
+        List<Position> positions = this.Board.getPositions();
+        for (int i = 0; i < positions.size(); i++) {
+            System.out.println("[" + (i+1) + " - " + positions.get(i).getX() + "," + positions.get(i).getY() + "]");
+        }
+        Position res = list.choose("", positions);
+        Army army = new Army(1);
+        army.setPosition(res);
+        army.setOwner(this.currentPlayer);
+        this.Board.setBuildingAtPosition(army, res.getX(), res.getY());
+        this.currentPlayer.addBuilding(army);
+        System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + ".");
     }
 
 

@@ -328,15 +328,20 @@ public class GameManager {
      * 
      */
     public void Initializes() throws WarriorMinimumException{
-        //premier tour joueur 1
+        //premier tour joueur
+
+        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
         this.AskForFreeArmy(this.console);
         //Change passe au joueur 2
         this.swapPlayer();
+        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
         this.AskForFreeArmy(this.console);
         //joueur 2 place son deuxieme batiment
+        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
         this.AskForFreeArmy(this.console);
         this.swapPlayer();
         //joueur 1 place son deuxieme batiment
+        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
         this.AskForFreeArmy(this.console);
 
     }
@@ -644,9 +649,10 @@ public class GameManager {
     private void askForAction(){
         Scanner scanner = new Scanner(System.in);
     }
-/* 
-    public void playDemeterGame(){
+
+    public void playDemeterGame(int row,int collumns){
         this.setPlayersRessources();
+        this.buildBoard(row,collumns);
         this.Board.trucBoard();
         this.Board.display(false, this);
         int cpt = 1;
@@ -659,7 +665,7 @@ public class GameManager {
         HashMap<Integer,Action> actionHashMap = new HashMap<>();
 
         this.initializeDemeterActionsHasMap(actionHashMap);
-
+        
 
         for (ArrayList<Island> islands : this.detectedIsland.values()){
             System.out.print("positions des tiles de l'ile numero " + cpt + " :   " );
@@ -672,15 +678,46 @@ public class GameManager {
         }
 
         while(!(((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations() >= 12) && !(((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations() >= 12)){
+            
+            System.out.println("\n\n\n\n\n");
+            System.out.println("##########################CHANGEMENT DE TOUR###########################");
+            System.out.println("\n\n");
+            System.out.println("C'EST AU TOUR DE  " + this.currentPlayer.getName() + "  DE JOUER ");
+            System.out.println("\n\n");
             System.out.println("------------- TOUR " + cptTours + "------------");
-
+            
             boolean HasFinishedTurn = false;
 
             while(!HasFinishedTurn){
                 try{
+                    this.AskActionDemeter(this.getConsoleChoose());
+
+
+
+                    HasFinishedTurn = true;
+
+                }
+                catch(CantMakeThisActionException e){
 
                 }
             }
+
+
+
+
+            cptTours++;
+            this.swapPlayer();
+            System.out.println("\n\n");
+            
+            this.Board.display(false, this);
+            System.out.println("\n\n");
+
+            this.printAllPricesBuilds();
+
+            System.out.println("\n\n");
+
+            this.currentPlayer.displayResources();
+            HasFinishedTurn = false;
 
 
 
@@ -690,7 +727,7 @@ public class GameManager {
         }
 
     }
-*/
+
 
     /**Ask to the player wich action he wants to do
      * @param list the listChooser

@@ -2,10 +2,13 @@ package util;
 
 
 import java.util.*;
+
+import ares.PlayerAres;
 import ares.actionAres.*;
 import util.listChooser.*;
 import demeter.PlayerDemeter;
 import demeter.actionDemeter.*;
+import ares.objective.*;
 
 
 
@@ -22,6 +25,7 @@ public class GameManager {
     protected ListChooser console;
     protected ListChooser random;
     protected HashMap<Integer,ArrayList<Island>> detectedIsland;
+    protected ArrayList<Objective> allObjectives;
 
 
     public GameManager(Player player1,Player player2){
@@ -32,31 +36,11 @@ public class GameManager {
         this.console = new ConsoleListChooser();
         this.random = new RandomListChooser();
         this.detectedIsland = new HashMap<>();
-
-        Scanner scanner = new Scanner(System.in);
-        int width = 0, height =0 ;
-
-        while(width < 10 || height < 10){
-
-            try {
-                System.out.println("Entrez la largeur du plateau");
-                width = Integer.parseInt(scanner.nextLine());
-                System.out.println("Entrez la hauteur du plateau");
-                height = Integer.parseInt(scanner.nextLine());
-                if (width < 10 || height < 10) {
-                    System.out.println("Erreur : La taille minimale du plateau est 10x10. Réessayez.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Erreur : Veuillez entrez des nombres valides");
-
-               
-            }
-        }
-            this.Board = new Board(width, height);
-            System.out.println("Plateau créé avec une taille de " + width+ "x"+ height + ".");
-           
-
-
+        this.allObjectives = new ArrayList<>();
+        this.allObjectives.add(new IslandConquestObjective());
+        this.allObjectives.add(new TileConquestObjective(10));
+        this.allObjectives.add(new WarriorCountObjective(45));
+        this.Board = null;
 
         }
 
@@ -68,6 +52,16 @@ public class GameManager {
             this.currentPlayer = player1;
             this.Robber = 2;
             this.Board = board;
+        }
+
+
+        /**Build the Board thanks to the value given in the terminal
+         * @param rows the number of rows
+         * @param columns the number of columns
+         */
+        public void buildBoard(int rows, int columns){
+            this.Board = new Board(rows, columns);
+
         }
 
     
@@ -325,6 +319,59 @@ public class GameManager {
     
         return false;
     }
+
+
+    /**ask to the players where they want to place their free army
+     * @param list listchooser
+     */
+    public void AskForFreeArmy(ListChooser list){
+        System.out
+    }
+
+
+
+    /**Give randomly an objectif to the both players
+     * Give randomly an ojectifs to the players
+     * they're not the same objectifs necessarily
+     */
+    public void giveObjectiveToPlayers(){
+        Random rand = new Random();
+        int randomIndex = rand.nextInt(this.allObjectives.size());
+        Objective objective = this.allObjectives.get(randomIndex);
+        ((PlayerAres)this.player1).setObjective(objective);
+        int randomIndex2 = rand.nextInt(this.allObjectives.size());
+        ((PlayerAres)this.player2).setObjective(this.allObjectives.get(randomIndex2));       
+    }
+
+
+    /**Display the objectives for the player
+     * 
+     */
+    public void displayObjectives(){
+        System.out.println("L'objectif du joueur " + this.player1.getName() + " est : " + ((PlayerAres)this.player1).getObjective().getDescription());
+        System.out.println("L'objectif du joueur " + this.player2.getName() + " est : " + ((PlayerAres)this.player2).getObjective().getDescription());
+    }
+
+    /**Display the information about who won
+     * 
+     */
+    public void displayWinner(){
+        if(((PlayerAres)this.player1).isObjectiveAccomplished(this)){
+            System.out.println("Le joueur " + this.player1.getName() + " a accompli son objectif !");
+            System.out.println("Le joueur " + this.player1.getName() + " a gagné !");
+            System.out.println("le joueur " + this.player2.getName() + " a perdu !");
+        }
+        else if(((PlayerAres)this.player2).isObjectiveAccomplished(this)){
+            System.out.println("Le joueur " + this.player2.getName() + " a gagné !");
+            System.out.println("Le joueur " + this.player2.getName() + " a accompli son objectif !");
+            System.out.println("le joueur " + this.player1.getName() + " a perdu !");
+        }
+    }
+
+
+
+
+
 
 
 

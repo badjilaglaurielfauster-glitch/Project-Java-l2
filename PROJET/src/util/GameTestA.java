@@ -13,20 +13,57 @@ import ares.actionAres.*;
 public class GameTestA {
 
     public static void main(String[] args) {
+
         GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
+
+        if (args.length == 0) {
+            System.out.println("Error: No arguments provided. Please provide the dimension of the board.");
+            return;
+        }
+
+        if(args.length == 1){
+            int rows = Integer.parseInt(args[0]);
+            int columns = rows;
+            if(rows<10 ){
+                System.out.println("Error: The dimension of the board must be between 10 and 20.");
+                return;
+            }
+            gManager.buildBoard(rows, columns);
+            
+        }
+
+        if (args.length == 2) {
+            int rows = Integer.parseInt(args[0]);
+            int columns = Integer.parseInt(args[1]);
+            if(rows<10 || columns<10 ){
+                System.out.println("Error: The dimension of the board must be between 10 and 20.");
+                return;
+            }
+            gManager.buildBoard(rows, columns);
+        }
+        if (args.length > 2) {
+            System.out.println("Error: Too many arguments provided. Please provide the dimension of the board.");
+            return;
+        }
+
+        //initialisation de la partie
+        
         gManager.getBoard().trucBoard();
+        PlayerAres player1 = (PlayerAres) gManager.getCurrentPlayer();
+        PlayerAres player2 = (PlayerAres) gManager.getOtherPlayer();
+        gManager.giveObjectiveToPlayers();
+        System.out.println("\n");
+
+        System.out.println("=== OBJECTIF DES JOUEURS ===");
+        System.out.println(player1.getName() + " : " + player1.getObjective().getDescription());
+        System.out.println(player2.getName() + " : " + player2.getObjective().getDescription());
+        System.out.println("\n");
         gManager.getBoard().display(false,gManager);
         System.out.println("\n");
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
         gManager.printAllPricesBuilds();
         System.out.println("\n");
-
-        
-        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
 
         try {
             gManager.AskActionAres(gManager.getConsoleChoose());
@@ -35,6 +72,9 @@ public class GameTestA {
         }
 
         gManager.getBoard().display(false, gManager);
+        gManager.getBoard().displayYield(gManager.getCurrentPlayer());
+
+        
 
 
         

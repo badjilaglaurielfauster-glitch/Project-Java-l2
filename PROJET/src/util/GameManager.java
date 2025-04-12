@@ -323,12 +323,36 @@ public class GameManager {
     }
 
 
+    /**intialize the game with the two buildings for the players
+     * @throws WarriorMinimumException 
+     * 
+     */
+    public void Initializes() throws WarriorMinimumException{
+        //premier tour joueur 1
+        this.AskForFreeArmy(this.console);
+        //Change passe au joueur 2
+        this.swapPlayer();
+        this.AskForFreeArmy(this.console);
+        //joueur 2 place son deuxieme batiment
+        this.AskForFreeArmy(this.console);
+        this.swapPlayer();
+        //joueur 1 place son deuxieme batiment
+        this.AskForFreeArmy(this.console);
+
+    }
+
+
+
+
+
+
+
     /**ask to the players where they want to place their free army
      * @param list listchooser
      * @throws WarriorMinimumException 
      */
     public void AskForFreeArmy(ListChooser list) throws WarriorMinimumException{
-        System.out.println("Ou voulez vous placer votre armée gratuite ?");
+        System.out.println("Ou voulez vous placer votre armée gratuite ?\n");
         System.out.println("Voici les positions possibles : ");
         List<Position> positions = this.Board.getPositions();
         for (int i = 0; i < positions.size(); i++) {
@@ -340,7 +364,7 @@ public class GameManager {
         army.setOwner(this.currentPlayer);
         this.Board.setBuildingAtPosition(army, res.getX(), res.getY());
         this.currentPlayer.addBuilding(army);
-        System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + ".");
+        System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
     }
 
 

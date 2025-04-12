@@ -30,7 +30,7 @@ public class IslandConquestObjective implements Objective {
 
     @Override
     public String getDescription() {
-        return "Controler an entire island on the board.";
+        return "Control an entire island on the board.";
     }
     
 }

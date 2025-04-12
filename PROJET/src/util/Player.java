@@ -153,7 +153,7 @@ public void addAction(Action action) {
         public void displayBuildings(){
             
             for(Building b : this.buildings){
-                System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + b.getPosition().getX() + " " + b.getPosition().getY()));
+                System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + "(" +b.getPosition().getX() + " " + b.getPosition().getY()+")"));
         }
     }
 

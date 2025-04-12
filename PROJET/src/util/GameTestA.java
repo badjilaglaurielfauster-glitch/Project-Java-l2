@@ -5,7 +5,7 @@ package util;
 
 import ares.*;
 
-import ares.actionAres.*;
+
 
 
 
@@ -16,6 +16,9 @@ public class GameTestA {
 
         GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
 
+        // Recuperer les arguments de la ligne de commande
+        // args[0] = nombre de lignes
+        // args[1] = nombre de colonnes
         if (args.length == 0) {
             System.out.println("Error: No arguments provided. Please provide the dimension of the board.");
             return;
@@ -61,9 +64,45 @@ public class GameTestA {
         gManager.getBoard().display(false,gManager);
         System.out.println("\n");
 
+        try {
+
+            gManager.Initializes();
+            player1.displayBuildings();
+            System.out.println("\n");
+            player2.displayBuildings();
+            System.out.println("\n");
+        } catch (WarriorMinimumException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
         gManager.printAllPricesBuilds();
         System.out.println("\n");
+
+
+        while(!player1.isObjectiveAccomplished(gManager) && !(player2.isObjectiveAccomplished(gManager))){
+            System.out.println("Tour de " + gManager.getCurrentPlayer().getName());
+            System.out.println("\n");
+            gManager.getCurrentPlayer().displayResources();
+            System.out.println("\n");
+            gManager.getBoard().display(false, gManager);
+            System.out.println("\n");
+
+            
+        try {
+            gManager.AskActionAres(gManager.getConsoleChoose());
+        } catch (Exception e) {
+            System.out.println("Erreur lors de l'exécution de l'action : " + e.getMessage());
+        }
+
+        gManager.getBoard().display(false, gManager);
+        gManager.getBoard().displayYield(gManager.getCurrentPlayer());
+
+         
+        }
+
+
 
         try {
             gManager.AskActionAres(gManager.getConsoleChoose());

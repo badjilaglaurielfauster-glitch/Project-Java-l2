@@ -9,7 +9,42 @@ public class GameTestD {
     public static void main(String[] args) {
 
         GameManager gManager = new GameManager(new PlayerDemeter("Doppelganger"), new PlayerDemeter("Adidas"));
-        gManager.getBoard().trucBoard();
+        if (args.length == 0) {
+            System.out.println("Error: No arguments provided. Please provide the dimension of the board.");
+            return;
+        }
+
+        if(args.length == 1){
+            int rows = Integer.parseInt(args[0]);
+            int columns = rows;
+            if(rows<10 ){
+                System.out.println("Error: The dimension of the board must be between 10 and 20.");
+                return;
+            }
+            gManager.playDemeterGame(rows,columns);
+            
+        }
+
+        if (args.length == 2) {
+            int rows = Integer.parseInt(args[0]);
+            int columns = Integer.parseInt(args[1]);
+            if(rows<10 || columns<10 ){
+                System.out.println("Error: The dimension of the board must be between 10 and 20.");
+                return;
+            }
+            gManager.playDemeterGame(rows,columns);
+        }
+        if (args.length > 2) {
+            System.out.println("Error: Too many arguments provided. Please provide the dimension of the board.");
+            return;
+        }
+
+
+        
+        
+        
+        
+        /*gManager.getBoard().trucBoard();
         gManager.getBoard().display(false,gManager);
         System.out.println("\n");
 
@@ -140,6 +175,7 @@ public class GameTestD {
  
     
 
-    }
+    }*/
     
+}
 }

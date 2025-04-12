@@ -379,11 +379,15 @@ public void displayYield(Player p){
 
     for(int i=0;i<this.rows;i++){
         for(int j=0;j<this.columns;j++){
-            if(this.grid[i][j].getBuilding() != null){
-                Yield res = this.grid[i][j].produceRessource();
-                System.out.println("Tile(" + i + "," + j +") produces " + res.getQuantity() +" "+ res.getRessources());
-                p.addRessource(res.getRessources(), res.getQuantity());
-            }
+           Island ile = this.grid[i][j];
+           Building b = ile.getBuilding();
+           if(b != null && b.getOwner().equals(p)){
+            Yield y = ile.produceRessource();
+            p.addRessource(y.getRessources(), y.getQuantity());
+            System.out.println("Tile(" + i + "," + j + ") produit " + y.getQuantity() + " " + y.getRessources());
+
+           }
+          
 
         }
     }

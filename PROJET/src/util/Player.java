@@ -12,6 +12,7 @@ public abstract class Player {
     protected List<Building> buildings;
     protected Map<Ressources, Integer> resources;
     protected List<Action> actions;
+    
     /**
      * Constructor for the Player class.
      * Initializes a player with a name, an empty list of buildings, an empty resource map,
@@ -26,6 +27,7 @@ public Player(String name) {
         this.buildings = new ArrayList<>();
         this.resources = new HashMap<>();
         this.actions = new ArrayList<>();
+        
     }  
     /**
      * Returns the name of the player.
@@ -141,7 +143,7 @@ public void addAction(Action action) {
             System.out.println("Aucune ressource disponible.");
             return;
         }
-        System.out.println("Ressources du joueur :");
+        System.out.println("Ressources du joueur " + this.name + " : ");
         for (Map.Entry<Ressources, Integer> entry : this.resources.entrySet()) {
             System.out.println("- " + entry.getKey() + " : " + entry.getValue());
         }}

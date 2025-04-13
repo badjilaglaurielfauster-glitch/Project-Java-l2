@@ -334,14 +334,14 @@ public class GameManager {
         this.AskForFreeArmy(this.console);
         //Change passe au joueur 2
         this.swapPlayer();
-        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
+        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
         this.AskForFreeArmy(this.console);
         //joueur 2 place son deuxieme batiment
-        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
+        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
         this.AskForFreeArmy(this.console);
         this.swapPlayer();
         //joueur 1 place son deuxieme batiment
-        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
+        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
         this.AskForFreeArmy(this.console);
 
     }
@@ -743,6 +743,7 @@ public class GameManager {
         actions.put("port", "construit un port");
         actions.put("base", "déployer des guerriers");
         actions.put("warrior", "achète 5 guerriers");
+        actions.put("buysecret","acheter une arme secrète");
         actions.put("attack", "attaque");
 
     List<String> codes = new ArrayList<>(actions.keySet());
@@ -764,6 +765,10 @@ public class GameManager {
             Exchange3Ressources e3r = new Exchange3Ressources(this);
             this.currentPlayer.act(e3r);
             break;
+        case "buysecret":
+            System.out.println("Vous achetez une arme secrète.\n");
+            BuySecretWeapon bsw = new BuySecretWeapon(this);
+            this.currentPlayer.act(bsw);
         case "army":
             System.out.println("Vous déployez une armée.\n");
             BuildArmy b = new BuildArmy(this);
@@ -791,8 +796,6 @@ public class GameManager {
             break;
         case "attack":
             System.out.println("Vous attaquez un voisin.\n");
-            BuySecretWeapon bsw = new BuySecretWeapon(this);
-            this.currentPlayer.act(bsw);
             AttackNeighbor an = new AttackNeighbor(this);
             this.currentPlayer.act(an);
             break;
@@ -816,6 +819,7 @@ public class GameManager {
         actions.put("farm", "construire une ferme");
         actions.put("upgrade", "upgrade une ferme en exploitation");
         actions.put("port", "construire un port");
+        actions.put("buyrobber", "acheter un voleur");
         actions.put("exchange3", "échange 3 ressources sans port");
         actions.put("robber", "jouer le voleur");
 
@@ -825,12 +829,19 @@ public class GameManager {
     
         System.out.println("Voici les actions disponibles :");
         for (int i = 0; i < codes.size(); i++) {
-            System.out.println("[" + i + " - " + actions.get(codes.get(i)) + "]");
+            System.out.println("[" + (i+1) + " - " + actions.get(codes.get(i)) + "]");
         }
     
         String choix = list.choose("Quelle action voulez-vous faire ?", codes);
     
         switch (choix) {
+            case "none":
+                System.out.println("Vous ne faites rien ce tour.");
+                break;
+            case "buyrobber":
+                System.out.println("Vous achetez un voleur.");
+                this.currentPlayer.act(new BuyRobber(this));
+                break;
             case "farm":
                 System.out.println("Vous construisez une ferme.");
                 this.currentPlayer.act(new BuildFarm(this));
@@ -853,7 +864,6 @@ public class GameManager {
                 break;
             case "robber":
                 System.out.println("Vous jouez le voleur.");
-                this.currentPlayer.act(new BuyRobber(this));
                 this.currentPlayer.act(new PlayRobber(this));
                 break;
             default:
@@ -863,6 +873,66 @@ public class GameManager {
 
         
     }
+
+
+    /**
+     * check if the player owns at least one building on the given island
+     * @param player the player
+     * @param islandId the id of the island in detectedIsland
+     * @return true if the player owns at least one building on the island
+     * 
+     */
+    public boolean doesPlayerOwnIsland(PlayerAres p,int islandId){
+        ArrayList<Island> islandTiles = this.detectedIsland.get(islandId);
+
+        if(islandTiles == null){
+            return false;
+        }
+
+        for(Island tile : islandTiles){
+            Building b = tile.getBuilding();
+            if(b != null && b.getOwner().equals(p)){
+                return true;
+            }
+           
+        }
+        return false;
+    }
+
+
+    /**return the id for the island thanks to the tuile
+     * @param targetTile the tile we want to find the id
+     * @return the id of the island where the tile is
+     */
+    public int getIslandIdFromTile(Island targetTile) {
+        for (Map.Entry<Integer, ArrayList<Island>> entry : this.detectedIsland.entrySet()) {
+            if (entry.getValue().contains(targetTile)) {
+                return entry.getKey();
+            }
+        }
+        return -1; // not found
+    }
+
+
+    public boolean hastwoBuildings(PlayerAres p){
+
+        for (Map.Entry<Integer, ArrayList<Island>> entry : this.detectedIsland.entrySet()) {
+            int count = 0;
+            for (Island tile : entry.getValue()) {
+                Building b = tile.getBuilding();
+                if (b != null && b.getOwner() == p) {
+                    count++;
+                }
+            }
+            if (count > 0 && count < 2) {
+                return false;
+            }
+        }
+        return true;
+
+    }
+
+    
 
 
 

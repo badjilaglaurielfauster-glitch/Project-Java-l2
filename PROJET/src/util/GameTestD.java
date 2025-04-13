@@ -1,6 +1,7 @@
 package util;
 
 import demeter.actionDemeter.*;
+import util.listChooser.ListChooser;
 import demeter.*;
 
 
@@ -21,7 +22,8 @@ public class GameTestD {
                 System.out.println("Error: The dimension of the board must be between 10 and 20.");
                 return;
             }
-            gManager.playDemeterGame(rows,columns);
+            gManager.buildBoard(rows, columns);
+            //gManager.playDemeterGame(rows,columns);
             
         }
 
@@ -32,12 +34,36 @@ public class GameTestD {
                 System.out.println("Error: The dimension of the board must be between 10 and 20.");
                 return;
             }
-            gManager.playDemeterGame(rows,columns);
+            gManager.buildBoard(rows, columns);
+            //gManager.playDemeterGame(rows,columns);
         }
         if (args.length > 2) {
             System.out.println("Error: Too many arguments provided. Please provide the dimension of the board.");
             return;
         }
+        ListChooser console = gManager.getConsoleChoose();
+        gManager.getBoard().trucBoard();
+        gManager.getBoard().display(false,gManager);
+        
+        System.out.println("\n");
+
+        int n=0;
+
+        while (n<8){
+
+            try {
+           
+           
+                gManager.AskActionDemeter(console);
+            } catch (CantMakeThisActionException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+            n++;
+
+        }
+
+       
 
 
         

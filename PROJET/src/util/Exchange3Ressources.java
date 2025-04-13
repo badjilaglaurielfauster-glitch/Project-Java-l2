@@ -57,7 +57,7 @@ public class Exchange3Ressources implements Action{
         
         System.out.println("Ressources du joueur " + this.gManager.getCurrentPlayer().name + " : ");
         for (Map.Entry<Ressources, Integer> entry : resources.entrySet()) {
-            System.out.println((i+1)+"" + entry.getKey() + " : " + entry.getValue());
+            System.out.println((i+1)+". " + entry.getKey() + " : " + entry.getValue());
             i++;
         }
         return list.choose("Quelle ressource voulez-vous donner ?", new ArrayList<>(resources.keySet()));

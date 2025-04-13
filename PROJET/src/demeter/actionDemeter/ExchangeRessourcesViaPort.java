@@ -81,10 +81,13 @@ public class ExchangeRessourcesViaPort implements Action{
      * @return the ressources we give
      */
     public Ressources chooseGivenRessources(ListChooser list){
-        int i = 1;
-        System.out.println("Vos ressources disponibles :");
-        for(Ressources r : Ressources.values()){
-            System.out.println(i+". "+r);
+        Map<Ressources, Integer> resources = this.gManager.getCurrentPlayer().getResources();
+
+        int i = 0;
+        
+        System.out.println("Ressources du joueur " + this.gManager.getCurrentPlayer().getName() + " : ");
+        for (Map.Entry<Ressources, Integer> entry : resources.entrySet()) {
+            System.out.println((i+1)+". " + entry.getKey() + " : " + entry.getValue());
             i++;
         }
         return list.choose("Quelle ressource voulez-vous donner ?", this.getRessources());

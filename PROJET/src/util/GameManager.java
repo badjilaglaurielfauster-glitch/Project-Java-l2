@@ -43,7 +43,7 @@ public class GameManager {
         this.detectedIsland = new HashMap<>();
         this.allObjectives = new ArrayList<>();
         this.allObjectives.add(new IslandConquestObjective());
-        this.allObjectives.add(new TileConquestObjective(6));
+        this.allObjectives.add(new TileConquestObjective(5));
         this.allObjectives.add(new WarriorCountObjective(45));
         this.Board = null;
 

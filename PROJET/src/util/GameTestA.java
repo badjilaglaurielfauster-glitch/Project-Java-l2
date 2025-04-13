@@ -112,6 +112,10 @@ public class GameTestA {
             gManager.getBoard().display(false, gManager);
             System.out.println("\n");
 
+            System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
+        gManager.printAllPricesBuilds();
+        System.out.println("\n");
+
             
         try {
             gManager.AskActionAres(gManager.getConsoleChoose());
@@ -131,9 +135,8 @@ public class GameTestA {
 
         
         System.out.println("=== FIN DE LA PARTIE ===");
-        System.out.println("Le joueur " + gManager.getCurrentPlayer().getName() + " a gagné !");
-        System.out.println("L'objectif de " + gManager.getCurrentPlayer().getName() + " était : " + ((PlayerAres)gManager.getCurrentPlayer()).getObjective().getDescription());
-        System.out.println("le joueur " + gManager.getOtherPlayer().getName() + " a perdu !");
+       gManager.getBoard().display(false,gManager);
+       gManager.displayWinner();
 
         
 

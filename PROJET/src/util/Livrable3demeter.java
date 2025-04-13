@@ -8,7 +8,7 @@ public class Livrable3demeter {
     public static void main(String[] args) {
 
         //creation du plateau avec les valeurs fournies par les utilisateurs
-        GameManager gManager = new GameManager(new PlayerDemeter("leon"), new PlayerDemeter("Daniel"));
+        GameManager gManager = new GameManager(new PlayerDemeter("leon"), new PlayerDemeter("Daniel"),TypeGame.DEMETER);
         gManager.getBoard().trucBoard();
         gManager.getBoard().display(false,gManager);
 

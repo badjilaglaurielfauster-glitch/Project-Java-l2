@@ -10,6 +10,7 @@ import ares.buildingAres.Army;
 import util.listChooser.*;
 import demeter.PlayerDemeter;
 import demeter.actionDemeter.*;
+import demeter.buildingDemeter.Farm;
 import ares.objective.*;
 
 
@@ -28,19 +29,21 @@ public class GameManager {
     protected ListChooser random;
     protected HashMap<Integer,ArrayList<Island>> detectedIsland;
     protected ArrayList<Objective> allObjectives;
+    protected TypeGame gameType;
 
 
-    public GameManager(Player player1,Player player2){
+    public GameManager(Player player1,Player player2, TypeGame gameType){
         this.player1 = player1;
         this.player2 = player2;
         this.currentPlayer = player1;
         this.Robber = 2;
         this.console = new ConsoleListChooser();
         this.random = new RandomListChooser();
+        this.gameType = gameType;
         this.detectedIsland = new HashMap<>();
         this.allObjectives = new ArrayList<>();
         this.allObjectives.add(new IslandConquestObjective());
-        this.allObjectives.add(new TileConquestObjective(10));
+        this.allObjectives.add(new TileConquestObjective(6));
         this.allObjectives.add(new WarriorCountObjective(45));
         this.Board = null;
 
@@ -332,18 +335,18 @@ public class GameManager {
         //premier tour joueur
 
         System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
-        this.AskForFreeArmy(this.console);
+        this.AskForFreeBuilding(this.console);
         //Change passe au joueur 2
         this.swapPlayer();
         System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
-        this.AskForFreeArmy(this.console);
+        this.AskForFreeBuilding(this.console);
         //joueur 2 place son deuxieme batiment
         System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
-        this.AskForFreeArmy(this.console);
+        this.AskForFreeBuilding(this.console);
         this.swapPlayer();
         //joueur 1 place son deuxieme batiment
         System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
-        this.AskForFreeArmy(this.console);
+        this.AskForFreeBuilding(this.console);
 
     }
 
@@ -357,7 +360,7 @@ public class GameManager {
      * @param list listchooser
      * @throws WarriorMinimumException 
      */
-    public void AskForFreeArmy(ListChooser list) throws WarriorMinimumException{
+    public void AskForFreeBuilding(ListChooser list) throws WarriorMinimumException{
         System.out.println("Ou voulez vous placer votre armée gratuite ?\n");
         System.out.println("Voici les positions possibles : ");
         List<Position> positions = this.Board.getPositions();
@@ -365,12 +368,27 @@ public class GameManager {
             System.out.println("[" + (i+1) + " - " + positions.get(i).getX() + "," + positions.get(i).getY() + "]");
         }
         Position res = list.choose("", positions);
-        Army army = new Army(1);
-        army.setPosition(res);
-        army.setOwner(this.currentPlayer);
-        this.Board.setBuildingAtPosition(army, res.getX(), res.getY());
-        this.currentPlayer.addBuilding(army);
-        System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
+        switch(this.gameType){
+            case ARES:
+                Army army = new Army(1);
+                army.setPosition(res);
+                army.setOwner(this.currentPlayer);
+                this.Board.setBuildingAtPosition(army, res.getX(), res.getY());
+                this.currentPlayer.addBuilding(army);
+                System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
+                
+                break;
+            case DEMETER:
+                Farm farm = new Farm(1);
+                farm.setPosition(res);
+                farm.setOwner(this.currentPlayer);
+                this.Board.setBuildingAtPosition(farm, res.getX(), res.getY());
+                this.currentPlayer.addBuilding(farm);
+                System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
+              
+                break;
+        }
+       
     }
 
 

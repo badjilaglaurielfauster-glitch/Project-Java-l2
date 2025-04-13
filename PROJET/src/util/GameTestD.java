@@ -9,7 +9,7 @@ public class GameTestD {
 
     public static void main(String[] args) {
 
-        GameManager gManager = new GameManager(new PlayerDemeter("Doppelganger"), new PlayerDemeter("Adidas"));
+        GameManager gManager = new GameManager(new PlayerDemeter("Doppelganger"), new PlayerDemeter("Adidas"),TypeGame.DEMETER);
         if (args.length == 0) {
             System.out.println("Error: No arguments provided. Please provide the dimension of the board.");
             return;

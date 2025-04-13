@@ -13,7 +13,7 @@ import ares.actionAres.UpgradeArmyInCamp;
 
 public class Livrable3ares {
     public static void main(String[] args) {
-        GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
+        GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30),TypeGame.ARES);
         gManager.getBoard().trucBoard();
         gManager.getBoard().display(false,gManager);
         gManager.DetectAllIslands();

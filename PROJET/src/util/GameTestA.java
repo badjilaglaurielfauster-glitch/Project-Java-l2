@@ -14,7 +14,7 @@ public class GameTestA {
 
     public static void main(String[] args) {
 
-        GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30));
+        GameManager gManager = new GameManager(new PlayerAres("Pride",30), new PlayerAres("Drake",30),TypeGame.ARES);
 
         // Recuperer les arguments de la ligne de commande
         // args[0] = nombre de lignes

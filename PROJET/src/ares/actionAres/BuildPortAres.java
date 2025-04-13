@@ -47,11 +47,19 @@ public class BuildPortAres implements Action{
         String res = "Selectionnez une numero de votre choix :";
         Position pos = list.choose(res, poses); 
         return pos;
+    }
 
-
-
-
-
+    
+    /**return true if the player has a port
+     * @return true if the player has a port
+     */
+    public boolean hasPort(){
+        for(Building b : this.g.getCurrentPlayer().getBuildings()){
+            if(b instanceof Port){
+                return true;
+            }
+        }
+        return false;
     }
 
 
@@ -72,6 +80,7 @@ public class BuildPortAres implements Action{
         cost.put(Ressources.SHEEP,2);
 
         PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
+        Board board = this.g.getBoard();
 
         if(!p1.hasEnoughMoney(cost)){
             throw new CantMakeThisActionException("Pas assez de ressources pour la construction du port");
@@ -84,6 +93,28 @@ public class BuildPortAres implements Action{
         if(pos==null){
             throw new CantMakeThisActionException ("Aucune possibilité de construction ici la position choisie est invalide");
         }
+
+        Island target = board.getIsland(pos);
+
+        //logique d'extension
+
+        this.g.DetectAllIslands();
+        int nbIsland = this.g.getIslandIdFromTile(target);
+        boolean ownsIsland = this.g.doesPlayerOwnIsland(p1, nbIsland);
+
+        if(!ownsIsland){
+           
+            if(!this.hasPort()){
+                throw new CantMakeThisActionException("Tu dois avoir un port sur l'ile pour construire un port");
+            }
+
+            if(!this.g.hastwoBuildings(p1)){
+                throw new CantMakeThisActionException("Tu dois avoir au moins deux batiments sur l'ile pour construire un port");
+            }
+        }
+
+
+
 
         try {
 

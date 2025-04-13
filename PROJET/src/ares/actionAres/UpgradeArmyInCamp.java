@@ -84,7 +84,7 @@ public class UpgradeArmyInCamp implements Action {
 
         Island ile = this.g.getBoard().getIsland(pos);
 
-        if(ile.getBuilding() instanceof Army ){
+        if(ile.getBuilding() instanceof Army && ile.getBuilding().getOwner() == p1){
 
             Army army = (Army) ile.getBuilding();
 

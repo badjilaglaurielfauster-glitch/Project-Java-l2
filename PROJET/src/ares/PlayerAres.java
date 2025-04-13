@@ -3,6 +3,10 @@ package ares;
 
 
 
+
+import java.util.ArrayList;
+import java.util.Map;
+
 import ares.objective.Objective;
 import util.*;
 
@@ -127,6 +131,45 @@ public class PlayerAres extends Player {
     public void setSecretWeaponValueto(boolean value){
         this.bHasSecretWeapon = value;
     }
+
+    /**return true if the player can go to another island
+     * @param gm the game manager to get access to the board
+     * @return true if the player can go to another island, false otherwise
+     */
+    public boolean canExpandToNewIsland(GameManager gm){
+    
+        Map<Integer, ArrayList<Island>> detectedIslands = gm.getDetectedIslands();
+
+        boolean hasPortOnCurrentIsland = false;
+
+        for(ArrayList<Island> islandGroup : detectedIslands.values()){
+            int playerBuildings = 0;
+            boolean hasPort = false;
+
+            for(Island tile : islandGroup){
+                Building b = tile.getBuilding();
+
+                if(b != null && b.getOwner()== this){
+                    playerBuildings++;
+                    if(b instanceof Port){
+                        hasPort = true;
+                    }
+                }
+            }
+
+            if(playerBuildings > 0){
+                 if(playerBuildings <2){
+                    return false;
+                 }
+
+                    if(hasPort){
+                        hasPortOnCurrentIsland = true;
+                    }
+            }
+        }
+        return hasPortOnCurrentIsland;
+    }
+     
 
    
 

@@ -132,7 +132,7 @@ public class AttackNeighbor implements Action {
         }
 
         for(int i=0;i<playerBuildings.size();i++){
-            System.out.println((i+1)+". "+playerBuildings.get(i).getType());
+            System.out.println((i+1)+". "+playerBuildings.get(i).getType()+ " en position ("+playerBuildings.get(i).getPosition().getX()+","+playerBuildings.get(i).getPosition().getY()+")");
         }
     
         MilitaryBuilding wantedBuilding = list.choose("Choisissez un bâtiment militaire :", playerBuildings);

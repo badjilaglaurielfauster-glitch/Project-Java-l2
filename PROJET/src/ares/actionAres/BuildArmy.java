@@ -57,6 +57,19 @@ public class BuildArmy implements Action{
         return nbwarriors;
 
     }
+
+    
+    /**return true if the player has a port
+     * @return true if the player has a port
+     */
+    public boolean hasPort(){
+        for(Building b : this.g.getCurrentPlayer().getBuildings()){
+            if(b instanceof Port){
+                return true;
+            }
+        }
+        return false;
+    }
       
     
 
@@ -78,6 +91,7 @@ public class BuildArmy implements Action{
         cost.put(Ressources.WHEAT,1);
 
         PlayerAres p1 =  (PlayerAres)this.g.getCurrentPlayer();
+        Board b = this.g.getBoard();
 
 
         if(!p1.hasEnoughMoney(cost) || p1.getWarrior() <=0){
@@ -91,6 +105,28 @@ public class BuildArmy implements Action{
         if(pos == null){
             throw new CantMakeThisActionException("Aucune position valide disponible pour l'armée.");
         }
+        Island target = b.getIsland(pos);
+
+        //Test pour l'extension de l'ile
+        this.g.DetectAllIslands();
+        int islandId = this.g.getIslandIdFromTile(target);
+        boolean alreayHave = this.g.doesPlayerOwnIsland(p1, islandId);
+
+        if(!alreayHave){
+           
+            if(!this.hasPort()){
+                throw new CantMakeThisActionException("Tu dois avoir au moins un port pour construire sur une nouvelle île.");
+            }
+
+            if(!this.g.hastwoBuildings(p1)){
+                throw new CantMakeThisActionException("Tu dois avoir au moins deux batiments sur l'ile pour construire sur une nouvelle île.");
+            }
+        }
+
+
+
+
+        
 
         int nbwarriors = this.chooseNumberOfWarrior(list);
 

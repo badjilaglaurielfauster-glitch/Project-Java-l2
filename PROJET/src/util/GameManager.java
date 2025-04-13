@@ -54,6 +54,7 @@ public class GameManager {
             this.currentPlayer = player1;
             this.Robber = 2;
             this.Board = board;
+            this.detectedIsland = new HashMap<>();
         }
 
 

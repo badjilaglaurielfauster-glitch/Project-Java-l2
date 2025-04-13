@@ -6,19 +6,20 @@ import util.GameManager;
 
 public class WarriorCountObjective implements Objective {
     private int requiredWarriors;
-    private int currentWarriors;
+
 
     public WarriorCountObjective(int requiredWarriors) {
         this.requiredWarriors = requiredWarriors;
-        this.currentWarriors = 0;
+        
     }
 
     @Override
     public boolean isAccomplished(PlayerAres player, GameManager gm) {
         
-       
+       int currentWarriors = 0;
         for(Building b : player.getBuildings()){
             currentWarriors += b.getDimension();
+
         }
         return currentWarriors >= requiredWarriors;
 

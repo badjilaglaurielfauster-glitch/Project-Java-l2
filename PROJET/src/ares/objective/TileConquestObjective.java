@@ -2,6 +2,7 @@ package ares.objective;
 
 import ares.PlayerAres;
 import util.Board;
+import util.Building;
 import util.GameManager;
 import util.Island;
 
@@ -11,7 +12,6 @@ public class TileConquestObjective implements Objective {
 
     public TileConquestObjective(int requiredTiles) {
         this.requiredTiles = requiredTiles;
-        this.conqueredTiles = 0;
     }
 
     @Override
@@ -20,12 +20,16 @@ public class TileConquestObjective implements Objective {
         int rows = board.getRows();
         int cols = board.getColumns();
 
+        int conqueredTiles = 0;
+
         for(int i=0;i<rows;i++){
             for(int j=0;j<cols;j++){
                 Island island = board.getIslandAtPostion(i, j);
-                if(island != null && island.getBuilding().getOwner() == player){
+                Building building = island.getBuilding();
+                if(building != null && building.getOwner() == player){
                     conqueredTiles++;
                 }
+               
             }
         }
         return conqueredTiles >= requiredTiles;

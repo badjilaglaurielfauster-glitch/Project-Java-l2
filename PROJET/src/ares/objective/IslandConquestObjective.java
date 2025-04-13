@@ -14,7 +14,7 @@ public class IslandConquestObjective implements Objective {
        for(ArrayList<Island> island : gm.getDetectedIslands().values()){
         boolean ownsAll = true;
             for(Island tile : island){
-                if(tile.getBuilding() != null || tile.getBuilding().getOwner() != player){
+                if(tile.getBuilding() != null && tile.getBuilding().getOwner() != player){
 
                     ownsAll = false;
                     break;

@@ -1,5 +1,6 @@
 package ares.actionAres;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,8 +35,16 @@ public class UpgradeArmyInCamp implements Action {
             return null;
         }
 
+        List<Position> poses2 = new ArrayList<>();
+        for(Position p : poses){
+            Island island = this.g.getBoard().getIsland(p);
+            if(island.getBuilding().getOwner() == this.g.getCurrentPlayer()){
+                poses2.add(p);
+            }
+        }
+
         System.out.println("===Choisissez une armée a faire evoluer===");
-        for(int i=0;i<poses.size();i++){
+        for(int i=0;i<poses2.size();i++){
             Position test = poses.get(i);
             System.out.println("[ "+(i+1)+". - "+"("+test.getX()+","+test.getY()+") ]");
 
@@ -102,7 +111,8 @@ public class UpgradeArmyInCamp implements Action {
             }
         }
         else{
-            throw new CantMakeThisActionException("Il n'y a pas d'armée sur cette ile.");
+            
+            throw new CantMakeThisActionException("Cette position ne contient pas une armée appartenant à ce joueur.");
         }      
             }
         

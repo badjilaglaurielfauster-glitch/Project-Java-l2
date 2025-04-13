@@ -51,14 +51,16 @@ public class Exchange3Ressources implements Action{
      * @return the ressources we give
      */
     public Ressources chooseGiveRessources(ListChooser list){
-        int i = 1;
+        Map<Ressources, Integer> resources = this.gManager.getCurrentPlayer().getResources();
 
-       System.out.println("Vos ressources disponibles :");
-       for(Ressources r : Ressources.values()){
-            System.out.println(i+". "+r);
+        int i = 0;
+        
+        System.out.println("Ressources du joueur " + this.gManager.getCurrentPlayer().name + " : ");
+        for (Map.Entry<Ressources, Integer> entry : resources.entrySet()) {
+            System.out.println((i+1)+"" + entry.getKey() + " : " + entry.getValue());
             i++;
         }
-        return list.choose("Quelle ressource voulez-vous donner ?", this.getRessources());
+        return list.choose("Quelle ressource voulez-vous donner ?", new ArrayList<>(resources.keySet()));
     }
 
 

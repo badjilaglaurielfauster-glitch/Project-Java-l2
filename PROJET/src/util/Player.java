@@ -47,6 +47,15 @@ public String getName() {
         return this.buildings;
     }
 
+    /**
+     * Returns the map of resources for the player.
+     *
+     * @return The map of resources as a Map<Ressources, Integer>.
+     */
+    public Map<Ressources, Integer> getResources() {
+        return this.resources;
+     }
+
 
 
     /**

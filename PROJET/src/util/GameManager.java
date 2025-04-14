@@ -43,8 +43,8 @@ public class GameManager {
         this.detectedIsland = new HashMap<>();
         this.allObjectives = new ArrayList<>();
         this.allObjectives.add(new IslandConquestObjective());
-        this.allObjectives.add(new TileConquestObjective(5));
-        this.allObjectives.add(new WarriorCountObjective(45));
+        this.allObjectives.add(new TileConquestObjective(11));
+        this.allObjectives.add(new WarriorCountObjective(35));
         this.Board = null;
 
         }
@@ -433,6 +433,107 @@ public class GameManager {
 
 
 
+    /**principale method to play Ares game
+     * @param rows the number of rows
+     * @param columns the number of columns
+     * @throws WarriorMinimumException
+     * @throws CantMakeThisActionException
+     */
+    public void PlayAresGame(int rows, int columns) throws WarriorMinimumException, CantMakeThisActionException{
+        if(rows < 10 || columns < 10 || rows > 20 || columns > 20){
+            throw new CantMakeThisActionException("le plateau n'est pas valide");
+        }
+
+        this.buildBoard(rows, columns);
+        this.Board.trucBoard();
+        this.DetectAllIslands();
+        System.out.println(this.getDetectedIslands().size() + " îles détectées sur le plateau.");
+        PlayerAres player1 = (PlayerAres) this.getCurrentPlayer();
+        PlayerAres player2 = (PlayerAres) this.getOtherPlayer();
+        this.giveObjectiveToPlayers();
+        System.out.println("\n");
+
+
+        System.out.println("=== OBJECTIF DES JOUEURS ===");
+        System.out.println(player1.getName() + " : " + player1.getObjective().getDescription());
+        System.out.println(player2.getName() + " : " + player2.getObjective().getDescription());
+        System.out.println("\n");
+        this.Board.display(false,this);
+        System.out.println("\n");
+
+
+        try {
+
+            this.Initializes();
+            System.out.println("les buildings de " + player1.getName() + " sont : ");
+            player1.displayBuildings();
+            System.out.println("\n");
+            System.out.println("les buildings de " + player2.getName() + " sont : ");
+            player2.displayBuildings();
+            System.out.println("\n");
+        } catch (WarriorMinimumException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+
+        System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
+        this.printAllPricesBuilds();
+        System.out.println("\n");
+
+        int n=1;
+
+        while(!player1.isObjectiveAccomplished(this) && !(player2.isObjectiveAccomplished(this))){
+
+            System.out.println("### TOUR "+n+" ###");
+
+            System.out.println("\n");
+            System.out.println("####### Recolte #######");
+            System.out.println("\n");
+
+            System.out.println("=== Ressources du joueur " + player1.getName() + " ===");
+            this.Board.displayYield(player1); 
+            player1.displayResources();
+            System.out.println("\n");
+
+            System.out.println("=== Ressources du joueur " + player2.getName() + " ===");
+            this.Board.displayYield(player2);
+            player2.displayResources();
+            System.out.println("\n");
+
+            System.out.println("### " + this.getCurrentPlayer().getName().toUpperCase() + " J O U E ###");
+            System.out.println("\n");
+
+            this.Board.display(false, this);
+            System.out.println("\n");
+
+        
+        try {
+            this.AskActionAres(this.getConsoleChoose());
+        } catch (Exception e) {
+            System.out.println("Erreur lors de l'exécution de l'action : " + e.getMessage());
+        }
+
+        
+
+        n++;
+        this.swapPlayer();
+
+         
+        }
+        System.out.println("\n");
+
+
+
+        
+        System.out.println("=== FIN DE LA PARTIE ===");
+       this.Board.display(false,this);
+       this.displayWinner();
+
+
+    }
+
+
 
 
 
@@ -756,14 +857,14 @@ public class GameManager {
 
         Map<String, String> actions = new LinkedHashMap<>();
         actions.put("none", "ne fait rien");
-        actions.put("exchange", "échange des ressources");
-        actions.put("army", "déploie une armée");
-        actions.put("camp", "upgrade vers un camp");
-        actions.put("port", "construit un port");
-        actions.put("base", "déployer des guerriers");
-        actions.put("warrior", "achète 5 guerriers");
-        actions.put("buysecret","acheter une arme secrète");
-        actions.put("attack", "attaque");
+        actions.put("exchange", "échange des ressources (Gratuit)");
+        actions.put("army", "déploie une armée (1 Wood, 1 Wheat et 1 Sheep)");
+        actions.put("camp", "upgrade vers un camp (2 Wood, 3 Ore) ");
+        actions.put("port", "construit un port (1 Wood, 2 Sheep)");
+        actions.put("base", "déployer des guerriers (Gratuit)");
+        actions.put("warrior", "achète 5 guerriers (2 Wheat, 2 Sheep, 1 Ore)");
+        actions.put("buysecret","acheter une arme secrète (1 Ore, 1 Wood)");
+        actions.put("attack", "attaque (Gratuit)");
 
     List<String> codes = new ArrayList<>(actions.keySet());
 

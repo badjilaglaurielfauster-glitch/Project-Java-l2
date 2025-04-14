@@ -2,6 +2,7 @@ package ares.objective;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -44,9 +45,19 @@ public class IslandConquestTest {
 
         Integer islandId = gameManager.getDetectedIslands().keySet().iterator().next();
         ArrayList<Island> islands = gameManager.getDetectedIslands().get(islandId);
+        ArrayList<Island> islands2 = gameManager.getDetectedIslands().get(islandId+1);
 
         // Placer une armée sur chaque tuile de l'île
         for (Island island : islands) {
+            Army army = new Army(2);
+            Position position = island.getPosition();
+            army.setOwner(player1);
+            army.setPosition(position);
+            player1.addBuilding(army);
+            gameManager.setBuildingAtPosition(army, position.getX(), position.getY());
+        }
+
+        for (Island island : islands2) {
             Army army = new Army(2);
             Position position = island.getPosition();
             army.setOwner(player1);

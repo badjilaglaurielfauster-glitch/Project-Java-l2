@@ -1,5 +1,5 @@
 package ares.objective;
 
-public class TileConquest {
+public class TileConquestTest {
     
 }

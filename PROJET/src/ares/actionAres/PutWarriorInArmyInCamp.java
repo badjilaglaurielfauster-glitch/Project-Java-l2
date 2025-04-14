@@ -53,10 +53,25 @@ public class PutWarriorInArmyInCamp implements Action {
         }
 
 
-        List<Position> positions = this.g.getPositionByType(buildingClass);
+        List<Position> allpositions = this.g.getPositionByType(buildingClass);
+        PlayerAres p1 = (PlayerAres) this.g.getCurrentPlayer();
+
+        List<Position> positions = new ArrayList<>();
+        for (Position p : allpositions) {
+            Island island = this.g.getBoard().getIsland(p);
+            if (island.getBuilding().getOwner() == p1) {
+                positions.add(p);
+            }
+        }
         if (positions.isEmpty()) {
             System.out.println("Aucune position disponible pour ajouter des guerriers.");
             return new ArrayList<>(); 
+        }
+
+        System.out.println("===Choisissez une position pour ajouter des guerriers===");
+        for (int i = 0; i < positions.size(); i++) {
+            Position test = positions.get(i);
+            System.out.println("[ " + (i + 1) + ". - " + "(" + test.getX() + "," + test.getY() + ")" + " - Guerriers : " + this.g.getBoard().getBuildingAtPosition(test).getDimension() + " ]");
         }
         return positions;
 

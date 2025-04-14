@@ -9,8 +9,10 @@ import util.Island;
 
 public class IslandConquestObjective implements Objective {
 
+
     @Override
     public boolean isAccomplished(PlayerAres player, GameManager gm) {
+        int ownsIsland = 0;
        for(ArrayList<Island> island : gm.getDetectedIslands().values()){
         boolean ownsAll = true;
             for(Island tile : island){
@@ -21,6 +23,10 @@ public class IslandConquestObjective implements Objective {
                 }
             }
             if(ownsAll){
+                ownsIsland++;
+            }
+
+            if(ownsIsland >= 2){
                 return true;
             }
             
@@ -30,7 +36,7 @@ public class IslandConquestObjective implements Objective {
 
     @Override
     public String getDescription() {
-        return "Control an entire island on the board.";
+        return "Control at least 2 entire islands on the board.";
     }
     
 }

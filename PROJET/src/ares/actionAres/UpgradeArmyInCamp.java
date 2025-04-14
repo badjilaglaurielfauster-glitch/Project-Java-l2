@@ -45,13 +45,13 @@ public class UpgradeArmyInCamp implements Action {
 
         System.out.println("===Choisissez une armée a faire evoluer===");
         for(int i=0;i<poses2.size();i++){
-            Position test = poses.get(i);
+            Position test = poses2.get(i);
             System.out.println("[ "+(i+1)+". - "+"("+test.getX()+","+test.getY()+") ]");
 
         }
 
         String res ="Selectionnez une position avec une armée :";
-        Position pos = list.choose(res, poses);
+        Position pos = list.choose(res, poses2);
         return pos;
     }
 

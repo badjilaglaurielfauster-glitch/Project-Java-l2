@@ -185,11 +185,31 @@ public class AttackNeighbor implements Action {
             CountCurrentPlayerDices++;
         }
 
+<<<<<<< HEAD
         int total = 0;
     for (int i = 0; i < CountCurrentPlayerDices; i++) {
         int roll = dice.nextInt(6) + 1;
         System.out.print(roll + " + ");
         total += roll;
+=======
+        
+        int cpt = 0;
+
+        System.out.print("compte  des  dés  :  ");
+        for (int i = 0;i<CountCurrentPlayerDices;i++){
+            int nbr = dice.nextInt(6) + 1;
+            System.err.print(nbr);
+            if(!(i  ==  CountCurrentPlayerDices-1)){
+                System.out.print(" + ");
+            }
+            
+            cpt += nbr;
+
+        }
+        System.err.print("  =  "  +  cpt);
+        System.out.println("\n");
+        return cpt;
+>>>>>>> bcf3bdb88a8e96b7a6de465188666ee4a775363e
     }
     System.out.println("0");
 

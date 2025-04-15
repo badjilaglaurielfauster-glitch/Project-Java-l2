@@ -10,6 +10,7 @@ import ares.buildingAres.Army;
 import util.listChooser.*;
 import demeter.PlayerDemeter;
 import demeter.actionDemeter.*;
+import demeter.buildingDemeter.Exploitation;
 import demeter.buildingDemeter.Farm;
 import ares.objective.*;
 
@@ -775,17 +776,20 @@ public class GameManager {
         this.setPlayersRessources();
         this.buildBoard(row,collumns);
         this.Board.trucBoard();
-        this.Board.display(false, this);
+        this.Board.display(true, this);
         int cpt = 1;
         int cptTours = 1;
 
-        
+        int  player1Points  =  ((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player1);
+        int  player2Points  =  ((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player2);
 
 
 
         HashMap<Integer,Action> actionHashMap = new HashMap<>();
 
         this.initializeDemeterActionsHasMap(actionHashMap);
+
+        this.DetectAllIslands();
         
 
         for (ArrayList<Island> islands : this.detectedIsland.values()){
@@ -798,7 +802,7 @@ public class GameManager {
             System.out.println("\n");
         }
 
-        while(!(((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations() >= 12) && !(((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations() >= 12)){
+        while(!(player1Points>= 12) && !(  player2Points  >= 12)){
             
             System.out.println("\n\n\n\n\n");
             System.out.println("##########################CHANGEMENT DE TOUR###########################");
@@ -819,8 +823,19 @@ public class GameManager {
 
                 }
                 catch(CantMakeThisActionException e){
-
+                    System.out.println("VOTRE  ACTION  N'A  PAS  FONCTIONNé  CAR  :  "  +  e.getMessage());
+                    System.out.println("\n");
+                    System.out.println("VEUILLEZ  EFFECTUER  UNE  ACTION  VALIDE");
                 }
+            }
+
+            if(this.currentPlayer  ==  player1){
+                player1Points  =  ((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player1);
+                System.out.print(player1.getName()  +  "  POSSEDE  "  +  player1Points  +  "POINTS  " );
+            }else{
+                
+                player2Points  =  ((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player2);
+                System.out.print(player2.getName()  +  "  POSSEDE  "  +  player2Points  +  "POINTS  " );
             }
 
 
@@ -928,6 +943,9 @@ public class GameManager {
     }
 
 
+    
+
+
     /**Ask to the player wich action he wants to do
      * @param list the listChooser
      * @throws CantMakeThisActionException 
@@ -961,6 +979,8 @@ public class GameManager {
                 break;
             case "buyrobber":
                 System.out.println("Vous achetez un voleur.");
+
+                
                 this.currentPlayer.act(new BuyRobber(this));
                 break;
             case "farm":
@@ -994,6 +1014,32 @@ public class GameManager {
 
         
     }
+
+
+
+    private  int  getPointsForFarmAndExploitationOnDifferent(PlayerDemeter  player){
+
+        Set<Integer>  islandsIds  =  new  HashSet<>();
+        for(Building  b  :  player.getBuildings()){
+            if  (b  instanceof  Farm  ||  b  instanceof  Exploitation)
+                islandsIds.add(this.getIslandIdFromTile(this.Board.getIsland(b.getPosition())));
+        }
+
+        if(islandsIds.size()  <=  1){
+            return  0;
+        }
+        else  if  (islandsIds.size()  ==  2){
+            return  1;
+        }
+        else{
+            return  2;
+        }
+        
+    }
+
+
+
+
 
 
     /**

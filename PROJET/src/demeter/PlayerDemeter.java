@@ -37,8 +37,11 @@ public class PlayerDemeter extends Player{
     public int getNumberofFarmsAndExploitations(){
         int cpt = 0;
         for ( Building b : this.buildings){
-            if (b instanceof Farm || b instanceof Exploitation){
+            if (b instanceof Farm){
                 cpt++;
+            }
+            if(b instanceof Exploitation){
+                cpt  =  cpt  +  2;
             }
         }
         return cpt;

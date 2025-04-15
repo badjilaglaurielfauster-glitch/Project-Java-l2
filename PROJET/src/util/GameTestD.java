@@ -35,7 +35,7 @@ public class GameTestD {
                 return;
             }
             gManager.buildBoard(rows, columns);
-            //gManager.playDemeterGame(rows,columns);
+            gManager.playDemeterGame(rows,columns);
         }
         if (args.length > 2) {
             System.out.println("Error: Too many arguments provided. Please provide the dimension of the board.");

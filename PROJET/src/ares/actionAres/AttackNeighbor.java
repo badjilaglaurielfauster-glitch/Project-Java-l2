@@ -171,15 +171,22 @@ public class AttackNeighbor implements Action {
             CountCurrentPlayerDices+=1;
         }
 
-
+        
         int cpt = 0;
+
+        System.out.print("compte  des  dés  :  ");
         for (int i = 0;i<CountCurrentPlayerDices;i++){
             int nbr = dice.nextInt(6) + 1;
-            System.out.print(nbr + " + ");
+            System.err.print(nbr);
+            if(!(i  ==  CountCurrentPlayerDices-1)){
+                System.out.print(" + ");
+            }
+            
             cpt += nbr;
 
         }
-        System.out.println("0");
+        System.err.print("  =  "  +  cpt);
+        System.out.println("\n");
         return cpt;
     }
     /**

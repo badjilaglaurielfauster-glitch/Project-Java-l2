@@ -106,6 +106,8 @@ public class GameTestA {
             }
         }
         else if(choixJeu.equals("2")){
+            System.out.println("##### Jeu DEMETER Bien créé #####");
+                System.out.println("##### Bonne Partie #####");
             game.playDemeterGame(game.getBoard().getRows(), game.getBoard().getColumns());
         }
 

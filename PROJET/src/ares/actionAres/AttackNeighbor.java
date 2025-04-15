@@ -32,7 +32,7 @@ public class AttackNeighbor implements Action {
 
         try {
             MilitaryBuilding PlayerCampOrArmy = this.ObtainPlayerBuildingWantedAtPosition(list);
-            MilitaryBuilding EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy, list);
+            Building EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy, list);
 
             int CurrentPlayerDiceScore = this.getDiceScore(PlayerCampOrArmy, this.askForUseOfSecretWeapon(list), this.gManager.getCurrentPlayer());
             int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false, this.gManager.getOtherPlayer());
@@ -52,7 +52,7 @@ public class AttackNeighbor implements Action {
      * @param PlayerBuilding Current player building
      * @param EnemyBuilding Enemy Player building 
      */
-    private void exectuteAttack(int CurrentPlayerDiceScore,int EnemyPlayerDiceScore,MilitaryBuilding PlayerBuilding,MilitaryBuilding EnemyBuilding){
+    private void exectuteAttack(int CurrentPlayerDiceScore,int EnemyPlayerDiceScore,MilitaryBuilding PlayerBuilding,Building EnemyBuilding){
         PlayerAres CurrentPlayer = (PlayerAres)this.gManager.getCurrentPlayer();
         PlayerAres EnemyPlayer = (PlayerAres)this.gManager.getOtherPlayer();
         PlayerAres Looser = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyPlayer:CurrentPlayer;
@@ -60,22 +60,29 @@ public class AttackNeighbor implements Action {
 
         System.out.println("le joueur : " + Winner.getName()  + " a gagné " + ((CurrentPlayerDiceScore >= EnemyPlayerDiceScore) ? CurrentPlayerDiceScore : EnemyPlayerDiceScore) + " a " + ((CurrentPlayerDiceScore < EnemyPlayerDiceScore) ? CurrentPlayerDiceScore : EnemyPlayerDiceScore));
 
-        MilitaryBuilding AttackedBuilding  = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyBuilding : PlayerBuilding;
+        Building AttackedBuilding  = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyBuilding : PlayerBuilding;
 
-        AttackedBuilding = (AttackedBuilding instanceof Camp) ? (Camp)AttackedBuilding : (Army)AttackedBuilding;
-    
-        if((AttackedBuilding).getWarriorNumber() == 1){
-            this.gManager.deleteBuildingAtPosition(AttackedBuilding.getPosition().getX(),AttackedBuilding.getPosition().getY(),Looser);
-            
-            System.out.println("le batiment du joueur perdant en position ("+ AttackedBuilding.getPosition().getX()+","+AttackedBuilding.getPosition().getY()+") a été supprimé" );
-            
+       if(AttackedBuilding instanceof PortAres){
+          this.gManager.deleteBuildingAtPosition(AttackedBuilding.getPosition().getX(), AttackedBuilding.getPosition().getY(), Looser);
+          System.out.println("Le port du joueur " + Looser.getName() + " a été détruit.");
+       }
 
-            
-        }
-        else{
-            AttackedBuilding.setWarriorValue(AttackedBuilding.getWarriorNumber() - 1);
-            System.out.println("le nombre de warrior du batiment du joueur perdant a été diminué a : " + AttackedBuilding.getWarriorNumber());
-        }
+       else if(AttackedBuilding instanceof MilitaryBuilding){
+            MilitaryBuilding military = (MilitaryBuilding)AttackedBuilding;
+            if(military.getWarriorNumber() == 1){
+                this.gManager.deleteBuildingAtPosition(military.getPosition().getX(), military.getPosition().getY(), Looser);
+                System.out.println("Le bâtiment du joueur " + Looser.getName() + " a été détruit.");
+            }
+            else{
+                military.setWarriorValue(military.getWarriorNumber()-1);
+                System.out.println("Le bâtiment du joueur " + Looser.getName() + " a perdu un warrior.");
+            }
+       }
+
+
+
+
+
     }
 
 
@@ -131,6 +138,8 @@ public class AttackNeighbor implements Action {
             throw new CantMakeThisActionException("Vous n'avez aucun bâtiment militaire.");
         }
 
+        System.out.println("Voici vos bâtiments militaires :");
+
         for(int i=0;i<playerBuildings.size();i++){
             System.out.println((i+1)+". "+playerBuildings.get(i).getType()+ " en position ("+playerBuildings.get(i).getPosition().getX()+","+playerBuildings.get(i).getPosition().getY()+")");
         }
@@ -151,77 +160,112 @@ public class AttackNeighbor implements Action {
      * @player the player that is getting dice score assigned to 
      * @return the score 
      */
-    private int getDiceScore(MilitaryBuilding PlayerCampOrArmy,boolean WantToUseSecretWeapon,Player player){
+    private int getDiceScore(Building building,boolean WantToUseSecretWeapon, Player player){
         int CountCurrentPlayerDices = 0;
         Random dice = new Random();
-        System.out.println("le nombre de warriors dans le camp ou l'armée du joueur " + player.getName() + " en position : ("+PlayerCampOrArmy.getPosition().getX()+","+PlayerCampOrArmy.getPosition().getY()+") est de : " + PlayerCampOrArmy.getWarriorNumber());
+        System.out.println("Score pour le joueur " + player.getName() + " avec bâtiment en position : ("+building.getPosition().getX()+","+building.getPosition().getY()+")");
+    
+        // Si c’est un bâtiment militaire, utiliser les guerriers
+        if (building instanceof MilitaryBuilding) {
+            MilitaryBuilding military = (MilitaryBuilding) building;
+            System.out.println("Nombre de guerriers : " + military.getWarriorNumber());
+            if(military.getWarriorNumber() >= 1) CountCurrentPlayerDices++;
+            if(military.getWarriorNumber() >= 4) CountCurrentPlayerDices++;
+            if(military.getWarriorNumber() >= 8) CountCurrentPlayerDices++;
+        }
+        else if (building instanceof PortAres) {
+            int x = building.getPosition().getX();
+            if(x<=0) x = 1;
+            CountCurrentPlayerDices = dice.nextInt(x) + 1;
 
-        if( PlayerCampOrArmy.getWarriorNumber() >=1){
-            CountCurrentPlayerDices+=1;
+           
         }
-        if(PlayerCampOrArmy.getWarriorNumber()>=4){
-            CountCurrentPlayerDices+=1;
-        }
-        if(PlayerCampOrArmy.getWarriorNumber()>=8){
-            CountCurrentPlayerDices+=1;
-        }
-        
-
+    
         if(WantToUseSecretWeapon) {
-            CountCurrentPlayerDices+=1;
+            CountCurrentPlayerDices++;
         }
 
-
-        int cpt = 0;
-        for (int i = 0;i<CountCurrentPlayerDices;i++){
-            int nbr = dice.nextInt(6) + 1;
-            System.out.print(nbr + " + ");
-            cpt += nbr;
-
-        }
-        System.out.println("0");
-        return cpt;
+        int total = 0;
+    for (int i = 0; i < CountCurrentPlayerDices; i++) {
+        int roll = dice.nextInt(6) + 1;
+        System.out.print(roll + " + ");
+        total += roll;
     }
+    System.out.println("0");
+
+    return total;
+}
+
+
+
+
+   
+    
     /**
      * gets the positions of the army or camp the player wants to attack
      * @param building the building that current player decided to engage
      * @return the enemy MilitaryBuilding that is getting attacked  
      * @throws CantMakeThisActionException if the players tries to enter a position that does not contain an enemy cammp or amy or is out of tab
      */
-    private MilitaryBuilding ObtainEnemyPlayerBuildingAtPosition(MilitaryBuilding building, ListChooser list) throws CantMakeThisActionException{
+    private Building ObtainEnemyPlayerBuildingAtPosition(MilitaryBuilding building, ListChooser list) throws CantMakeThisActionException{
         System.out.println("Voici les bâtiments ennemis adjacents à votre position :");
 
         // Récupérer les positions adjacentes aux bâtiments ennemis
-        List<Position> validEnemyPositions = this.getAdjacentEnemyPositions(building);
-    
-        if (validEnemyPositions.isEmpty()) {
-            throw new CantMakeThisActionException("Il n'y a pas de bâtiments ennemis adjacents.");
+        List<Position> validEnemyPositions = new ArrayList<>();
+
+        for(Position pos : this.getAdjacentEnemyPositions(building)){
+            Island enemyIsland = this.gManager.getBoard().getIslandAtPostion(pos.getX(), pos.getY());
+            Building enemy = enemyIsland.getBuilding();
+            if (enemy instanceof Camp || enemy instanceof Army) {
+                validEnemyPositions.add(pos);
+            }
+            else if(enemy instanceof PortAres){
+                if(building.getDimension() >= 5){
+                    validEnemyPositions.add(pos);
+                }
+                else{
+                    throw new CantMakeThisActionException("Vous devez avoir au moins 5 warriors pour attaquer un port.");
+                }
+            }
+
+        }
+
+        if(validEnemyPositions.isEmpty()){
+            throw new CantMakeThisActionException("Aucun bâtiment ennemi adjacent trouvé.");
         }
 
         for (int i = 0; i < validEnemyPositions.size(); i++) {
             Position pos = validEnemyPositions.get(i);
-            System.out.println((i + 1) + ". (" + pos.getX() + "," + pos.getY() + ")");
+            Island ile = this.gManager.getBoard().getIslandAtPostion(pos.getX(), pos.getY());
+            Building enemyBuilding = ile.getBuilding();
+            System.out.println((i + 1) + ". (" + pos.getX() + "," + pos.getY() + ") a une "+enemyBuilding.getType());
         }
-
-
-    String res = "Veuillez choisir une position ennemie à attaquer par son numéro :";
-    Position selectedPosition = list.choose(res, validEnemyPositions);
-
-    // Vérifier si un bâtiment ennemi est présent à cette position
-    MilitaryBuilding enemyBuilding = null;
-    for (Building b : this.gManager.getOtherPlayer().getBuildings()) {
-        if (b.getPosition().equals(selectedPosition) && (b instanceof Camp || b instanceof Army)) {
-            enemyBuilding = (MilitaryBuilding) b;
-            break;
-        }
-    }
-
-    if (enemyBuilding == null) {
-        throw new CantMakeThisActionException("Aucun bâtiment ennemi trouvé à cette position.");
-    }
-
-    return enemyBuilding;
     
+        String res = "Veuillez choisir une position ennemie à attaquer par son numéro :";
+        Position selectedPosition = list.choose(res, validEnemyPositions);
+    
+        Island selectedIsland = this.gManager.getBoard().getIslandAtPostion(selectedPosition.getX(), selectedPosition.getY());
+        Building selectedBuilding = selectedIsland.getBuilding();
+        if (selectedBuilding == null) {
+            throw new CantMakeThisActionException("Aucun bâtiment ennemi trouvé à cette position.");
+        }
+        // Vérifier si le bâtiment est un port
+        if (selectedBuilding instanceof PortAres) {
+            // Traiter le cas du port
+            System.out.println("Vous avez choisi d'attaquer un port.");
+        }
+       
+       
+        if (!(selectedBuilding instanceof Building)) {
+            // Si c'est un port, on retourne une classe spéciale ou on adapte Attack logic
+            throw new CantMakeThisActionException("Le port ne peut pas être attaqué comme un bâtiment militaire.");
+        }
+    
+        return selectedBuilding;
+    
+
+
+   
 
 
 

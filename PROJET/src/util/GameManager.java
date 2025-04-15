@@ -44,7 +44,7 @@ public class GameManager {
         this.allObjectives = new ArrayList<>();
         this.allObjectives.add(new IslandConquestObjective());
         this.allObjectives.add(new TileConquestObjective(11));
-        this.allObjectives.add(new WarriorCountObjective(35));
+        this.allObjectives.add(new WarriorCountObjective(55));
         this.Board = null;
 
         }
@@ -438,6 +438,7 @@ public class GameManager {
      * @param columns the number of columns
      * @throws WarriorMinimumException
      * @throws CantMakeThisActionException
+     * do a game with the two players
      */
     public void PlayAresGame(int rows, int columns) throws WarriorMinimumException, CantMakeThisActionException{
         if(rows < 10 || columns < 10 || rows > 20 || columns > 20){

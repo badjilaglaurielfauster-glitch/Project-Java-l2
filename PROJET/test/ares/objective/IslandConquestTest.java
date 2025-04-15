@@ -48,6 +48,7 @@ public class IslandConquestTest {
         ArrayList<Island> islands2 = gameManager.getDetectedIslands().get(islandId+1);
 
         // Placer une armée sur chaque tuile de l'île
+        
         for (Island island : islands) {
             Army army = new Army(2);
             Position position = island.getPosition();
@@ -55,6 +56,11 @@ public class IslandConquestTest {
             army.setPosition(position);
             player1.addBuilding(army);
             gameManager.setBuildingAtPosition(army, position.getX(), position.getY());
+        }
+
+        while(islands2.size() < 3) {
+            islandId++;
+            islands2 = gameManager.getDetectedIslands().get(islandId);
         }
 
         for (Island island : islands2) {

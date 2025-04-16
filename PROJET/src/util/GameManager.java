@@ -810,12 +810,27 @@ public class GameManager {
 
         while(!(player1Points>= 12) && !(  player2Points  >= 12)){
             
-            System.out.println("\n\n\n\n\n");
-            System.out.println("##########################CHANGEMENT DE TOUR###########################");
             System.out.println("\n\n");
-            System.out.println("C'EST AU TOUR DE  " + this.currentPlayer.getName() + "  DE JOUER ");
+            if  (cptTours>1)  System.out.println("##########################CHANGEMENT DE TOUR###########################");
+            System.out.println("\n\n");
+            
             System.out.println("\n\n");
             System.out.println("------------- TOUR " + cptTours + "------------");
+            this.Board.display(false, this);
+            System.out.println("C'EST AU TOUR DE  " + this.currentPlayer.getName() + "  DE JOUER ");
+
+            System.out.println("\n");
+            this.player1.displayResources();
+
+            System.out.println("\n");
+            this.player2.displayResources();
+
+            System.out.println("\n");
+
+            this.currentPlayer.displayBuildings();
+
+
+            
             
             boolean HasFinishedTurn = false;
 
@@ -835,6 +850,9 @@ public class GameManager {
                 }
             }
 
+
+            this.Board.displayYield(currentPlayer);
+
             if(this.currentPlayer  ==  player1){
                 player1Points  =  ((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player1);
                 System.out.print(player1.getName()  +  "  POSSEDE  "  +  player1Points  +  "POINTS  " );
@@ -851,14 +869,14 @@ public class GameManager {
             this.swapPlayer();
             System.out.println("\n\n");
             
-            this.Board.display(false, this);
+            
             System.out.println("\n\n");
 
             this.printAllPricesBuilds();
 
             System.out.println("\n\n");
 
-            this.currentPlayer.displayResources();
+            
             HasFinishedTurn = false;
 
 

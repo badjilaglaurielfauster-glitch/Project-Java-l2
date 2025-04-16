@@ -150,7 +150,7 @@ public boolean isValidTile(int x, int y) {
                     Building b = this.grid[i][j].getBuilding();
                     if(this.grid[i][j].getBuilding().getOwner().equals(gManager.getPlayer1())){
                         color = ANSI_GREEN;
-                        System.out.print(color + "[ "+gManager.getPlayer2().getName().charAt(0)+" "+ ANSI_RESET );
+                        System.out.print(color + "[ "+gManager.getPlayer1().getName().charAt(0)+" "+ ANSI_RESET );
                     }
 
                     else if(this.grid[i][j].getBuilding().getOwner().equals(gManager.getPlayer2())) {

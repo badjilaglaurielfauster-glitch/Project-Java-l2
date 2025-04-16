@@ -69,7 +69,7 @@ public class BuildFarm implements Action {
 
 
         if(!p1.hasEnoughMoney(cost)){
-            throw new CantMakeThisActionException("Pas assez de ressources pour la construction du port");
+            throw new CantMakeThisActionException("Pas assez de ressources pour la construction de la ferme");
         }
 
         ListChooser list =this.gamemanager.getConsoleChoose();

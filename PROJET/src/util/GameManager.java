@@ -529,7 +529,13 @@ public class GameManager {
 
         
         System.out.println("=== FIN DE LA PARTIE ===");
+        System.out.println("\n");
        this.Board.display(false,this);
+        System.out.println("\n");
+        System.out.println("=== OBJECTIFS DES JOUEURS ===");
+
+        this.displayObjectives();
+        System.out.println("\n");
        this.displayWinner();
 
 

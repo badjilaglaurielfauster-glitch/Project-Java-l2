@@ -185,13 +185,6 @@ public class AttackNeighbor implements Action {
             CountCurrentPlayerDices++;
         }
 
-<<<<<<< HEAD
-        int total = 0;
-    for (int i = 0; i < CountCurrentPlayerDices; i++) {
-        int roll = dice.nextInt(6) + 1;
-        System.out.print(roll + " + ");
-        total += roll;
-=======
         
         int cpt = 0;
 
@@ -209,12 +202,8 @@ public class AttackNeighbor implements Action {
         System.err.print("  =  "  +  cpt);
         System.out.println("\n");
         return cpt;
->>>>>>> bcf3bdb88a8e96b7a6de465188666ee4a775363e
     }
-    System.out.println("0");
 
-    return total;
-}
 
 
 

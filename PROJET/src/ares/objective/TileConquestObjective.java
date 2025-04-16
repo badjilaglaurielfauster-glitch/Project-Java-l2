@@ -8,7 +8,7 @@ import util.Island;
 
 public class TileConquestObjective implements Objective {
     private int requiredTiles;
-    private int conqueredTiles;
+  
 
     public TileConquestObjective(int requiredTiles) {
         this.requiredTiles = requiredTiles;

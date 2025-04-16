@@ -335,18 +335,18 @@ public class GameManager {
     public void Initializes() throws WarriorMinimumException{
         //premier tour joueur
 
-        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
+        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE  "  +  (player1  instanceof  PlayerDemeter  ?  "FERME":"ARMY")  +  "?");
         this.AskForFreeBuilding(this.console);
         //Change passe au joueur 2
         this.swapPlayer();
-        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE ARMY?");
+        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE "  +  (player2  instanceof  PlayerDemeter  ?  "FERME":"ARMY")+  "?");
         this.AskForFreeBuilding(this.console);
         //joueur 2 place son deuxieme batiment
-        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
+        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME "+  (player1  instanceof  PlayerDemeter  ?  "FERME":"ARMY")+  "?");
         this.AskForFreeBuilding(this.console);
         this.swapPlayer();
         //joueur 1 place son deuxieme batiment
-        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME ARMY?");
+        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME "+  (player2  instanceof  PlayerDemeter  ?  "FERME":"ARMY")+  "?");
         this.AskForFreeBuilding(this.console);
 
     }
@@ -362,7 +362,7 @@ public class GameManager {
      * @throws WarriorMinimumException 
      */
     public void AskForFreeBuilding(ListChooser list) throws WarriorMinimumException{
-        System.out.println("Ou voulez vous placer votre armée gratuite ?\n");
+        System.out.println("Ou voulez vous placer votre batiment gratuit ?\n");
         System.out.println("Voici les positions possibles : ");
         List<Position> positions = this.Board.getPositions();
         for (int i = 0; i < positions.size(); i++) {
@@ -385,7 +385,7 @@ public class GameManager {
                 farm.setOwner(this.currentPlayer);
                 this.Board.setBuildingAtPosition(farm, res.getX(), res.getY());
                 this.currentPlayer.addBuilding(farm);
-                System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
+                System.out.println("La  ferme   a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
               
                 break;
         }
@@ -735,20 +735,7 @@ public class GameManager {
     }
     
 
-    /**
-     * sets to the 2 players the starting ressources
-     */
-    private void setPlayersRessources(){
-        this.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
-        this.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
-        this.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
-        this.getCurrentPlayer().addRessource(Ressources.ORE, 10);
-        this.getOtherPlayer().addRessource(Ressources.WOOD, 10);
-        this.getOtherPlayer().addRessource(Ressources.WHEAT, 10);
-        this.getOtherPlayer().addRessource(Ressources.ORE, 10);
-        this.getOtherPlayer().addRessource(Ressources.SHEEP, 10);
-
-    }
+    
 
     /**
      * fills the given hashMap with demeter actions
@@ -774,12 +761,10 @@ public class GameManager {
 
 
 
-    private void askForAction(){
-        Scanner scanner = new Scanner(System.in);
-    }
+  
 
     public void playDemeterGame(int row,int collumns){
-        this.setPlayersRessources();
+        
         this.buildBoard(row,collumns);
         this.Board.trucBoard();
         this.Board.display(true, this);
@@ -796,6 +781,15 @@ public class GameManager {
         this.initializeDemeterActionsHasMap(actionHashMap);
 
         this.DetectAllIslands();
+
+
+        try{
+            this.Initializes();
+        }
+        catch(WarriorMinimumException  e){
+
+        }
+        
         
 
         for (ArrayList<Island> islands : this.detectedIsland.values()){
@@ -819,15 +813,20 @@ public class GameManager {
             this.Board.display(false, this);
             System.out.println("C'EST AU TOUR DE  " + this.currentPlayer.getName() + "  DE JOUER ");
 
+            
+
+            System.out.println("\n");
+
+            this.currentPlayer.displayBuildings();
+
+
+            this.Board.displayYield(currentPlayer);
+
             System.out.println("\n");
             this.player1.displayResources();
 
             System.out.println("\n");
             this.player2.displayResources();
-
-            System.out.println("\n");
-
-            this.currentPlayer.displayBuildings();
 
 
             
@@ -851,7 +850,7 @@ public class GameManager {
             }
 
 
-            this.Board.displayYield(currentPlayer);
+            
 
             if(this.currentPlayer  ==  player1){
                 player1Points  =  ((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player1);

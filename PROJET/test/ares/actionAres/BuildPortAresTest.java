@@ -27,7 +27,7 @@ public class BuildPortAresTest {
     public void setUp(){
        
         Board testBoard = new Board(10, 10);
-        gameManager = new GameManager(new PlayerAres("Pride", 30), new PlayerAres("Daniel", 0),testBoard);
+        gameManager = new GameManager(new PlayerAres("Pride", 30), new PlayerAres("Daniel", 0),testBoard, TypeGame.ARES);
         gameManager.getBoard().trucBoard();
         gameManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 5);
         gameManager.getCurrentPlayer().addRessource(Ressources.ORE, 5);

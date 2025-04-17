@@ -31,7 +31,7 @@ public class IslandConquestTest {
         player2 = new PlayerAres("Drake", 30);
         player1.setObjective(objective);
         Board testBoard = new Board(10, 10);
-        gameManager = new GameManager(player1, player2, testBoard);
+        gameManager = new GameManager(player1, player2, testBoard, TypeGame.ARES);
         gameManager.getBoard().trucBoard();
         gameManager.DetectAllIslands();
 
@@ -48,7 +48,7 @@ public class IslandConquestTest {
         ArrayList<Island> islands2 = gameManager.getDetectedIslands().get(islandId+1);
 
         // Placer une armée sur chaque tuile de l'île
-        
+
         for (Island island : islands) {
             Army army = new Army(2);
             Position position = island.getPosition();

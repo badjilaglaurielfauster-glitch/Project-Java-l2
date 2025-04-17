@@ -23,7 +23,7 @@ public class PlayRobberTest {
 
     @BeforeEach
     public void setUp() {
-        gameManager = new GameManager(new PlayerDemeter("Pride"), new PlayerDemeter("Doppelganger"), new Board(10, 10)); 
+        gameManager = new GameManager(new PlayerDemeter("Pride"), new PlayerDemeter("Doppelganger"), new Board(10, 10), TypeGame.DEMETER); 
         action = new PlayRobber(gameManager);
         action2 = new BuyRobber(gameManager);
         list = new FixedListChooser();

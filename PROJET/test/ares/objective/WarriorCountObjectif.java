@@ -48,7 +48,7 @@ public class WarriorCountObjectif {
     @Test
     public void testIsAccomplished_WithMoreThanEnoughWarriors() throws WarriorMinimumException {
         addArmy(player, 7);
-        addArmy(player, 6); /
+        addArmy(player, 6); 
 
         assertTrue(objective.isAccomplished(player, gm));
     }

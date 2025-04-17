@@ -10,7 +10,7 @@ import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
 import util.*;
 
-public class TileConquestTest {
+public class TileConquestObjectiveTest {
     private TileConquestObjective objective;
     private GameManager gameManager;
     private PlayerAres player1;

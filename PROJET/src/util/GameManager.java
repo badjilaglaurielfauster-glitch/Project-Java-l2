@@ -928,6 +928,7 @@ public class GameManager {
             System.out.println("Vous achetez une arme secrète.\n");
             BuySecretWeapon bsw = new BuySecretWeapon(this);
             this.currentPlayer.act(bsw);
+            break;
         case "army":
             System.out.println("Vous déployez une armée.\n");
             BuildArmy b = new BuildArmy(this);
@@ -977,13 +978,13 @@ public class GameManager {
 
         Map<String, String> actions = new LinkedHashMap<>();
         actions.put("none", "ne fait rien");
-        actions.put("exchangePort", "échange des ressources via un port");
-        actions.put("farm", "construire une ferme");
-        actions.put("upgrade", "upgrade une ferme en exploitation");
-        actions.put("port", "construire un port");
-        actions.put("buyrobber", "acheter un voleur");
-        actions.put("exchange3", "échange 3 ressources sans port");
-        actions.put("robber", "jouer le voleur");
+        actions.put("exchangePort", "échange des ressources via un port (FREE (vous  devez  posséder  un  port ))");
+        actions.put("farm", "construire une ferme  (1  WOOD  ,1  ORE)");
+        actions.put("upgrade", "upgrade une ferme en exploitation  (2  WOOD ,1  WHEAT ,1SHEEP)");
+        actions.put("port", "construire un port  (1  WOOD,2  SHEEP)");
+        actions.put("buyrobber", "acheter un voleur  (1  ORE,1  WOOD,1  WHEAT)");
+        actions.put("exchange3", "échange 3 ressources sans port  (FREE)");
+        actions.put("robber", "jouer le voleur  (FREE  (vous  devez  posseder  un  voleur))");
 
         
     

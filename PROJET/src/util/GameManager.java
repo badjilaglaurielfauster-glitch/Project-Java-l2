@@ -52,13 +52,14 @@ public class GameManager {
 
 
         //Nouveau constructeur uniquement pur les methodes de tests
-        public GameManager(Player player1, Player player2, Board board) {
+        public GameManager(Player player1, Player player2, Board board, TypeGame gameType){ 
             this.player1 = player1;
             this.player2 = player2;
             this.currentPlayer = player1;
             this.Robber = 2;
             this.Board = board;
             this.detectedIsland = new HashMap<>();
+            this.gameType = gameType;
         }
 
 
@@ -1101,7 +1102,7 @@ public class GameManager {
                 return entry.getKey();
             }
         }
-        return -1; // not found
+        return -1; 
     }
 
 

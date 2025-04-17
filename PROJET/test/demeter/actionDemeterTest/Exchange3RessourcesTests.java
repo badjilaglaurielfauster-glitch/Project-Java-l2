@@ -12,6 +12,7 @@ import util.CantMakeThisActionException;
 import util.Exchange3Ressources;
 import util.GameManager;
 import util.Ressources;
+import util.TypeGame;
 import util.listChooser.*;
 
 
@@ -33,7 +34,7 @@ public class Exchange3RessourcesTests {
     public void before(){
         player1 = new PlayerDemeter("Pride");
         player2 = new PlayerDemeter("Doppelganger");
-        gameManager = new GameManager(player1, player2, new Board(10, 10));
+        gameManager = new GameManager(player1, player2, new Board(10, 10), TypeGame.DEMETER);
         gameManager.getBoard().trucBoard();
         exchangeRessources = new Exchange3Ressources(gameManager);
         list = new FixedListChooser();

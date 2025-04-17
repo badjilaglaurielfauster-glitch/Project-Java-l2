@@ -24,7 +24,7 @@ public class TileConquestTest {
         player1.setObjective(objective);
 
         Board board = new Board(10, 10);
-        gameManager = new GameManager(player1, player2, board);
+        gameManager = new GameManager(player1, player2, board, TypeGame.ARES);
         gameManager.getBoard().trucBoard();
         gameManager.DetectAllIslands();
     }

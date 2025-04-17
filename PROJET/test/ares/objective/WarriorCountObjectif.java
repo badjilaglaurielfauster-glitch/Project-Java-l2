@@ -9,9 +9,11 @@ import org.junit.jupiter.api.Test;
 import ares.PlayerAres;
 import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
+import util.Board;
 import util.CantMakeThisActionException;
 import util.GameManager;
 import util.Position;
+import util.TypeGame;
 
 
 
@@ -26,7 +28,7 @@ public class WarriorCountObjectif {
         objective = new WarriorCountObjective(10); 
         player = new PlayerAres("Athena", 30);
         opponent = new PlayerAres("Hades", 30);
-        gm = new GameManager(player, opponent);
+        gm = new GameManager(player, opponent, new Board(10, 10), TypeGame.ARES);
         player.setObjective(objective);
     }
 

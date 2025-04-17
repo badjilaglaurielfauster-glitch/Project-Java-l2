@@ -13,6 +13,7 @@ import util.Board;
 import util.CantMakeThisActionException;
 import util.GameManager;
 import util.Ressources;
+import util.TypeGame;
 import util.listChooser.FixedListChooser;
 
 public class ExchangeViaPortTest {
@@ -27,7 +28,7 @@ public class ExchangeViaPortTest {
     public void before(){
         player1 = new PlayerDemeter("Pride");
         player2 = new PlayerDemeter("Doppelganger");
-        gameManager = new GameManager(player1, player2, new Board(10, 10));
+        gameManager = new GameManager(player1, player2, new Board(10, 10), TypeGame.DEMETER);
         gameManager.getBoard().trucBoard();
         exchangeRessources = new ExchangeRessourcesViaPort(gameManager);
         list = new FixedListChooser();

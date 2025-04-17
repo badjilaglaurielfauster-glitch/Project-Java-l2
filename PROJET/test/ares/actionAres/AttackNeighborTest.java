@@ -30,7 +30,7 @@ public class AttackNeighborTest {
         board = new Board(10, 10);
         player1 = new PlayerAres("Pride", 30);
         player2 = new PlayerAres("Daniel", 30);
-        gameManager = new GameManager(player1,player2,board);
+        gameManager = new GameManager(player1,player2,board,TypeGame.ARES);
         gameManager.getBoard().trucBoard();
 
         player1.addRessource(Ressources.WHEAT, 10);

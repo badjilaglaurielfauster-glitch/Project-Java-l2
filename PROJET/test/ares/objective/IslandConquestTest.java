@@ -2,7 +2,7 @@ package ares.objective;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.lang.reflect.Array;
+
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import ares.PlayerAres;
 import ares.WarriorMinimumException;
 import ares.buildingAres.Army;
-import ares.objective.*;
+
 import util.*;
 
 

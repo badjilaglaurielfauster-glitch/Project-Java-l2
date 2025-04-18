@@ -2,8 +2,7 @@ package ares.actionAres;
 
 import static org.junit.Assert.*;
 
-
-
+import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,6 +39,7 @@ public class BuildArmyTest{
         action = new BuildArmy(gameManager);
         list = new FixedListChooser();
         gameManager.setListChooser(list);
+        gameManager.DetectAllIslands();
         ((FixedListChooser) list).setFixedValues(4,3,2,8);
 
         try {
@@ -56,10 +56,37 @@ public class BuildArmyTest{
     @Test
     public void testBuildArmySucces() throws CantMakeThisActionException, WarriorMinimumException{
 
-        ((FixedListChooser) list).setFixedValues(0,0);
+        
         int before = gameManager.getCurrentPlayer().getBuildings().size();
 
-        action.act();
+
+        PlayerAres p1 = (PlayerAres)gameManager.getCurrentPlayer();
+        Position pos = p1.getBuildings().get(0).getPosition();
+        Island ile = gameManager.getBoard().getIsland(pos);
+        int islandId = gameManager.getIslandIdFromTile(ile);
+        ArrayList<Island> islands = gameManager.getDetectedIslands().get(islandId);
+
+        Position armyPos = null;
+        
+        for(Island tile : islands){
+            if(tile.getBuilding() == null){
+                armyPos = tile.getPosition();
+                break;
+            }
+        }
+        assertNotNull("Pas de position libre sur l'île !", armyPos);
+
+        ((FixedListChooser) list).setFixedValues(
+        gameManager.getBoard().getPositions().indexOf(armyPos),
+        3 // index pour 3 guerriers (puisque [1,2,3,4,5] -> index 2 => 3 guerriers)
+    );
+
+       action.act();
+
+
+       
+
+       
 
         int after = gameManager.getCurrentPlayer().getBuildings().size();
         assertEquals(before + 1, after);

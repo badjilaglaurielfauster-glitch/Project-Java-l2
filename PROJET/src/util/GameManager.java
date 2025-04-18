@@ -1106,6 +1106,10 @@ public class GameManager {
     }
 
 
+    /**return true if the player has at least two buildings
+     * @param p the player
+     * @return true if the player has at least two buildings
+     */
     public boolean hastwoBuildings(PlayerAres p){
 
         for (Map.Entry<Integer, ArrayList<Island>> entry : this.detectedIsland.entrySet()) {

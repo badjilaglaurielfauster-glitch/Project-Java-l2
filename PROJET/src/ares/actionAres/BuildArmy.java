@@ -119,7 +119,7 @@ public class BuildArmy implements Action{
             }
 
             if(!this.g.hastwoBuildings(p1)){
-                throw new CantMakeThisActionException("Tu dois avoir au moins deux batiments sur l'ile pour construire sur une nouvelle île.");
+                throw new CantMakeThisActionException("Tu dois avoir au moins deux batiments sur l'ile actuelle pour construire sur une nouvelle île.");
             }
         }
 

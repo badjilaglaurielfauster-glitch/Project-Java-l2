@@ -150,7 +150,9 @@ public class BuildAdjacent implements Action{
             int nX = buildingPosition.getX() + d.getDirX();
             int nY = buildingPosition.getY() + d.getDirY();
 
-            if(board.isValidPosition(nX, nY) && board.getIslandAtPostion(nX, nY).getBuilding() == null){
+            Island ile = board.getIslandAtPostion(nX, nY);
+
+            if(board.isValidPosition(nX, nY) && ile.getBuilding() == null && !ile.getType().equals("SeaTile") ){
                 adjacentPositions.add(new Position(nX, nY));
             }
         }

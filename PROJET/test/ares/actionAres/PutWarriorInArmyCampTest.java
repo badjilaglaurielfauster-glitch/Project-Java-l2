@@ -61,11 +61,16 @@ public class PutWarriorInArmyCampTest {
         Position posArmy = poses.get(alea.nextInt(poses.size()));
         Position posCamp = poses.get(alea.nextInt(poses.size()));
 
-        while(posArmy.equals(posCamp)){
-            posCamp = poses.get(alea.nextInt(poses.size()));
+        while ((posArmy == null || posCamp == null) && posArmy.equals(posCamp) ) {
+            posArmy = poses.get(alea.nextInt(poses.size()));
+            
         }
 
+        
+
         army.setPosition(posArmy);
+        army.setOwner(player);
+        camp.setOwner(player);
         camp.setPosition(posCamp);
         player.addBuilding(army);
         player.addBuilding(camp);

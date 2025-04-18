@@ -2,13 +2,14 @@
 package ares.actionAres;
 
 import static org.junit.Assert.*;
-import static org.junit.Assert.assertEquals;
+
+import java.util.ArrayList;
 
 
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.BeforeEach;
 
 import ares.PlayerAres;
+import ares.WarriorMinimumException;
 
 import util.*;
 import util.listChooser.FixedListChooser;
@@ -36,22 +37,54 @@ public class BuildPortAresTest {
         action = new BuildPortAres(gameManager);
         list = new FixedListChooser();
         gameManager.setListChooser(list);
+        ((FixedListChooser) list).setFixedValues(5,6,4,3);
+        try {
+            gameManager.Initializes();
+        } catch (WarriorMinimumException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        gameManager.DetectAllIslands();
+       
     }
 
    
 
     @Test
-    public void testCreationPort() throws CantMakeThisActionException{
+    public void testCreationPort() throws CantMakeThisActionException, WarriorMinimumException{
 
-        ((FixedListChooser) list).setFixedValues(0,0);
-    	
-    	int before = gameManager.getCurrentPlayer().getBuildings().size();
-    	
-    	action.act();
-    	int after = gameManager.getCurrentPlayer().getBuildings().size();
-    	
-    	assertEquals(after, before+1);  
+        int before = gameManager.getCurrentPlayer().getBuildings().size();
 
+        PlayerAres p1 = (PlayerAres)gameManager.getCurrentPlayer();
+        Position pos = p1.getBuildings().get(0).getPosition();
+        Island ile = gameManager.getBoard().getIsland(pos);
+        int islandId = gameManager.getIslandIdFromTile(ile);
+        ArrayList<Island> islands = gameManager.getDetectedIslands().get(islandId);
+
+        Position portPos =  null;
+
+        for(Island tile : islands){
+            if(tile.getBuilding() == null){
+                portPos = tile.getPosition();
+                break;
+              }
+        }
+
+        assertNotNull("Pas de position libre sur l'île !", portPos);
+
+        ((FixedListChooser) list).setFixedValues(
+            gameManager.getBoard().getPositions().indexOf(portPos),
+            3 // index pour 3 guerriers (puisque [1,2,3,4,5] -> index 2 => 3 guerriers)
+        );
+
+        action.act();
+
+        
+        int after = gameManager.getCurrentPlayer().getBuildings().size();
+        assertEquals(before + 1, after);
+
+  
+ 
     }
 
 

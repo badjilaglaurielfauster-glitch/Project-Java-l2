@@ -140,101 +140,77 @@ public boolean isValidTile(int x, int y) {
 
     /**Display the board
      *@param affichePosOnGrid parameter that is set to true if you want to display the absciss and ordonee 
-     *@param gManager the game manager used to set color and  buildings on Board
+     *@param players the game manager used to set color and  buildings on Board
      */
-    public void display(boolean affichePosOnGrid,GameManager gManager){
-        for(int i=0;i<this.grid.length;i++){
-            for (int j=0;j<this.grid[i].length;j++){
+    public void display(boolean affichePosOnGrid, List<Player> players) {
+        String[] playerColors = { ANSI_GREEN, ANSI_RED, ANSI_YELLOW, ANSI_CYAN, ANSI_PURPLE };
+    
+        for (int i = 0; i < this.grid.length; i++) {
+            for (int j = 0; j < this.grid[i].length; j++) {
+                Island tile = this.grid[i][j];
                 String color = ANSI_WHITE;
-                if(this.grid[i][j].getBuilding() != null){
-                    Building b = this.grid[i][j].getBuilding();
-                    if(this.grid[i][j].getBuilding().getOwner().equals(gManager.getPlayer1())){
-                        color = ANSI_GREEN;
-                        System.out.print(color + "[ "+gManager.getPlayer1().getName().charAt(0)+" "+ ANSI_RESET );
+                StringBuilder sb = new StringBuilder();
+    
+                sb.append("[ ");
+    
+                if (tile.getBuilding() != null) {
+                    Building b = tile.getBuilding();
+                    Player owner = b.getOwner();
+                    int index = players.indexOf(owner);
+                    color = playerColors[index % playerColors.length];
+    
+                    sb.append(owner.getName().charAt(0)).append(" ");
+    
+                    if (b instanceof Army) {
+                        sb.append("A ").append(String.format("%02d", ((Army) b).getWarriorNumber()));
+                    } else if (b instanceof Camp) {
+                        sb.append("C ").append(String.format("%02d", ((Camp) b).getWarriorNumber()));
+                    } else if (b instanceof Farm) {
+                        sb.append("F 00");
+                    } else if (b instanceof Exploitation) {
+                        sb.append("E 00");
+                    } else if (b instanceof Port) {
+                        sb.append("PORT");
                     }
-
-                    else if(this.grid[i][j].getBuilding().getOwner().equals(gManager.getPlayer2())) {
-                        color = ANSI_RED;
-                        System.out.print(color + "[ "+gManager.getPlayer2().getName().charAt(0)+ " " + ANSI_RESET );
-                    }
-
-                    if(b instanceof Army){
-                        System.out.print(color + "A " +  "0" + ((Army)b).getWarriorNumber() + " " + ANSI_RESET );
-                    }
-                    else if(b instanceof Camp){
-                        System.out.print(color + "C " + ((((Camp)b).getWarriorNumber()>=10) ? ((Camp)b).getWarriorNumber(): "0" +  ((Camp)b).getWarriorNumber()) + " " + ANSI_RESET);
-                    }
-                    else if(b instanceof Farm){
-                        System.out.print(color + "F " + "00 " + ANSI_RESET);
-                    }
-                    else if(b instanceof Exploitation){
-                        System.out.print(color + "E " +"00 "+ ANSI_RESET);
-                    }
-                    else if (b instanceof Port){
-                        System.out.print(color + "PORT " + ANSI_RESET);
-                    }
-
-                    
-                                
-                }
-                
-                else {
-                    if(this.grid[i][j].getType().equals("SeaTile")) {
+    
+                } else {
+                    if (tile.getType().equals("SeaTile")) {
                         color = ANSI_BLUE;
-                    }
-                    else{
-                        color = ANSI_WHITE;
-                        System.out.print(color + "[ 0 0 00 " + ANSI_RESET);
+                        sb.append("- - -- -");
+                    } else {
+                        sb.append("0 0 00");
                     }
                 }
-                
-               
-               
-               
-
-               if (this.grid[i][j] != null){
-                 
-                if(this.grid[i][j].getType().equals("SeaTile")){
-                    System.out.print(color + "[ - - -- -" + ANSI_RESET );
-                    
-                }
-                else
-                {
-                    
-
-                    if(this.grid[i][j].getType().equals("PastureTile")){
-                        System.out.print(color +"P" + ANSI_RESET);
+    
+                // Ajout du type de tuile (même si un bâtiment est présent)
+                if (!tile.getType().equals("SeaTile")) {
+                    sb.append(" ");
+                    if (tile.getType().equals("PastureTile")) {
+                        sb.append("P");
+                    } else if (tile.getType().equals("MountainTile")) {
+                        sb.append("M");
+                    } else if (tile.getType().equals("ForestTile")) {
+                        sb.append("O");
+                    } else if (tile.getType().equals("FieldTile")) {
+                        sb.append("F");
                     }
-                    else if(this.grid[i][j].getType().equals("MountainTile")){
-                        System.out.print(color +"M" + ANSI_RESET);
-                    }
-                    else if(this.grid[i][j].getType().equals("ForestTile")){
-                        System.out.print(color +"O" + ANSI_RESET);
-                    }
-                    else if(this.grid[i][j].getType().equals("FieldTile")){
-                        System.out.print(color +"F" + ANSI_RESET);
-                    }
-
-
                 }
-               
-               
+    
+                // Affichage des coordonnées si demandé
+                if (affichePosOnGrid) {
+                    sb.append(" ").append(i).append(" ").append(j);
                 }
-                if( affichePosOnGrid){
-                    System.out.print(color +" " + i + " " + j + ANSI_RESET);
-                }
-                System.out.print(color +" ] " + ANSI_RESET);
-               } 
-               System.out.println();
-
-               
-
+    
+                sb.append(" ]");
+                System.out.print(color + sb.toString() + ANSI_RESET + " ");
             }
-            
-        
+            System.out.println();
+        }
         System.out.println();
+    }
+    
                 
-}      
+   
 
 
 

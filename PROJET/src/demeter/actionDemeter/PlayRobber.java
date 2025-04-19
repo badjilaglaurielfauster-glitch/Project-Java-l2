@@ -49,7 +49,7 @@ public class PlayRobber implements Action {
         ressource.add(Ressources.WOOD);
 
         PlayerDemeter p1 = (PlayerDemeter) this.gamemanager.getCurrentPlayer();
-        PlayerDemeter p2 = (PlayerDemeter) this.gamemanager.getOtherPlayer();
+        PlayerDemeter p2 = (PlayerDemeter) this.gamemanager.choosePlayer(list);
 
 
         if(p1.getNbRobber() >= 1){

@@ -75,7 +75,7 @@ public class Exchange3Ressources implements Action{
     public void act()throws CantMakeThisActionException{
         ListChooser list = this.gManager.getConsoleChoose();
         Ressources wantedRessource = this.chooseWantedRessources(list);
-        Ressources giveRessource = chooseGiveRessources(list);
+        Ressources giveRessource = this.chooseGiveRessources(list);
 
         Map<Ressources,Integer> cost = new HashMap<>();
         cost.put(giveRessource, 3);

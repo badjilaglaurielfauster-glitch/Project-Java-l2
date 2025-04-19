@@ -21,9 +21,11 @@ import ares.objective.*;
 public class GameManager {
 
     //Juste pour tester les actions dans ares
-    protected Player player1;
-    protected Player player2;
-    protected Player currentPlayer;
+    protected List<Player> players;
+    protected int currentPlayerindex;
+    protected Player currPlayer;
+    //Pour les tests
+   
     protected Board Board;
     protected int Robber; 
     protected ListChooser console;
@@ -33,10 +35,10 @@ public class GameManager {
     protected TypeGame gameType;
 
 
-    public GameManager(Player player1,Player player2, TypeGame gameType){
-        this.player1 = player1;
-        this.player2 = player2;
-        this.currentPlayer = player1;
+    public GameManager(List<Player> players, TypeGame gameType){
+        this.players = players;
+        this.currentPlayerindex = 0;
+        this.currPlayer = this.players.get(currentPlayerindex);
         this.Robber = 2;
         this.console = new ConsoleListChooser();
         this.random = new RandomListChooser();
@@ -53,9 +55,11 @@ public class GameManager {
 
         //Nouveau constructeur uniquement pur les methodes de tests
         public GameManager(Player player1, Player player2, Board board, TypeGame gameType){ 
-            this.player1 = player1;
-            this.player2 = player2;
-            this.currentPlayer = player1;
+            this.players =  new ArrayList<>();
+            this.players.add(player1);
+            this.players.add(player2);
+            this.currentPlayerindex = 0;
+            this.currPlayer = this.players.get(currentPlayerindex);
             this.Robber = 2;
             this.Board = board;
             this.detectedIsland = new HashMap<>();
@@ -74,22 +78,7 @@ public class GameManager {
 
     
 
-    /***
-     * provide the player number 1
-     * @return the player 1
-     */
-    public Player getPlayer1(){
-        return this.player1;
-    }
-
-    /***
-     * provide the player number 2
-     * @return the player 2
-     */
-    public Player getPlayer2(){
-        return this.player2;
-    }
-
+   
 
 
     
@@ -99,7 +88,7 @@ public class GameManager {
      */
     public Player getCurrentPlayer () {
 
-        return this.currentPlayer;
+        return this.currPlayer;
     }
 
     /**return the console listChooser
@@ -124,29 +113,49 @@ public class GameManager {
         this.console = list;
     }
 
-    /*
-     * Give not the current player, the other player
-     * @return the other player
+
+    /**return the list of other players execpt the current player
+     * @return the list of players execpt the current player
      */
-    public Player getOtherPlayer(){
-        if (this.currentPlayer.equals(this.player1)){
-            return this.player2;
-        }
-        else {
-            return this.player1;
-        }
+    public List<Player> getOtherPlayers(){
+        List<Player> others = new ArrayList<>(this.players);
+        others.remove(this.currPlayer);
+        return others;
     }
+
+
+    /**return randomnly another player for the rest of game
+     * @return a player choosen randomnly
+     */
+    public Player getRandomOtherPlayer(){
+        List<Player> others = this.getOtherPlayers();
+        Collections.shuffle(others);
+        return others.get(0);
+    }
+
+
+    /**return the player choosen by the user
+     * @param list the listchooser
+     * @return the player choosen by the user
+     */
+    public Player choosePlayer(ListChooser list){
+        List<Player> otherPlayers = this.getOtherPlayers();
+        for(int i=0;i<otherPlayers.size();i++){
+            System.out.println((i+1)+". - "+otherPlayers.get(i).getName());
+        }
+        return list.choose("Choisissez un autre joueur :", otherPlayers);
+    }
+
+
+
+
 
     /*
      * swaps the current player
      */
     public void swapPlayer(){
-        if (this.currentPlayer.equals(this.player1)){
-            this.currentPlayer = this.player2;
-        }
-        else {
-            this.currentPlayer = this.player1;
-        }
+       this.currentPlayerindex = (this.currentPlayerindex+1)% this.players.size();
+       this.currPlayer = this.players.get(currentPlayerindex);
     }
 
     /**
@@ -266,7 +275,7 @@ public class GameManager {
         if(!island.getType().equals("SeaTile")){
             this.Board.setBuildingAtPosition(building, x, y);
             System.out.println(building.getType() + " has been set on " + island.getType().charAt(0) + " (" + x + "," + y + ")");
-            this.currentPlayer.addBuilding(building);
+            this.getCurrentPlayer().addBuilding(building);
             building.setPosition(new Position(x, y));
         }
         else {
@@ -279,7 +288,7 @@ public class GameManager {
     public void addRobberTo() throws CantMakeThisActionException{
         if (this.Robber > 0){
             this.Robber = this.Robber - 1;
-            ((PlayerDemeter) this.currentPlayer).addRobber();
+            ((PlayerDemeter) this.getCurrentPlayer()).addRobber();
         }
         else {
             throw new CantMakeThisActionException("Il n'y a plus de voleur disponible");
@@ -334,21 +343,28 @@ public class GameManager {
      * 
      */
     public void Initializes() throws WarriorMinimumException{
-        //premier tour joueur
+        //premier tour 
 
-        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE  "  +  (player1  instanceof  PlayerDemeter  ?  "FERME":"ARMY")  +  "?");
-        this.AskForFreeBuilding(this.console);
-        //Change passe au joueur 2
-        this.swapPlayer();
-        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE PREMIERE "  +  (player2  instanceof  PlayerDemeter  ?  "FERME":"ARMY")+  "?");
-        this.AskForFreeBuilding(this.console);
-        //joueur 2 place son deuxieme batiment
-        System.out.println(this.player2.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME "+  (player1  instanceof  PlayerDemeter  ?  "FERME":"ARMY")+  "?");
-        this.AskForFreeBuilding(this.console);
-        this.swapPlayer();
-        //joueur 1 place son deuxieme batiment
-        System.out.println(this.player1.getName() + " OU VOULEZ VOUS PLACER VOTRE DEUXIEME "+  (player2  instanceof  PlayerDemeter  ?  "FERME":"ARMY")+  "?");
-        this.AskForFreeBuilding(this.console);
+        for(int i=0; i < this.players.size(); i++){
+            this.currPlayer = this.players.get(i);
+            System.out.println(this.currPlayer.getName()+ " OU VOULEZ VOUS PLACER VOTRE PREMIERE"+
+            (this.currPlayer instanceof PlayerDemeter ? "FERME" : "ARMY") + " ?");
+            this.AskForFreeBuilding(console);
+
+        }
+
+        for (int i = 0; i < players.size(); i++) {
+            this.currPlayer = players.get(i);
+            System.out.println(this.currPlayer.getName() + 
+                " OU VOULEZ VOUS PLACER VOTRE DEUXIEME " + 
+                (this.currPlayer instanceof PlayerDemeter ? "FERME" : "ARMY") + " ?");
+            this.AskForFreeBuilding(this.console);
+        }
+    
+        
+        this.currPlayer = players.get(0);  
+        this.currentPlayerindex = 0;
+
 
     }
 
@@ -374,19 +390,19 @@ public class GameManager {
             case ARES:
                 Army army = new Army(1);
                 army.setPosition(res);
-                army.setOwner(this.currentPlayer);
+                army.setOwner(this.getCurrentPlayer());
                 this.Board.setBuildingAtPosition(army, res.getX(), res.getY());
-                this.currentPlayer.addBuilding(army);
-                System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
+                this.getCurrentPlayer().addBuilding(army);
+                System.out.println("L'armée a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.getCurrentPlayer().getName()+"\n");
                 
                 break;
             case DEMETER:
                 Farm farm = new Farm(1);
                 farm.setPosition(res);
-                farm.setOwner(this.currentPlayer);
+                farm.setOwner(this.getCurrentPlayer());
                 this.Board.setBuildingAtPosition(farm, res.getX(), res.getY());
-                this.currentPlayer.addBuilding(farm);
-                System.out.println("La  ferme   a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.currentPlayer.getName()+"\n");
+                this.getCurrentPlayer().addBuilding(farm);
+                System.out.println("La  ferme   a été placée à la position " + res.getX() + "," + res.getY() + " for " +this.getCurrentPlayer().getName()+"\n");
               
                 break;
         }
@@ -400,12 +416,15 @@ public class GameManager {
      * they're not the same objectifs necessarily
      */
     public void giveObjectiveToPlayers(){
-        Random rand = new Random();
-        int randomIndex = rand.nextInt(this.allObjectives.size());
-        Objective objective = this.allObjectives.get(randomIndex);
-        ((PlayerAres)this.player1).setObjective(objective);
-        int randomIndex2 = rand.nextInt(this.allObjectives.size());
-        ((PlayerAres)this.player2).setObjective(this.allObjectives.get(randomIndex2));       
+        Random alea = new Random();
+        
+        for(Player p : this.players){
+            if(p instanceof PlayerAres){
+                int index = alea.nextInt(this.allObjectives.size());
+                Objective obj = this.allObjectives.get(index);
+                ((PlayerAres)p).setObjective(obj);
+            }
+        }
     }
 
 
@@ -413,24 +432,47 @@ public class GameManager {
      * 
      */
     public void displayObjectives(){
-        System.out.println("L'objectif du joueur " + this.player1.getName() + " est : " + ((PlayerAres)this.player1).getObjective().getDescription());
-        System.out.println("L'objectif du joueur " + this.player2.getName() + " est : " + ((PlayerAres)this.player2).getObjective().getDescription());
+
+        for(Player p : this.players){
+            System.out.println("L'objectif du joueur "+ p.getName()+ " est : "+ ((PlayerAres) p).getObjective().getDescription());
+        }
+      
     }
 
     /**Display the information about who won
      * 
      */
     public void displayWinner(){
-        if(((PlayerAres)this.player1).isObjectiveAccomplished(this)){
-            System.out.println("Le joueur " + this.player1.getName() + " a accompli son objectif !");
-            System.out.println("Le joueur " + this.player1.getName() + " a gagné !");
-            System.out.println("le joueur " + this.player2.getName() + " a perdu !");
+        List<Player> winners = new ArrayList<>();
+
+        for(Player p : this.players){
+            if(p instanceof PlayerAres){
+                if(((PlayerAres)p).isObjectiveAccomplished(this)){
+                    winners.add(p);
+                
+                }
+            }
         }
-        else if(((PlayerAres)this.player2).isObjectiveAccomplished(this)){
-            System.out.println("Le joueur " + this.player2.getName() + " a gagné !");
-            System.out.println("Le joueur " + this.player2.getName() + " a accompli son objectif !");
-            System.out.println("le joueur " + this.player1.getName() + " a perdu !");
+
+        if(winners.isEmpty()){
+            System.out.println("Aucun joueur n'a encore atteint son objectif");
         }
+        else{
+            for(Player p: winners){
+                System.out.println("Le joueur "+ p.getName()+ " a accompli son objectif en premier");
+                System.out.println("Le joueur "+p.getName()+" a gagné !!");
+            }
+        }
+
+        for(Player p : this.players){
+            if(!winners.contains(p)){
+                System.out.println("Le joueur "+ p.getName()+ " a perdu !!!");
+            }
+
+        }
+
+
+
     }
 
 
@@ -444,38 +486,39 @@ public class GameManager {
      */
     public void PlayAresGame(int rows, int columns) throws WarriorMinimumException, CantMakeThisActionException{
         if(rows < 10 || columns < 10 || rows > 20 || columns > 20){
-            throw new CantMakeThisActionException("le plateau n'est pas valide");
+            throw new CantMakeThisActionException("la taille du plateau n'est pas valide");
         }
 
         this.buildBoard(rows, columns);
         this.Board.trucBoard();
         this.DetectAllIslands();
         System.out.println(this.getDetectedIslands().size() + " îles détectées sur le plateau.");
-        PlayerAres player1 = (PlayerAres) this.getCurrentPlayer();
-        PlayerAres player2 = (PlayerAres) this.getOtherPlayer();
+        //Donne les objectifs aux joueurs
         this.giveObjectiveToPlayers();
         System.out.println("\n");
 
 
         System.out.println("=== OBJECTIF DES JOUEURS ===");
-        System.out.println(player1.getName() + " : " + player1.getObjective().getDescription());
-        System.out.println(player2.getName() + " : " + player2.getObjective().getDescription());
+       
+        for(Player p : this.players){
+            if(p instanceof PlayerAres){
+                System.out.println(p.getName()+ " : "+ ((PlayerAres) p).getObjective().getDescription());
+            }
+        }
         System.out.println("\n");
-        this.Board.display(false,this);
+        this.Board.display(false,this.players);
         System.out.println("\n");
 
 
         try {
 
             this.Initializes();
-            System.out.println("les buildings de " + player1.getName() + " sont : ");
-            player1.displayBuildings();
+           for(Player p : this.players){
+            System.out.println("Les batiments de "+ p.getName()+" sont :");
+            p.displayBuildings();
             System.out.println("\n");
-            System.out.println("les buildings de " + player2.getName() + " sont : ");
-            player2.displayBuildings();
-            System.out.println("\n");
+           }
         } catch (WarriorMinimumException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
@@ -485,8 +528,9 @@ public class GameManager {
         System.out.println("\n");
 
         int n=1;
+        boolean partieEnd = false;
 
-        while(!player1.isObjectiveAccomplished(this) && !(player2.isObjectiveAccomplished(this))){
+        while(!partieEnd){
 
             System.out.println("### TOUR "+n+" ###");
 
@@ -494,33 +538,41 @@ public class GameManager {
             System.out.println("####### Recolte #######");
             System.out.println("\n");
 
-            System.out.println("=== Ressources du joueur " + player1.getName() + " ===");
-            this.Board.displayYield(player1); 
-            player1.displayResources();
-            System.out.println("\n");
+            for(Player p : this.players){
+                System.out.println("=====Ressources du joueur "+p.getName()+ "=====");
+                p.displayBuildings();
+                this.Board.displayYield(p);
+                p.displayResources();
+                System.out.println("\n");
+            }
 
-            System.out.println("=== Ressources du joueur " + player2.getName() + " ===");
-            this.Board.displayYield(player2);
-            player2.displayResources();
-            System.out.println("\n");
 
-            System.out.println("### " + this.getCurrentPlayer().getName().toUpperCase() + " J O U E ###");
-            System.out.println("\n");
+            for(int i=0;i<this.players.size();i++){
+                PlayerAres p = (PlayerAres) this.players.get(i);
 
-            this.Board.display(false, this);
-            System.out.println("\n");
+                System.out.println("###### "+ p.getName()+" J O U E######");
+                this.Board.display(false, this.players);
+                System.out.println("\n");
+
+                try {
+                    this.AskActionAres(console);
+                } catch (Exception e) {
+                    System.out.println("Erreur lors de l'exécution de l'action : " + e.getMessage());
+                }
+
+                if(p instanceof PlayerAres && p.isObjectiveAccomplished(this)){
+                    partieEnd =true;
+                    break;
+                }
+            }
+
 
         
-        try {
-            this.AskActionAres(this.getConsoleChoose());
-        } catch (Exception e) {
-            System.out.println("Erreur lors de l'exécution de l'action : " + e.getMessage());
-        }
-
+       
         
 
         n++;
-        this.swapPlayer();
+        
 
          
         }
@@ -531,7 +583,7 @@ public class GameManager {
         
         System.out.println("=== FIN DE LA PARTIE ===");
         System.out.println("\n");
-       this.Board.display(false,this);
+       this.Board.display(false,this.players);
         System.out.println("\n");
         System.out.println("=== OBJECTIFS DES JOUEURS ===");
 
@@ -764,127 +816,107 @@ public class GameManager {
 
   
 
-    public void playDemeterGame(int row,int collumns){
-        
-        this.buildBoard(row,collumns);
+    /**the demeter game */
+    public void playDemeterGame(int row,int collumns) throws CantMakeThisActionException{
+
+        if(row < 10 || collumns < 10 || row > 20 || collumns > 20){
+            throw new CantMakeThisActionException("la taille du plateau n'est pas valide");
+        }
+
+        this.buildBoard(row, collumns);
         this.Board.trucBoard();
-        this.Board.display(true, this);
-        int cpt = 1;
-        int cptTours = 1;
-
-        int  player1Points  =  ((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player1);
-        int  player2Points  =  ((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player2);
-
-
-
-        HashMap<Integer,Action> actionHashMap = new HashMap<>();
-
-        this.initializeDemeterActionsHasMap(actionHashMap);
+        this.Board.display(true, this.players);
 
         this.DetectAllIslands();
 
-
-        try{
+        try {
             this.Initializes();
+        } catch (Exception e) {
+            // TODO: handle exception
+           System.out.println( e.getMessage());
         }
-        catch(WarriorMinimumException  e){
-
-        }
-        
-        
-
-        for (ArrayList<Island> islands : this.detectedIsland.values()){
-            System.out.print("positions des tiles de l'ile numero " + cpt + " :   " );
-            for (Island i : islands){
-                System.out.print("("+ i.getPosition().getX() + "," + i.getPosition().getY() + ")   " );
+        int cpt = 1;
+        for(ArrayList<Island> islands : this.detectedIsland.values()){
+            System.out.print("Positions des tiles de l'ile numero "+ cpt+ " : ");
+            for(Island ile : islands){
+                System.out.print("("+ile.getPosition().getX()+ ","+ile.getPosition().getY()+") ");
             }
-            cpt ++; 
-            System.out.println("\n");
+            cpt++;
             System.out.println("\n");
         }
 
-        while(!(player1Points>= 12) && !(  player2Points  >= 12)){
-            
+        int cptTours =1;
+        boolean partieEnd = false;
+        PlayerDemeter winner = null;
+
+        while(!partieEnd){
             System.out.println("\n\n");
-            if  (cptTours>1)  System.out.println("##########################CHANGEMENT DE TOUR###########################");
-            System.out.println("\n\n");
-            
-            System.out.println("\n\n");
-            System.out.println("------------- TOUR " + cptTours + "------------");
-            this.Board.display(false, this);
-            System.out.println("C'EST AU TOUR DE  " + this.currentPlayer.getName() + "  DE JOUER ");
+            if(cptTours>1)
+               System.out.println("########################## CHANGEMENT DE TOUR ###########################");
+            System.out.println("\n------------- TOUR " + cptTours + " ------------\n");
 
-            
-
-            System.out.println("\n");
-
-            this.currentPlayer.displayBuildings();
+            this.Board.display(false, this.players);
+            System.out.println("C'EST AU TOUR DE " + this.getCurrentPlayer().getName() + " DE JOUER\n");
 
 
-            this.Board.displayYield(currentPlayer);
+            for(Player p : this.players){
+                System.out.println("######## Ressources pour " + p.getName() + " ########");
+                p.displayBuildings();
+                this.Board.displayYield(p);
+                p.displayResources();
+                System.out.println();
+            }
 
-            System.out.println("\n");
-            this.player1.displayResources();
-
-            System.out.println("\n");
-            this.player2.displayResources();
-
-
-            
-            
-            boolean HasFinishedTurn = false;
-
-            while(!HasFinishedTurn){
-                try{
-                    this.AskActionDemeter(this.getConsoleChoose());
+            try {
+                this.AskActionDemeter(console);
+            } catch (Exception e) {
+                // TODO: handle exception
+                System.out.println("VOTRE ACTION N'A PAS FONCTIONNÉ CAR : " + e.getMessage());
+            }
 
 
+            if(this.getCurrentPlayer() instanceof PlayerDemeter){
+                PlayerDemeter p = (PlayerDemeter) this.getCurrentPlayer();
+                int point = p.getNumberofFarmsAndExploitations() + this.getPointsForFarmAndExploitationOnDifferent(p);
+                System.out.println(p.getName()+ " POSSEDE "+ point+ "POINTS");
 
-                    HasFinishedTurn = true;
-
-                }
-                catch(CantMakeThisActionException e){
-                    System.out.println("VOTRE  ACTION  N'A  PAS  FONCTIONNé  CAR  :  "  +  e.getMessage());
-                    System.out.println("\n");
-                    System.out.println("VEUILLEZ  EFFECTUER  UNE  ACTION  VALIDE");
+                if(point >= 12){
+                    partieEnd = true;
+                    winner = p;
                 }
             }
-
-
-            
-
-            if(this.currentPlayer  ==  player1){
-                player1Points  =  ((PlayerDemeter)this.player1).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player1);
-                System.out.print(player1.getName()  +  "  POSSEDE  "  +  player1Points  +  "POINTS  " );
-            }else{
-                
-                player2Points  =  ((PlayerDemeter)this.player2).getNumberofFarmsAndExploitations()  +  this.getPointsForFarmAndExploitationOnDifferent((PlayerDemeter)this.player2);
-                System.out.print(player2.getName()  +  "  POSSEDE  "  +  player2Points  +  "POINTS  " );
-            }
-
-
-
-
-            cptTours++;
             this.swapPlayer();
-            System.out.println("\n\n");
-            
-            
-            System.out.println("\n\n");
+            cptTours++;
 
+
+            System.out.println("\n");
             this.printAllPricesBuilds();
-
-            System.out.println("\n\n");
-
-            
-            HasFinishedTurn = false;
-
-
+            System.out.println("\n");
 
 
 
 
         }
+        System.out.println("=== FIN DE LA PARTIE ===\n");
+
+       
+        for (Player p : this.players) {
+            if (p instanceof PlayerDemeter pd) {
+                int pts = pd.getNumberofFarmsAndExploitations()
+                        + this.getPointsForFarmAndExploitationOnDifferent(pd);
+                System.out.println(p.getName() + " POSSEDE " + pts + " POINTS");
+            }
+        }
+
+    System.out.println("\n");
+    System.out.println(winner.getName() + " a gagné cette partie !");
+    for (Player p : this.players) {
+        if (!p.equals(winner)) {
+            System.out.println(p.getName() + " a perdu !!!");
+        }
+    }
+        
+       
 
     }
 
@@ -919,46 +951,55 @@ public class GameManager {
     switch (choix) {
         case "none":
             System.out.println("Vous ne faites rien ce tour.\n");
+            System.out.println("\n");
             break;
         case "exchange":
             System.out.println("Vous échangez des ressources.\n");
             Exchange3Ressources e3r = new Exchange3Ressources(this);
-            this.currentPlayer.act(e3r);
+            this.currPlayer.act(e3r);
+            System.out.println("\n");
             break;
         case "buysecret":
             System.out.println("Vous achetez une arme secrète.\n");
             BuySecretWeapon bsw = new BuySecretWeapon(this);
-            this.currentPlayer.act(bsw);
+            this.currPlayer.act(bsw);
+            System.out.println("\n");
             break;
         case "army":
             System.out.println("Vous déployez une armée.\n");
             BuildArmy b = new BuildArmy(this);
-            this.currentPlayer.act(b);
+            this.currPlayer.act(b);
+            System.out.println("\n");
             break;
         case "camp":
             System.out.println("Vous faites evoluez en camp.\n");
             UpgradeArmyInCamp uac = new UpgradeArmyInCamp(this);
-            this.currentPlayer.act(uac);
+            this.currPlayer.act(uac);
+            System.out.println("\n");
             break;
         case "port":
             System.out.println("Vous construisez un port.\n");
             BuildPortAres bpa = new BuildPortAres(this);
-            this.currentPlayer.act(bpa);
+            this.currPlayer.act(bpa);
+            System.out.println("\n");
             break;
         case "base":
             System.out.println("Vous déployez des guerriers.\n");
             PutWarriorInArmyInCamp pwa = new PutWarriorInArmyInCamp(this);
-            this.currentPlayer.act(pwa);
+            this.currPlayer.act(pwa);
+            System.out.println("\n");
             break;
         case "warrior":
             System.out.println("Vous achetez 5 guerriers.\n");
             Add5WarriorInStock add5 = new Add5WarriorInStock(this);
-            this.currentPlayer.act(add5);
+            this.currPlayer.act(add5);
+            System.out.println("\n");
             break;
         case "attack":
             System.out.println("Vous attaquez un voisin.\n");
             AttackNeighbor an = new AttackNeighbor(this);
-            this.currentPlayer.act(an);
+            this.currPlayer.act(an);
+            System.out.println("\n");
             break;
         default:
             System.out.println("Action inconnue.\n");
@@ -1001,39 +1042,46 @@ public class GameManager {
         switch (choix) {
             case "none":
                 System.out.println("Vous ne faites rien ce tour.");
+                System.out.println("\n");
                 break;
             case "buyrobber":
-                System.out.println("Vous achetez un voleur.");
-
-                
-                this.currentPlayer.act(new BuyRobber(this));
+                System.out.println("Vous achetez un voleur.");               
+                this.currPlayer.act(new BuyRobber(this));
+                System.out.println("\n");
                 break;
             case "farm":
                 System.out.println("Vous construisez une ferme.");
-                this.currentPlayer.act(new BuildFarm(this));
+                this.currPlayer.act(new BuildFarm(this));
+                System.out.println("\n");
                 break;
             case "upgrade":
                 System.out.println("Vous faites évoluer une ferme en exploitation.");
-                this.currentPlayer.act(new UpgrateFarmInExploitation(this));
+                this.currPlayer.act(new UpgrateFarmInExploitation(this));
+                System.out.println("\n");
                 break;
             case "exchange3":
                 System.out.println("Vous échangez 3 ressources sans port.");
-                this.currentPlayer.act(new Exchange3Ressources(this));
+                this.currPlayer.act(new Exchange3Ressources(this));
+                System.out.println("\n");
                 break;
             case "port":
                 System.out.println("Vous construisez un port.");
-                this.currentPlayer.act(new BuildPortDemeter(this));
+                this.currPlayer.act(new BuildPortDemeter(this));
+                System.out.println("\n");
                 break;
             case "exchangePort":
                 System.out.println("Vous échangez des ressources via un port.");
-                this.currentPlayer.act(new ExchangeRessourcesViaPort(this));
+                this.currPlayer.act(new ExchangeRessourcesViaPort(this));
+                System.out.println("\n");
                 break;
             case "robber":
                 System.out.println("Vous jouez le voleur.");
-                this.currentPlayer.act(new PlayRobber(this));
+                this.currPlayer.act(new PlayRobber(this));
+                System.out.println("\n");
                 break;
             default:
                 System.out.println("Action non reconnue.");
+                System.out.println("\n");
                 break;
         }
 

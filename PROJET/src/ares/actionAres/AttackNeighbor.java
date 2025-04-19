@@ -35,7 +35,7 @@ public class AttackNeighbor implements Action {
             Building EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy, list);
 
             int CurrentPlayerDiceScore = this.getDiceScore(PlayerCampOrArmy, this.askForUseOfSecretWeapon(list), this.gManager.getCurrentPlayer());
-            int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false, this.gManager.getOtherPlayer());
+            int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false, this.gManager.getRandomOtherPlayer());
 
             this.exectuteAttack(CurrentPlayerDiceScore, EnemyPlayerDiceScore, PlayerCampOrArmy, EnemyCampOrArmy);
         } catch (CantMakeThisActionException e) {
@@ -54,7 +54,7 @@ public class AttackNeighbor implements Action {
      */
     private void exectuteAttack(int CurrentPlayerDiceScore,int EnemyPlayerDiceScore,MilitaryBuilding PlayerBuilding,Building EnemyBuilding){
         PlayerAres CurrentPlayer = (PlayerAres)this.gManager.getCurrentPlayer();
-        PlayerAres EnemyPlayer = (PlayerAres)this.gManager.getOtherPlayer();
+        PlayerAres EnemyPlayer = (PlayerAres)this.gManager.choosePlayer(gManager.getConsoleChoose());
         PlayerAres Looser = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? EnemyPlayer:CurrentPlayer;
         PlayerAres Winner = (CurrentPlayerDiceScore>=EnemyPlayerDiceScore) ? CurrentPlayer:EnemyPlayer;
 
@@ -360,7 +360,7 @@ public class AttackNeighbor implements Action {
      * @return true if the other player has a building at this position
      */
     private boolean isEnemyBuildingAtPosition(Position p) {
-    for (Building b : this.gManager.getOtherPlayer().getBuildings()) {
+    for (Building b : this.gManager.getRandomOtherPlayer().getBuildings()) {
         if (b.getPosition().equals(p)) {
             return true;
         }

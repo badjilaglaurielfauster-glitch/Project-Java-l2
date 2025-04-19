@@ -72,14 +72,15 @@ public class Exchange3RessourcesTests {
         player1.addRessource(Ressources.SHEEP, 3);
         player1.addRessource(Ressources.ORE, 3);
 
-        list.setFixedValues(1,0);
+        list.setFixedValues(1,1);
 
         exchangeRessources.act();
 
     
-        assertEquals(0, player1.getNumberOfRessources(Ressources.WOOD));
-        assertEquals(4, player1.getNumberOfRessources(Ressources.SHEEP));
+        assertEquals(3, player1.getNumberOfRessources(Ressources.WOOD));
+        assertEquals(1, player1.getNumberOfRessources(Ressources.SHEEP));
         assertEquals(3, player1.getNumberOfRessources(Ressources.ORE));
+        assertEquals(0, player1.getNumberOfRessources(Ressources.WHEAT));
 
 
     }

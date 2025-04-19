@@ -1,67 +1,121 @@
 package util;
 
-import demeter.actionDemeter.*;
-import util.listChooser.ListChooser;
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import ares.PlayerAres;
+import ares.WarriorMinimumException;
 import demeter.*;
 
 
 public class GameTestD {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws CantMakeThisActionException {
 
-        GameManager gManager = new GameManager(new PlayerDemeter("Doppelganger"), new PlayerDemeter("Adidas"),TypeGame.DEMETER);
-        if (args.length == 0) {
-            System.out.println("Error: No arguments provided. Please provide the dimension of the board.");
+         if(args.length == 0){
+            System.out.println("Erreur : Pas d'arguments fournis. Veuillez fournir la dimension du plateau.");
             return;
         }
 
+        Scanner scanner = new Scanner(System.in);
+        //Choix du jeu
+        System.out.println("Choisissez le jeu : ");
+        System.out.println("1. Ares");
+        System.out.println("2. Demeter");
+        System.out.print("Entrez votre choix (1 ou 2) : ");
+
+        String choixJeu = scanner.nextLine();
+        System.out.println("\n");
+
+        if (!choixJeu.equals("1") && !choixJeu.equals("2")) {
+            System.out.println("Erreur : Jeu non reconnu. Pourquoi tu fais ça ah.");
+            scanner.close();
+            return;
+        }
+
+
+
+
+        //Initialisation des joueurs
+        System.out.println("Entrez le nom du joueur 1 ");
+        String player1 = scanner.nextLine();
+        System.out.println("\n");
+        System.out.println("Entrez le nom du joueur 2 ");
+        String player2 = scanner.nextLine();
+        System.out.println("\n");
+
+        List<Player> players = new ArrayList<>();
+
+        
+
+
+        GameManager game = null;
+
+        if(choixJeu.equals("1")){
+            PlayerAres p1 = new PlayerAres(player1,30);
+            PlayerAres p2 = new PlayerAres(player2,30);
+            players.add(p1);
+            players.add(p2);
+            game = new GameManager(players,TypeGame.ARES);
+        }
+        else {
+            PlayerDemeter p1 = new PlayerDemeter(player1);
+            PlayerDemeter p2 = new PlayerDemeter(player2);
+            players.add(p1);
+            players.add(p2);
+            game = new GameManager(players,TypeGame.DEMETER);
+        }
+       
+
+        //Initialisation du plateau
+
+       
         if(args.length == 1){
             int rows = Integer.parseInt(args[0]);
             int columns = rows;
             if(rows<10 ){
-                System.out.println("Error: The dimension of the board must be between 10 and 20.");
+                System.out.println("Erreur : La dimension du plateau doit être entre 10 et 20.");
                 return;
             }
-            gManager.buildBoard(rows, columns);
-            //gManager.playDemeterGame(rows,columns);
-            
+            game.buildBoard(rows, columns);
         }
-
         if (args.length == 2) {
             int rows = Integer.parseInt(args[0]);
             int columns = Integer.parseInt(args[1]);
             if(rows<10 || columns<10 ){
-                System.out.println("Error: The dimension of the board must be between 10 and 20.");
+                System.out.println("Erreur : La dimension du plateau doit être entre 10 et 20.");
                 return;
             }
-            gManager.buildBoard(rows, columns);
-            gManager.playDemeterGame(rows,columns);
+            game.buildBoard(rows, columns);
         }
         if (args.length > 2) {
-            System.out.println("Error: Too many arguments provided. Please provide the dimension of the board.");
+            System.out.println("Erreur : Trop d'arguments fournis. Veuillez fournir la dimension du plateau.");
             return;
         }
-        ListChooser console = gManager.getConsoleChoose();
-        gManager.getBoard().trucBoard();
-        gManager.getBoard().display(false,gManager);
-        
-        System.out.println("\n");
 
-        int n=0;
-
-        while (n<8){
-
+        if(choixJeu.equals("1")){
             try {
-           
-           
-                gManager.AskActionDemeter(console);
-            } catch (CantMakeThisActionException e) {
+                System.out.println("##### Jeu Ares Bien créé #####");
+                System.out.println("##### Bonne Partie #####");
+                System.out.println("\n");
+                game.PlayAresGame(game.getBoard().getRows(), game.getBoard().getColumns());
+            } catch (WarriorMinimumException | CantMakeThisActionException e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-            n++;
-
         }
+        else if(choixJeu.equals("2")){
+            System.out.println("##### Jeu DEMETER Bien créé #####");
+                System.out.println("##### Bonne Partie #####");
+            game.playDemeterGame(game.getBoard().getRows(), game.getBoard().getColumns());
+        }
+
+
+
+
 
        
 

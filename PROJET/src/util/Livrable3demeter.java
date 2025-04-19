@@ -1,176 +1,214 @@
 package util;
 
-import demeter.*;
-import demeter.actionDemeter.*;;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import demeter.PlayerDemeter;
+import demeter.actionDemeter.BuildFarm;
+import demeter.actionDemeter.BuildPortDemeter;
+import demeter.actionDemeter.BuyRobber;
+import demeter.actionDemeter.ExchangeRessourcesViaPort;
+import demeter.actionDemeter.PlayRobber;
+import demeter.actionDemeter.UpgrateFarmInExploitation;
+
+
 
 public class Livrable3demeter {
 
     public static void main(String[] args) {
 
-        //creation du plateau avec les valeurs fournies par les utilisateurs
-        GameManager gManager = new GameManager(new PlayerDemeter("leon"), new PlayerDemeter("Daniel"),TypeGame.DEMETER);
-        gManager.getBoard().trucBoard();
-        gManager.getBoard().display(false,gManager);
+        Scanner scanner = new Scanner(System.in);
 
-        //Ajout des ressources
-        gManager.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.ORE, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
-        gManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
-        gManager.getOtherPlayer().addRessource(Ressources.WOOD, 10);
-        
-
-        //Affiche les prix des ressources pour les joueurs
-        System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
-        gManager.printAllPricesBuilds();
-        System.out.println("\n");
+         //Initialisation des joueurs
+         System.out.println("Entrez le nom du joueur 1 ");
+         String player1 = scanner.nextLine();
+         System.out.println("\n");
+         System.out.println("Entrez le nom du joueur 2 ");
+         String player2 = scanner.nextLine();
+         System.out.println("\n");
 
 
-        //Affiche les ressources des joueurs
-        System.out.println(gManager.getCurrentPlayer().getName() +" a");
-        gManager.getCurrentPlayer().displayResources();
-        System.out.println("\n");
-
-
-        //Construction de la ferme
-        int tentative =0;
-        boolean BuildFarm = false;
-
-
-
-        while (tentative<2 && !BuildFarm){
-
-            System.out.println(gManager.getCurrentPlayer().getName() + " veut construire une ferme ");
-            System.out.println("Ou placez la ferme ?\n");
-    
-            BuildFarm farm = new BuildFarm(gManager);
-
-            try {
-                gManager.getCurrentPlayer().act(farm);
-                System.out.println("\n");
-                gManager.getCurrentPlayer().displayResources();
-                BuildFarm =true;
-                System.out.println("\n");
-            } catch (CantMakeThisActionException e) {
-                System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
-                tentative++;
-            }
-        }
-        gManager.getBoard().display(false,gManager);
-
-        if(!BuildFarm){
-            System.out.println("Le joueur a échoué à construire l'armée après deux tentatives.");
-        }
-        else{
-
-            //Fait evoluer une ferme en exploitation
-        System.out.println("Quelle ferme voulez faire evoluer ?\n");
-
-        UpgrateFarmInExploitation bigfarm =  new UpgrateFarmInExploitation(gManager);
-
-        try {
-            gManager.getCurrentPlayer().act(bigfarm);
-            gManager.getCurrentPlayer().displayResources();
          
-        } catch (CantMakeThisActionException e) {
-            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+         PlayerDemeter p1 = new PlayerDemeter(player1);
+         PlayerDemeter p2 = new PlayerDemeter(player2);
+         List<Player> players = new ArrayList<>();
+         players.add(p1);
+         players.add(p2);
+
+         GameManager game = new GameManager(players, TypeGame.DEMETER);
+
+
+
+        if(args.length == 0){
+            System.out.println("Erreur : Pas d'arguments fournis. Veuillez fournir la dimension du plateau.");
+            return;
+        }
+        if(args.length == 1){
+            int rows = Integer.parseInt(args[0]);
+            int columns = rows;
+            if(rows<10 ){
+                System.out.println("Erreur : La dimension du plateau doit être entre 10 et 20.");
+                return;
+            }
+            game.buildBoard(rows, columns);
+        }
+        if (args.length == 2) {
+            int rows = Integer.parseInt(args[0]);
+            int columns = Integer.parseInt(args[1]);
+            if(rows<10 || columns<10 ){
+                System.out.println("Erreur : La dimension du plateau doit être entre 10 et 20.");
+                return;
+            }
+            game.buildBoard(rows, columns);
+        }
+        if (args.length > 2) {
+            System.out.println("Erreur : Trop d'arguments fournis. Veuillez fournir la dimension du plateau.");
+            return;
         }
 
-        System.out.println("\n");
-
-
-
-        }
-        gManager.getBoard().display(false,gManager);
         
-       
 
 
-        System.out.println("\n");
+         game.getBoard().trucBoard();
+         game.getBoard().display(false, players);
+         game.DetectAllIslands();
+         for (Integer NumeroIle : game.getDetectedIslands().keySet()){
+             System.out.print(NumeroIle);
+             for (Island ile : game.getDetectedIslands().get(NumeroIle)){
+                 System.out.print("("+ ile.getPosition().getX()+"," + ile.getPosition().getY()+")");
+             }
+         }
+         System.out.println("\n");
+ 
+         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");
+         game.printAllPricesBuilds();
+         System.out.println("\n");
+
+         game.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
+         game.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
+         game.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
+         game.getCurrentPlayer().addRessource(Ressources.ORE, 10);
 
         
-        //Construit un port
 
-        System.out.println(gManager.getCurrentPlayer().getName()+ " veut construire un port");
-        System.out.println("Ou voulez vous installez votre port ?");
 
-        BuildPortDemeter port = new BuildPortDemeter(gManager);
+         System.out.println("=====Tour de "+game.getCurrentPlayer().getName()+"====");
+         System.out.println("\n== Tests pour les actions du jeu Ares ==");
 
-        try {
-            gManager.getCurrentPlayer().act(port);
-            gManager.getCurrentPlayer().displayResources();
-            System.out.println("\n");
-        } catch (Exception e) {
-            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
+         game.getCurrentPlayer().displayResources();
+
+         System.out.println("\n=== Construire une ferme===");
+         BuildFarm farm = new BuildFarm(game);
+
+         try {
+            game.getCurrentPlayer().act(farm);
+            game.getCurrentPlayer().displayBuildings();
+            game.getBoard().displayYield(p1);
+            game.getCurrentPlayer().displayResources();    
+         } catch (CantMakeThisActionException e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+         }
+         game.getBoard().display(false, players);
+
+
+         System.out.println("====Faire évoluer une ferme en Exploitation====");
+
+         UpgrateFarmInExploitation bigFarm = new UpgrateFarmInExploitation(game);
+
+         try {
+            p1.act(bigFarm);
+            p1.displayBuildings();
+            game.getBoard().displayYield(p1);
+            p1.displayResources();
+         } catch (Exception e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+         }
+         game.getBoard().display(false, players);
+
+
+         System.out.println("\n ==== echange de 3 ressources contre une  ===== ");
+
+         Exchange3Ressources ech3 = new Exchange3Ressources(game);
+
+         try {
+            p1.act(ech3);
+            p1.displayBuildings();
+            game.getBoard().displayYield(p2);
+            p1.displayResources();
+         } catch (Exception e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+         }
+
+         game.getBoard().display(false, players);
+
+
+         System.out.println("=====Construire un port=====");
+
+         BuildPortDemeter port = new BuildPortDemeter(game);
+
+         try {
+            p1.act(port);
+            p1.displayBuildings();
+            game.getBoard().displayYield(p1);
+            p1.displayResources();
+         } catch (Exception e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+         }
+         System.out.println("\n");
+         game.getBoard().display(false, players);
+         System.out.println("\n");
+
+         System.out.println("=====Echanger avec un port=====");
+
+         ExchangeRessourcesViaPort echport = new ExchangeRessourcesViaPort(game);
+
+         try {
+            p1.act(echport);
+            p1.displayBuildings();
+            game.getBoard().displayYield(p1);
+            p1.displayResources();
+         } catch (Exception e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+         }
+         
+         System.out.println("\n");
+         game.getBoard().display(false, players);
+         System.out.println("\n");
+
+
+         System.out.println("=====Achat et utilisation d'un voleur=====");
+
+         BuyRobber robb = new BuyRobber(game);
+         PlayRobber playrob = new PlayRobber(game);
+
+         try {
+            p1.act(robb);
+            p1.act(playrob);
+            p1.displayBuildings();
+            game.getBoard().displayYield(p1);
+            p1.displayResources();
+         } catch (Exception e) {
+            System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
+         }
+
+         System.out.println("\n");
+         game.getBoard().display(false, players);
+         System.out.println("\n");
+
+         System.out.println("######Fin des tests pour le jeu Demeter######");
+
+         scanner.close();
+
+
         }
-
-        gManager.getBoard().display(false,gManager);
-        System.out.println("\n");
-
-        //Echange des ressources sans se servir de port 
-
-        System.out.println("echange des ressources sans utilisation de port");
-
-        Exchange3Ressources echange = new Exchange3Ressources(gManager);
-
-        try {
-            gManager.getCurrentPlayer().act(echange);
-            gManager.getCurrentPlayer().displayResources();
-            System.out.println("\n");
-        } catch (Exception e) {
-            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
-        }
-
-        System.out.println("\n");
-
-
-        //Echanger avec un port
-
-        System.out.println("Choisis une ressource a échanger : ");
-        Exchange3Ressources echange2 = new Exchange3Ressources(gManager);
-
-        try {
-            gManager.getCurrentPlayer().act(echange2);
-            gManager.getCurrentPlayer().displayResources();
-            System.out.println("\n");
-        } catch (Exception e) {
-            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
-        }
-
-        System.out.println("\n");
-
-
-        //Achat du voleur
-        System.out.println("Achat d'un voleur");
-
-        BuyRobber rob = new BuyRobber(gManager);
-        PlayRobber play = new PlayRobber(gManager);
-
-        try {
-            gManager.getCurrentPlayer().act(rob);
-            gManager.getCurrentPlayer().displayResources();
-            System.out.println("Voleur acheté avec succes !");
-            System.out.println("\n");
-            gManager.getCurrentPlayer().act(play);
-            gManager.getCurrentPlayer().displayResources();
-        } catch (Exception e) {
-            System.out.println("Impossible d'effectuer l'action : " +e.getMessage());
-        }
-
-        gManager.getBoard().display(false,gManager);
-
-
-
-
-
-
-
-
-
-        //Echanger 3 ressources contre une
-
-        System.out.println();
 
     }
-    
-}
+
+
+
+
+ 
+ 
+        
+

@@ -549,7 +549,7 @@ public class GameManager {
 
 
             for(int i=0;i<this.players.size();i++){
-                PlayerAres p = (PlayerAres) this.players.get(i);
+                PlayerAres p = (PlayerAres) this.getCurrentPlayer();
 
                 System.out.println("###### "+ p.getName()+" J O U E######");
                 System.out.println("\n");
@@ -566,6 +566,7 @@ public class GameManager {
                     partieEnd =true;
                     break;
                 }
+                this.swapPlayer();
             }
       
 

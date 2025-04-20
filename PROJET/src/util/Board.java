@@ -3,11 +3,11 @@ package util;
 
 import util.TilesType.*;
 import java.util.*;
-import util.*;
-import ares.*;
+
+
 import ares.buildingAres.Army;
 import ares.buildingAres.Camp;
-import demeter.*;
+
 import demeter.buildingDemeter.Exploitation;
 import demeter.buildingDemeter.Farm;
 

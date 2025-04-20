@@ -383,7 +383,8 @@ public class GameManager {
         System.out.println("Voici les positions possibles : ");
         List<Position> positions = this.Board.getPositions();
         for (int i = 0; i < positions.size(); i++) {
-            System.out.println("[" + (i+1) + " - " + positions.get(i).getX() + "," + positions.get(i).getY() + "]");
+            Island test = this.Board.getIsland(positions.get(i));
+            System.out.println("[" + (i+1) + "] - (" + positions.get(i).getX() + "," + positions.get(i).getY() + ") de type : "+ test.getType() );
         }
         Position res = list.choose("", positions);
         switch(this.gameType){
@@ -532,7 +533,7 @@ public class GameManager {
 
         while(!partieEnd){
 
-            System.out.println("### TOUR "+n+" ###");
+            System.out.println("#######TOUR "+n+"#######");
 
             System.out.println("\n");
             System.out.println("####### Recolte #######");
@@ -551,6 +552,7 @@ public class GameManager {
                 PlayerAres p = (PlayerAres) this.players.get(i);
 
                 System.out.println("###### "+ p.getName()+" J O U E######");
+                System.out.println("\n");
                 this.Board.display(false, this.players);
                 System.out.println("\n");
 
@@ -565,11 +567,7 @@ public class GameManager {
                     break;
                 }
             }
-
-
-        
-       
-        
+      
 
         n++;
         
@@ -829,12 +827,6 @@ public class GameManager {
 
         this.DetectAllIslands();
 
-        try {
-            this.Initializes();
-        } catch (Exception e) {
-            // TODO: handle exception
-           System.out.println( e.getMessage());
-        }
         int cpt = 1;
         for(ArrayList<Island> islands : this.detectedIsland.values()){
             System.out.print("Positions des tiles de l'ile numero "+ cpt+ " : ");
@@ -845,61 +837,74 @@ public class GameManager {
             System.out.println("\n");
         }
 
+        try {
+            this.Initializes();
+        } catch (Exception e) {
+            // TODO: handle exception
+           System.out.println( e.getMessage());
+        }
+       
+
         int cptTours =1;
         boolean partieEnd = false;
         PlayerDemeter winner = null;
 
-        while(!partieEnd){
+        while (!partieEnd) {
             System.out.println("\n\n");
-            if(cptTours>1)
-               System.out.println("########################## CHANGEMENT DE TOUR ###########################");
-            System.out.println("\n------------- TOUR " + cptTours + " ------------\n");
-
-            this.Board.display(false, this.players);
-            System.out.println("C'EST AU TOUR DE " + this.getCurrentPlayer().getName() + " DE JOUER\n");
-
-
-            for(Player p : this.players){
+    
+            System.out.println("########################## TOUR " + cptTours + " ###########################");
+            System.out.println("\n------------- DEBUT DU TOUR " + cptTours + "  -------------\n");
+    
+            // Phase de recolte pour tous les joueurs au début du tour
+            for (Player p : this.players) {
                 System.out.println("######## Ressources pour " + p.getName() + " ########");
                 p.displayBuildings();
                 this.Board.displayYield(p);
                 p.displayResources();
                 System.out.println();
             }
-
-            try {
-                this.AskActionDemeter(console);
-            } catch (Exception e) {
-                // TODO: handle exception
-                System.out.println("VOTRE ACTION N'A PAS FONCTIONNÉ CAR : " + e.getMessage());
-            }
-
-
-            if(this.getCurrentPlayer() instanceof PlayerDemeter){
-                PlayerDemeter p = (PlayerDemeter) this.getCurrentPlayer();
-                int point = p.getNumberofFarmsAndExploitations() + this.getPointsForFarmAndExploitationOnDifferent(p);
-                System.out.println(p.getName()+ " POSSEDE "+ point+ "POINTS");
-
-                if(point >= 12){
-                    partieEnd = true;
-                    winner = p;
+    
+            // Chaque joueur effectue son action
+            for (int i = 0; i < this.players.size(); i++) {
+                Player currentPlayerForAction = this.getCurrentPlayer();
+                System.out.println("C'EST AU TOUR DE " + currentPlayerForAction.getName() + " DE JOUER\n");
+                this.Board.display(false, this.players); 
+    
+                try {
+                    this.AskActionDemeter(console);
+                } catch (Exception e) {
+                    System.out.println("VOTRE ACTION N'A PAS FONCTIONNÉ CAR : " + e.getMessage());
                 }
+    
+                if (currentPlayerForAction instanceof PlayerDemeter pd) {
+                    int point = pd.getNumberofFarmsAndExploitations() + this.getPointsForFarmAndExploitationOnDifferent(pd);
+                    System.out.println(pd.getName() + " POSSEDE " + point + " POINTS");
+    
+                    if (point >= 12) {
+                        partieEnd = true;
+                        winner = pd;
+                        break; 
+                    }
+                }
+                System.out.println("\n");
+    
+                this.swapPlayer();
             }
-            this.swapPlayer();
+    
+            
+            if (partieEnd) {
+                break;
+            }
+    
             cptTours++;
-
-
+    
             System.out.println("\n");
             this.printAllPricesBuilds();
             System.out.println("\n");
-
-
-
-
         }
+    
         System.out.println("=== FIN DE LA PARTIE ===\n");
-
-       
+    
         for (Player p : this.players) {
             if (p instanceof PlayerDemeter pd) {
                 int pts = pd.getNumberofFarmsAndExploitations()
@@ -907,18 +912,26 @@ public class GameManager {
                 System.out.println(p.getName() + " POSSEDE " + pts + " POINTS");
             }
         }
+    
+        System.out.println("\n");
+        if (winner != null) {
+            System.out.println(winner.getName() + " a gagné cette partie !");
+            for (Player p : this.players) {
+                if (!p.equals(winner)) {
+                    System.out.println(p.getName() + " a perdu !!!");
+                }
+            }
+            
 
-    System.out.println("\n");
-    System.out.println(winner.getName() + " a gagné cette partie !");
-    for (Player p : this.players) {
-        if (!p.equals(winner)) {
-            System.out.println(p.getName() + " a perdu !!!");
-        }
     }
+}
+
+            
+    
         
        
 
-    }
+    
 
 
     /**Ask to the player wich action he wants to do

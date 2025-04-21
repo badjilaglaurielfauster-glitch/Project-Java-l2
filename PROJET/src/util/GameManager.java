@@ -143,7 +143,7 @@ public class GameManager {
         for(int i=0;i<otherPlayers.size();i++){
             System.out.println((i+1)+". - "+otherPlayers.get(i).getName());
         }
-        return list.choose("Choisissez un autre joueur :", otherPlayers);
+        return list.choose("Choisissez un Joueur :", otherPlayers);
     }
 
 

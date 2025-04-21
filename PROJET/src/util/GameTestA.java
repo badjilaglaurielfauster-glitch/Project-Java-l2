@@ -108,6 +108,10 @@ public class GameTestA {
              try {
                  System.out.println("\n##### Jeu Ares Bien créé #####");
                  System.out.println("##### Bonne Partie #####\n");
+                 System.out.println("\n");
+                 System.out.println("REGLE : On ne peut construire sur une nouvelle ile que si :");
+                 System.out.println("- On a au moins un port dans l'ensemble des iles du joueur");
+                 System.out.println("- On a au moins deux batiments sur chacune des iles qu'on possede");
                  game.PlayAresGame(rows, col);
              } catch (WarriorMinimumException | CantMakeThisActionException e) {
                  e.printStackTrace();

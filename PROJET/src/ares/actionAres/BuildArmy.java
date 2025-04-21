@@ -141,6 +141,7 @@ public class BuildArmy implements Action{
             this.g.setBuildingAtPosition(army, pos.getX(), pos.getY());
             p1.addBuilding(army);
             p1.spendRessources(cost);
+            System.out.println("Vous avez construit une armée");
         } catch (Exception e) {
             throw new CantMakeThisActionException("Erreur lors de la création de l'armée.");
         }

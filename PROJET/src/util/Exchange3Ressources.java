@@ -86,6 +86,8 @@ public class Exchange3Ressources implements Action{
         }
         player.spendRessources(cost);
         player.addRessource(wantedRessource, 1);
+        System.out.println("Echange effectué avec succes : 3 "+giveRessource+" contre 1 "+wantedRessource );
+
 
         
 

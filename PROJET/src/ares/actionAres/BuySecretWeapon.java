@@ -29,6 +29,7 @@ public class BuySecretWeapon implements Action {
             if (currentPlayer.hasEnoughMoney(cost)){
                 currentPlayer.spendRessources(cost);
                 currentPlayer.setSecretWeaponValueto(true);
+                System.out.println("Vous avez acheté une arme secrete");
             } 
             else{
                 throw new CantMakeThisActionException("vous n'avez pas l'argent nescessaire pour acheter l'arme secrete");

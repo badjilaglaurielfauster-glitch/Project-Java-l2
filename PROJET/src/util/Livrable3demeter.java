@@ -36,6 +36,11 @@ public class Livrable3demeter {
          players.add(p1);
          players.add(p2);
 
+         for(Ressources r: Ressources.values()){
+            players.get(0).addRessource(r, 10);
+            players.get(1).addRessource(r, 10);
+         }
+
          GameManager game = new GameManager(players, TypeGame.DEMETER);
 
 
@@ -73,11 +78,15 @@ public class Livrable3demeter {
          game.getBoard().trucBoard();
          game.getBoard().display(false, players);
          game.DetectAllIslands();
-         for (Integer NumeroIle : game.getDetectedIslands().keySet()){
-             System.out.print(NumeroIle);
-             for (Island ile : game.getDetectedIslands().get(NumeroIle)){
-                 System.out.print("("+ ile.getPosition().getX()+"," + ile.getPosition().getY()+")");
+        
+         int cpt = 1;
+         for(ArrayList<Island> islands : game.detectedIsland.values()){
+             System.out.print("Positions des tiles de l'ile numero "+ cpt+ " : ");
+             for(Island ile : islands){
+                 System.out.print("("+ile.getPosition().getX()+ ","+ile.getPosition().getY()+") ");
              }
+             cpt++;
+             System.out.println("\n");
          }
          System.out.println("\n");
  
@@ -85,11 +94,7 @@ public class Livrable3demeter {
          game.printAllPricesBuilds();
          System.out.println("\n");
 
-         game.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
-         game.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
-         game.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
-         game.getCurrentPlayer().addRessource(Ressources.ORE, 10);
-
+       
         
 
 
@@ -103,6 +108,7 @@ public class Livrable3demeter {
 
          try {
             game.getCurrentPlayer().act(farm);
+            System.out.println("\n");
             game.getCurrentPlayer().displayBuildings();
             game.getBoard().displayYield(p1);
             game.getCurrentPlayer().displayResources();    
@@ -118,6 +124,7 @@ public class Livrable3demeter {
 
          try {
             p1.act(bigFarm);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -133,6 +140,7 @@ public class Livrable3demeter {
 
          try {
             p1.act(ech3);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p2);
             p1.displayResources();
@@ -149,6 +157,7 @@ public class Livrable3demeter {
 
          try {
             p1.act(port);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -165,6 +174,7 @@ public class Livrable3demeter {
 
          try {
             p1.act(echport);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -184,6 +194,9 @@ public class Livrable3demeter {
 
          try {
             p1.act(robb);
+            System.out.println("\n");
+            p1.displayResources();
+            System.out.println("\n");
             p1.act(playrob);
             p1.displayBuildings();
             game.getBoard().displayYield(p1);

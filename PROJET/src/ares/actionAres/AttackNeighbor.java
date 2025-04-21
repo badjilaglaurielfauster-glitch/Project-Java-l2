@@ -33,9 +33,10 @@ public class AttackNeighbor implements Action {
         try {
             MilitaryBuilding PlayerCampOrArmy = this.ObtainPlayerBuildingWantedAtPosition(list);
             Building EnemyCampOrArmy = this.ObtainEnemyPlayerBuildingAtPosition(PlayerCampOrArmy, list);
+            PlayerAres defense = (PlayerAres) EnemyCampOrArmy.getOwner();
 
             int CurrentPlayerDiceScore = this.getDiceScore(PlayerCampOrArmy, this.askForUseOfSecretWeapon(list), this.gManager.getCurrentPlayer());
-            int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false, this.gManager.getRandomOtherPlayer());
+            int EnemyPlayerDiceScore = this.getDiceScore(EnemyCampOrArmy, false, defense);
 
             this.exectuteAttack(CurrentPlayerDiceScore, EnemyPlayerDiceScore, PlayerCampOrArmy, EnemyCampOrArmy);
         } catch (CantMakeThisActionException e) {

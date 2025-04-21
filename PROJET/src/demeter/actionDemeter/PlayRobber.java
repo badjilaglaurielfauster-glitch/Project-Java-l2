@@ -93,6 +93,7 @@ public class PlayRobber implements Action {
                 cost.put(steal, valeur);
                 p2.spendRessources(cost);
                 p1.addRessource(steal, valeur);
+                System.out.println("Vous avez volé "+ valeur + " "+steal+ "au joueur " +p2.getName());
             } else {
                 throw new CantMakeThisActionException("La ressource choisie n'est pas valide.");
             }

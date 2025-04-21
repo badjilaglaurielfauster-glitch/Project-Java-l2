@@ -46,6 +46,7 @@ public class BuyRobber implements Action {
             try{
                 this.gamemanager.addRobberTo();
                 p1.spendRessources(cost);
+                System.out.println("Vous avez achetez un voleur");
             }
             catch (Exception CantMakeThisActionException) {
                 throw new UnsupportedOperationException("Vous n'avez pas les ressources nécéssaires pour cette action");

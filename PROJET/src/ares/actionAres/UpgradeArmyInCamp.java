@@ -106,6 +106,7 @@ public class UpgradeArmyInCamp implements Action {
                 camp.setPosition(pos);
                 p1.addBuilding(camp);
                 p1.spendRessources(cost);
+                System.out.println("Vous avez gait evolue un batiment en position ("+pos.getX()+","+pos.getY()+")");
             } catch (Exception e) {
                 throw new CantMakeThisActionException("Évolution impossible.");
             }

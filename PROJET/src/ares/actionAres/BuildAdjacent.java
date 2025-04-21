@@ -54,6 +54,10 @@ public class BuildAdjacent implements Action{
         }
 
         System.out.println("Choisissez un Camp ou une Armée à proximité duquel construire :");
+        for(int i=0; i<buildings.size();i++){
+            Building test = buildings.get(i);
+            System.out.println((i+1)+test.getType()+" en position ("+test.getPosition().getX()+","+test.getPosition().getY()+")");
+        }
         return list.choose("Sélectionnez un bâtiment militaire :",buildings);
 
 

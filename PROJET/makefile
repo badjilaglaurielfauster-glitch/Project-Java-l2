@@ -26,17 +26,17 @@ exectest:
 	java -jar junit-console.jar -classpath test:classes -scan-classpath
 
 execmaindemeter:
-	java -classpath classes util.Livrable3demeter
+	java -classpath classes util.Livrable3demeter 10
 
 
 
 execmainares :
-	java -classpath classes util.Livrable3ares
+	java -classpath classes util.Livrable3ares 10
 
 
 livrable2:
 	javac -sourcepath src src/util/*.java -d classes
 	javac -sourcepath src src/ares/*.java -d classes
 	javac -sourcepath src src/demeter/*.java -d classes
-	java -classpath classes util.Livrable2
+	java -classpath classes util.Livrable2 10
 

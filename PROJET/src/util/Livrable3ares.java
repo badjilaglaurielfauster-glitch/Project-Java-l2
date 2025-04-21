@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import ares.PlayerAres;
+import ares.WarriorMinimumException;
 import ares.actionAres.Add5WarriorInStock;
 import ares.actionAres.AttackNeighbor;
 import ares.actionAres.BuildAdjacent;
@@ -39,6 +40,12 @@ public class Livrable3ares {
          List<Player> players = new ArrayList<>();
          players.add(p1);
          players.add(p2);
+
+         
+         for(Ressources r: Ressources.values()){
+            players.get(0).addRessource(r, 10);
+            players.get(1).addRessource(r, 10);
+         }
 
          GameManager game = new GameManager(players, TypeGame.ARES);
 
@@ -79,11 +86,15 @@ public class Livrable3ares {
          game.getBoard().trucBoard();
          game.getBoard().display(false, players);
          game.DetectAllIslands();
-         for (Integer NumeroIle : game.getDetectedIslands().keySet()){
-             System.out.print(NumeroIle);
-             for (Island ile : game.getDetectedIslands().get(NumeroIle)){
-                 System.out.print("("+ ile.getPosition().getX()+"," + ile.getPosition().getY()+")");
+        
+         int cpt = 1;
+         for(ArrayList<Island> islands : game.detectedIsland.values()){
+             System.out.print("Positions des tiles de l'ile numero "+ cpt+ " : ");
+             for(Island ile : islands){
+                 System.out.print("("+ile.getPosition().getX()+ ","+ile.getPosition().getY()+") ");
              }
+             cpt++;
+             System.out.println("\n");
          }
          System.out.println("\n");
  
@@ -91,22 +102,28 @@ public class Livrable3ares {
          game.printAllPricesBuilds();
          System.out.println("\n");
 
-         game.getCurrentPlayer().addRessource(Ressources.WOOD, 10);
-         game.getCurrentPlayer().addRessource(Ressources.WHEAT, 10);
-         game.getCurrentPlayer().addRessource(Ressources.SHEEP, 10);
-         game.getCurrentPlayer().addRessource(Ressources.ORE, 10);
+         try {
+            game.Initializes();
+         } catch (WarriorMinimumException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+         }
 
+         
         
 
 
          System.out.println("=====Tour de "+game.getCurrentPlayer().getName()+"=====");
-         System.out.println("\n== Tests pour les actions du jeu Demeter ==");
+         System.out.println("\n== Tests pour les actions du jeu Ares ==");
+
+         game.getBoard().display(false, players);
 
            System.out.println("\n=== Construire une armée===");
         BuildArmy army = new BuildArmy(game);
 
          try {
             game.getCurrentPlayer().act(army);
+            System.out.println("\n");
             game.getCurrentPlayer().displayBuildings();
             game.getBoard().displayYield(p1);
             game.getCurrentPlayer().displayResources();    
@@ -124,6 +141,7 @@ public class Livrable3ares {
 
          try {
             p1.act(camp);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -141,6 +159,7 @@ public class Livrable3ares {
 
          try {
             p1.act(ech3);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -158,6 +177,7 @@ public class Livrable3ares {
 
          try {
             p1.act(port);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -174,6 +194,7 @@ public class Livrable3ares {
          Add5WarriorInStock stock = new Add5WarriorInStock(game);
          try {
             p1.act(stock);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -189,6 +210,7 @@ public class Livrable3ares {
 
          try {
             p1.act(warr);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -205,6 +227,7 @@ public class Livrable3ares {
          BuySecretWeapon buy = new BuySecretWeapon(game);
          try {
             p1.act(buy);
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -213,15 +236,18 @@ public class Livrable3ares {
          }
 
 
-         System.out.println("====Construire un batiment adjacent====");
+         System.out.println("====Construire un batiment adjacent pour le deuxieme joueur====");
+         game.swapPlayer();
+
 
          BuildAdjacent adj = new BuildAdjacent(game);
 
          try {
-            p1.act(adj);
-            p1.displayBuildings();
-            game.getBoard().displayYield(p1);
-            p1.displayResources();
+            adj.act();
+            System.out.println("\n");
+            p2.displayBuildings();
+            game.getBoard().displayYield(p2);
+            p2.displayResources();
          } catch (Exception e) {
             System.out.println("Impossible d'effectuer cette action : " + e.getMessage());
          }
@@ -231,11 +257,13 @@ public class Livrable3ares {
 
 
          System.out.println("####ATTAQUE####");
+         game.swapPlayer();
 
          AttackNeighbor attack =  new AttackNeighbor(game);
 
          try {
-            p1.act(attack);
+            attack.act();
+            System.out.println("\n");
             p1.displayBuildings();
             game.getBoard().displayYield(p1);
             p1.displayResources();
@@ -247,7 +275,7 @@ public class Livrable3ares {
          System.out.println("\n");
 
 
-         System.out.println("####Fin des tests pour le jeu Demeter####");
+         System.out.println("####Fin des tests pour le jeu Ares####");
 
 
         

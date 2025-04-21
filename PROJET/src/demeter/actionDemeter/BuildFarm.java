@@ -88,6 +88,7 @@ public class BuildFarm implements Action {
             this.gamemanager.setBuildingAtPosition(farm, pos.getX(), pos.getY());
             p1.addBuilding(farm);
             p1.spendRessources(cost);
+            System.out.println("Ferme construite avec succes");
         } catch (Exception e) {
             throw new CantMakeThisActionException("Action annulée");
         }

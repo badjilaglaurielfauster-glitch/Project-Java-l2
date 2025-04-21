@@ -124,6 +124,7 @@ public class BuildPortAres implements Action{
             this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
             p1.addBuilding(port);
             p1.spendRessources(cost);
+            System.out.println("Vous avez construit un port");
             
 
 

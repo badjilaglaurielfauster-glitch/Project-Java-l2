@@ -877,7 +877,8 @@ public class GameManager {
                     System.out.println("VOTRE ACTION N'A PAS FONCTIONNÉ CAR : " + e.getMessage());
                 }
     
-                if (currentPlayerForAction instanceof PlayerDemeter pd) {
+                if (currentPlayerForAction instanceof PlayerDemeter ) {
+                    PlayerDemeter pd = (PlayerDemeter) currentPlayerForAction;
                     int point = pd.getNumberofFarmsAndExploitations() + this.getPointsForFarmAndExploitationOnDifferent(pd);
                     System.out.println(pd.getName() + " POSSEDE " + point + " POINTS");
     
@@ -907,7 +908,8 @@ public class GameManager {
         System.out.println("=== FIN DE LA PARTIE ===\n");
     
         for (Player p : this.players) {
-            if (p instanceof PlayerDemeter pd) {
+            if (p instanceof PlayerDemeter ) {
+                PlayerDemeter pd = (PlayerDemeter) p;
                 int pts = pd.getNumberofFarmsAndExploitations()
                         + this.getPointsForFarmAndExploitationOnDifferent(pd);
                 System.out.println(p.getName() + " POSSEDE " + pts + " POINTS");

@@ -34,6 +34,15 @@ execmainares :
 	java -classpath classes util.Livrable3ares 10
 
 
+
+Ares :
+	jar cfe Ares.jar util.Ares -C classes/ .
+
+Demeter :
+	jar cfe Demeter.jar util.Demeter -C classes/ .
+
+
+
 livrable2:
 	javac -sourcepath src src/util/*.java -d classes
 	javac -sourcepath src src/ares/*.java -d classes

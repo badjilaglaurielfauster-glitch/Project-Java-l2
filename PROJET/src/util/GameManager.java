@@ -352,7 +352,13 @@ public class GameManager {
             this.currPlayer = this.players.get(i);
             System.out.println(this.currPlayer.getName()+ " OU VOULEZ VOUS PLACER VOTRE PREMIERE"+
             (this.currPlayer instanceof PlayerDemeter ? "FERME" : "ARMY") + " ?");
-            this.AskForFreeBuilding(console);
+            try{
+                this.AskForFreeBuilding(console);
+            }
+            catch(WarriorMinimumException e){
+                e.printStackTrace();
+            } 
+            
 
         }
 
@@ -361,7 +367,12 @@ public class GameManager {
             System.out.println(this.currPlayer.getName() + 
                 " OU VOULEZ VOUS PLACER VOTRE DEUXIEME " + 
                 (this.currPlayer instanceof PlayerDemeter ? "FERME" : "ARMY") + " ?");
-            this.AskForFreeBuilding(this.console);
+            try{ 
+                this.AskForFreeBuilding(this.console);
+            }
+            catch(WarriorMinimumException e){
+                e.printStackTrace();
+            } 
         }
     
         
@@ -514,7 +525,7 @@ public class GameManager {
         System.out.println("\n");
 
 
-        try {
+        
 
             this.Initializes();
            for(Player p : this.players){
@@ -522,9 +533,7 @@ public class GameManager {
             p.displayBuildings();
             System.out.println("\n");
            }
-        } catch (WarriorMinimumException e) {
-            e.printStackTrace();
-        }
+        
 
 
         System.out.println("\n=== LISTE DES PRIX DES BÂTIMENTS ===");

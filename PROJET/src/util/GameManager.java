@@ -285,6 +285,10 @@ public class GameManager {
        
     }
 
+    /*
+     * Method to add a robber to a player
+     * @throws CantMakeThisActionException if there are no more robber available
+     */
     public void addRobberTo() throws CantMakeThisActionException{
         if (this.Robber > 0){
             this.Robber = this.Robber - 1;
@@ -338,11 +342,10 @@ public class GameManager {
     }
 
 
-    /**intialize the game with the two buildings for the players
-     * @throws WarriorMinimumException 
-     * 
+    /**
+     * intialize the game with the two buildings for the players
      */
-    public void Initializes() throws WarriorMinimumException{
+    public void Initializes(){
         //premier tour 
 
         for(int i=0; i < this.players.size(); i++){
@@ -376,7 +379,7 @@ public class GameManager {
 
     /**ask to the players where they want to place their free army
      * @param list listchooser
-     * @throws WarriorMinimumException 
+     * @throws WarriorMinimumException if there is not the required number of warriors
      */
     public void AskForFreeBuilding(ListChooser list) throws WarriorMinimumException{
         System.out.println("Ou voulez vous placer votre batiment gratuit ?\n");
@@ -481,8 +484,8 @@ public class GameManager {
     /**principale method to play Ares game
      * @param rows the number of rows
      * @param columns the number of columns
-     * @throws WarriorMinimumException
-     * @throws CantMakeThisActionException
+     * @throws WarriorMinimumException if there is not the required number of warriors
+     * @throws CantMakeThisActionException if the action cannot be done
      * do a game with the two players
      */
     public void PlayAresGame(int rows, int columns) throws WarriorMinimumException, CantMakeThisActionException{
@@ -649,7 +652,7 @@ public class GameManager {
 
 
     /**return the list of building with the same type of the parameter
-     * @param buildingType
+     * @param buildingType a building 
      * @return a list of the building who have the same type that parameter
      */
     public List<Position> getPositionByType (Class<?> buildingType){
@@ -815,7 +818,12 @@ public class GameManager {
 
   
 
-    /**the demeter game */
+    /**
+     * the demeter game 
+     * @param row the row of the board
+     * @param collumns the collumns of the board  
+     * @throws CantMakeThisActionException if the action cannot be done
+     */
     public void playDemeterGame(int row,int collumns) throws CantMakeThisActionException{
 
         if(row < 10 || collumns < 10 || row > 20 || collumns > 20){
@@ -939,7 +947,7 @@ public class GameManager {
 
     /**Ask to the player wich action he wants to do
      * @param list the listChooser
-     * @throws CantMakeThisActionException 
+     * @throws CantMakeThisActionException if the action cannot be done
      */
     public void AskActionAres(ListChooser list) throws CantMakeThisActionException{
 
@@ -1030,7 +1038,7 @@ public class GameManager {
 
     /**Ask to the player wich action he wants to do
      * @param list the listChooser
-     * @throws CantMakeThisActionException 
+     * @throws CantMakeThisActionException if the action cannot be done
      */
     public void AskActionDemeter(ListChooser list) throws CantMakeThisActionException{
 
@@ -1105,7 +1113,11 @@ public class GameManager {
     }
 
 
-
+    /*
+     * methood to get the points of a farm and exploitation on different
+     * @param player a player demeter
+     * @return int the points    
+     */
     private  int  getPointsForFarmAndExploitationOnDifferent(PlayerDemeter  player){
 
         Set<Integer>  islandsIds  =  new  HashSet<>();
@@ -1133,7 +1145,7 @@ public class GameManager {
 
     /**
      * check if the player owns at least one building on the given island
-     * @param player the player
+     * @param p the player
      * @param islandId the id of the island in detectedIsland
      * @return true if the player owns at least one building on the island
      * 

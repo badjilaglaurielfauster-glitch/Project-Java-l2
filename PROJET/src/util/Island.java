@@ -8,6 +8,7 @@ public class Island {
 
    /**create a tile
     * @param tile the type of this Island
+    * @param position the position of the island
     */
     public Island(Tiles tile,Position position){
         this.tile = tile;

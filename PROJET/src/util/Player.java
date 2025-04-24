@@ -50,7 +50,7 @@ public String getName() {
     /**
      * Returns the map of resources for the player.
      *
-     * @return The map of resources as a Map<Ressources, Integer>.
+     * @return The map of resources as a Map of Ressources and Integer
      */
     public Map<Ressources, Integer> getResources() {
         return this.resources;

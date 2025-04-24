@@ -79,9 +79,37 @@ Nous devons revoir nos tests et utiliser le listChooser, à modifier pour le liv
 
 ## Livrable 4
 
+
+
+
+
 ### Atteinte des objectifs
 
+Nous avons atteint les objectifs c'est a dire finir les deux jeux ares et demeter. Nous avons crée deux jar executables qui prend 3 arguments la longueur la largeur et le nombre de joueur comme indiqué dans le rendu. Cela permet de lancer plus rapidement le jeu.
+
+
+Nous avons ajouté dans le Game Manager un attribut qui associe un identifiant à une liste d'ile (Ici une ile dans notre implementation actuelle represente une tuile).
+Nous avons egalement realise l'algorithme qui detecte les iles sur le plateau.
+
+Des messages clairs dans le terminal guident les joueurs tout au long de la partie pour que meme s'ils ne connaissent pas les regles et le jeu ils ne soient pas perdu.
+
+
+Nous avons dans notre Game manager deux methodes qui permettent respectivement de jouer au jeu ares et demeter. Elles permettent de tester rapidement les mecaniques specifique à chaque variante.
+
+
+Les dernieres regles du jeu Ares ont été ajouté ; notamment la mise en place des objectifs. Ici nous avons choisi de la modeliser comme une interface et nous avons 3 classes pour les 3 objectifs distincts su jeux. Le choix de l'interface repose sur le fait que les objectifs sont drastiquement differents et donc que l'implementation sera trop differente.
+
+
+Nous avons modelises le jeu de telle sorte que les extensions soient possibles que ce soit pour l'ajout de nouvelles actions ou pour de nouveaux objectifs dans le jeu, l'ajout de nouveaux types de batiments etc.
+
+
+
+
+
+
 ### Difficultés restant à résoudre
+
+Toutes les difficultés pour ce livrable ont été atteintes. Le jeu est a present fini et optimal.
 
 # Journal de bord
 

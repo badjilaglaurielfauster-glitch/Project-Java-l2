@@ -31,7 +31,7 @@ public class WarriorCountObjective implements Objective {
      * @return the description of this objective
      */
     public String getDescription() {
-        return "Have at least " + requiredWarriors + " warriors in your team.";
+        return "possédez au moins " + requiredWarriors + " soldats dans votre equipe.";
     }
 
     

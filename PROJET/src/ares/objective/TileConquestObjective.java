@@ -38,7 +38,7 @@ public class TileConquestObjective implements Objective {
 
     @Override
     public String getDescription() {
-        return "Control " + requiredTiles + " tiles on the board.";
+        return "Controlez " + requiredTiles + " tuiles sur le plateau.";
     }
 
 

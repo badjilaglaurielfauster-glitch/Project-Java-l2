@@ -56,7 +56,7 @@ public class IslandConquestObjective implements Objective {
 
     @Override
     public String getDescription() {
-        return "Control at least 2 entire islands on the board.";
+        return "controlez au moins 2 iles sur le plateau";
     }
     
 }

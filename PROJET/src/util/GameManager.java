@@ -53,7 +53,7 @@ public class GameManager {
         }
 
 
-        //Nouveau constructeur uniquement pur les methodes de tests
+        //Nouveau constructeur uniquement pour les methodes de tests
         public GameManager(Player player1, Player player2, Board board, TypeGame gameType){ 
             this.players =  new ArrayList<>();
             this.players.add(player1);
@@ -190,50 +190,6 @@ public class GameManager {
      */
     public void setBuildingAtPosition(Building building,int x,int y) throws CantMakeThisActionException{
         
-        
-        /*if (this.Board.getIslandAtPostion(x, y).getType().equals("SeaTile") ){
-            
-            if( !building.getType().equals("Port")){
-            System.out.println("le batiment ne peut pas etre placé sur un tile sea ");
-            throw new CantPutBuildingAtThisPosition("le batiment ne peut pas etre placé sur un tile sea ");
-            }
-            else {
-                boolean Trouve = false;
-                for (Direction dir : Direction.values()){
-                    try{
-                        if(!(this.Board.getIslandAtPostion(x+dir.getDirX(), y+dir.getDirY()).getType().equals("SeaTile"))){
-                            this.Board.setBuildingAtPosition(building, dir.getDirX(), dir.getDirY());
-                            System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType() +"("+x+","+y+")");
-                            Trouve = true;
-                            break;
-                        }
-                    }
-                    catch (ArrayIndexOutOfBoundsException e){
-
-                    }
-                }
-                if (!Trouve) {
-                    System.out.println("le port n'a pas de tile terrestre a proximité");
-                    throw new CantPutBuildingAtThisPosition("le port n'a pas de tile terrestre a proximité");
-
-                    
-                }
-
-
-            }
-
-        }
-        else{
-            if(!building.getType().equals("Port")){
-                this.Board.setBuildingAtPosition(building, x, y);
-                System.out.println(building.getType() + "has been set on "+ this.Board.getIslandAtPostion(x, y).getType().substring(0, 1) +"("+x+","+y+")");
-            }
-            else{
-                System.out.println("you cant put terrestrial building on Sea");
-                throw new CantPutBuildingAtThisPosition("you cant put terrestrial building on Sea");
-            }
-            
-        }*/
             
        Island island = this.Board.getIslandAtPostion(x, y);
         
@@ -629,7 +585,7 @@ public class GameManager {
      * @param x the coordinate x
      * @param y the coordinate y
      * @param board the reference to the board
-     * @return true if at this position we can place a building
+     * @return true if at this position we cage place a building
      */
     public boolean isValidBuildingPosition(int x, int y, Board board){
 

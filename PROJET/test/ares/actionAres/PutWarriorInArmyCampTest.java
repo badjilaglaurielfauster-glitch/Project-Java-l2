@@ -1,22 +1,19 @@
 package ares.actionAres;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.*;
 
 import ares.PlayerAres;
+import ares.WarriorMinimumException;
+import ares.buildingAres.*;
+import util.listChooser.*;
 
-import static org.junit.Assert.*;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.beans.Transient;
-import java.io.*;
-import java.util.List;
-import java.util.Random;
-
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ares.actionAres.BuildArmy;
+
 import util.*;
 
 
@@ -24,42 +21,71 @@ import util.*;
 public class PutWarriorInArmyCampTest {
 
 
-    private final ByteArrayOutputStream testOut = new ByteArrayOutputStream();
-    private final InputStream systemIn = System.in;
-    private final PrintStream systemOut = System.out;
+
     private GameManager gameManager;
-    private UpgradeArmyInCamp action;
+    private PutWarriorInArmyInCamp action;
+    private ListChooser list;
+    private Board testBoard;
+    private Random alea;
 
 
     @BeforeEach
     public void Initialize(){
-        System.setOut(new PrintStream(testOut));
-        Board testBoard = new Board(10, 10);
-        gameManager = new GameManager(new PlayerAres("Pride", 30), new PlayerAres("Daniel", 0),testBoard);
+       
+        testBoard = new Board(10, 10);
+        gameManager = new GameManager(new PlayerAres("Pride", 30), new PlayerAres("Daniel", 30),testBoard, TypeGame.ARES);
         gameManager.getBoard().trucBoard();
         gameManager.getCurrentPlayer().addRessource(Ressources.WHEAT, 5);
         gameManager.getCurrentPlayer().addRessource(Ressources.ORE, 5);
         gameManager.getCurrentPlayer().addRessource(Ressources.SHEEP, 5);
         gameManager.getCurrentPlayer().addRessource(Ressources.WOOD, 5);
-        action = new UpgradeArmyInCamp(gameManager);
+        action = new PutWarriorInArmyInCamp(gameManager);
+        list = new FixedListChooser();
+        alea = new Random();
+        gameManager.setListChooser(list);
     }
 
 
 
     @Test
-    public void testAddWarriorInCamp() throws CantMakeThisActionException{
+    public void testAddWarriorInCamp() throws CantMakeThisActionException, WarriorMinimumException{
 
+        ((FixedListChooser) list).setFixedValues(1,0,1);
+
+        PlayerAres player = (PlayerAres)gameManager.getCurrentPlayer();
+        Army army = new Army(1);
+        Camp camp = new Camp(2);
+
+        List<Position> poses = gameManager.getBoard().getPositions();
+
+        Position posArmy = poses.get(alea.nextInt(poses.size()));
+        Position posCamp = poses.get(alea.nextInt(poses.size()));
+
+        while ((posArmy == null || posCamp == null) && posArmy.equals(posCamp) ) {
+            posArmy = poses.get(alea.nextInt(poses.size()));
+            
+        }
 
         
 
+        army.setPosition(posArmy);
+        army.setOwner(player);
+        camp.setOwner(player);
+        camp.setPosition(posCamp);
+        player.addBuilding(army);
+        player.addBuilding(camp);
+        gameManager.setBuildingAtPosition(army, posArmy.getX(), posArmy.getY());
+        gameManager.setBuildingAtPosition(camp, posCamp.getX(), posCamp.getY());
+
+        action.act();
+
+        assertEquals(1, army.getDimension());
+        assertEquals(4, camp.getDimension());
+
+
+             
+
     }
-
-
-    
-
-
-
-
 
 
 }

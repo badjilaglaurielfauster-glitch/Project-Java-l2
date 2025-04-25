@@ -5,6 +5,13 @@ import util.TilesType.*;
 import java.util.*;
 
 
+import ares.buildingAres.Army;
+import ares.buildingAres.Camp;
+
+import demeter.buildingDemeter.Exploitation;
+import demeter.buildingDemeter.Farm;
+
+
 public class Board {
 
     private static final int MIN_SIZE = 10;
@@ -13,7 +20,15 @@ public class Board {
     private int rows;
     private int columns;
     private Random alea;
-
+    public static final String ANSI_RESET = "\u001B[0m";
+    public static final String ANSI_BLACK = "\u001B[30m";
+    public static final String ANSI_RED = "\u001B[31m";
+    public static final String ANSI_GREEN = "\u001B[32m";
+    public static final String ANSI_YELLOW = "\u001B[33m";
+    public static final String ANSI_BLUE = "\u001B[34m";
+    public static final String ANSI_PURPLE = "\u001B[35m";
+    public static final String ANSI_CYAN = "\u001B[36m";
+    public static final String ANSI_WHITE = "\u001B[37m";
 
 
 
@@ -44,8 +59,8 @@ public void trucBoard() {
     while (seaTilesPlaced < seaTilesNeeded) {
         int y = this.alea.nextInt(this.columns);
         int x = this.alea.nextInt(this.rows);
-        if (this.grid[y][x] == null){
-            this.grid[y][x] = new Island(new SeaTile());
+        if (this.grid[x][y] == null){
+            this.grid[x][y] = new Island(new SeaTile(),new Position(x, y));
             seaTilesPlaced++;
         }
 
@@ -59,10 +74,10 @@ public void trucBoard() {
             
             if (isValidTile(i, j)){
                 Tiles res = TilesFactory.getRandomTerrestrialTile();
-                this.grid[i][j] = new Island(res);
+                this.grid[i][j] = new Island(res,new Position(i, j));
             }
             else{
-                this.grid[i][j] = new Island(new SeaTile());
+                this.grid[i][j] = new Island(new SeaTile(),new Position(i, j));
             }
             
             
@@ -123,56 +138,79 @@ public boolean isValidTile(int x, int y) {
 
 
 
-    /**Display the board */
-    public void display(boolean affichePosOnGrid){
-        for(int i=0;i<this.grid.length;i++){
-            for (int j=0;j<this.grid[i].length;j++){
-
-               
-
-               if (this.grid[i][j] != null){
-                 
-                if(this.grid[i][j].getType().equals("SeaTile")){
-                    System.out.print(" [ - - - -");
-                    
-                }
-                else
-                {
-                    System.out.print(" [ 0 0 0 ");
-
-                    if(this.grid[i][j].getType().equals("PastureTile")){
-                        System.out.print("P");
+    /**Display the board
+     *@param affichePosOnGrid parameter that is set to true if you want to display the absciss and ordonee 
+     *@param players the game manager used to set color and  buildings on Board
+     */
+    public void display(boolean affichePosOnGrid, List<Player> players) {
+        String[] playerColors = { ANSI_GREEN, ANSI_RED, ANSI_YELLOW, ANSI_CYAN, ANSI_PURPLE };
+    
+        for (int i = 0; i < this.grid.length; i++) {
+            for (int j = 0; j < this.grid[i].length; j++) {
+                Island tile = this.grid[i][j];
+                String color = ANSI_WHITE;
+                StringBuilder sb = new StringBuilder();
+    
+                sb.append("[ ");
+    
+                if (tile.getBuilding() != null) {
+                    Building b = tile.getBuilding();
+                    Player owner = b.getOwner();
+                    int index = players.indexOf(owner);
+                    color = playerColors[index % playerColors.length];
+    
+                    sb.append(owner.getName().charAt(0)).append(" ");
+    
+                    if (b instanceof Army) {
+                        sb.append("A ").append(String.format("%02d", ((Army) b).getWarriorNumber()));
+                    } else if (b instanceof Camp) {
+                        sb.append("C ").append(String.format("%02d", ((Camp) b).getWarriorNumber()));
+                    } else if (b instanceof Farm) {
+                        sb.append("F 00");
+                    } else if (b instanceof Exploitation) {
+                        sb.append("E 00");
+                    } else if (b instanceof Port) {
+                        sb.append("PORT");
                     }
-                    else if(this.grid[i][j].getType().equals("MountainTile")){
-                        System.out.print("M");
+    
+                } else {
+                    if (tile.getType().equals("SeaTile")) {
+                        color = ANSI_BLUE;
+                        sb.append("- - -- -");
+                    } else {
+                        sb.append("0 0 00");
                     }
-                    else if(this.grid[i][j].getType().equals("ForestTile")){
-                        System.out.print("O");
+                }
+    
+                // Ajout du type de tuile (même si un bâtiment est présent)
+                if (!tile.getType().equals("SeaTile")) {
+                    sb.append(" ");
+                    if (tile.getType().equals("PastureTile")) {
+                        sb.append("P");
+                    } else if (tile.getType().equals("MountainTile")) {
+                        sb.append("M");
+                    } else if (tile.getType().equals("ForestTile")) {
+                        sb.append("O");
+                    } else if (tile.getType().equals("FieldTile")) {
+                        sb.append("F");
                     }
-                    else if(this.grid[i][j].getType().equals("FieldTile")){
-                        System.out.print("F");
-                    }
-
-
                 }
-               
-               
+    
+                // Affichage des coordonnées si demandé
+                if (affichePosOnGrid) {
+                    sb.append(" ").append(i).append(" ").append(j);
                 }
-                if( affichePosOnGrid){
-                    System.out.print(" " + i + " " + j);
-                }
-                System.out.print(" ] ");
-               } 
-               System.out.println();
-
-               
-
+    
+                sb.append(" ]");
+                System.out.print(color + sb.toString() + ANSI_RESET + " ");
             }
-            
-        
+            System.out.println();
+        }
         System.out.println();
+    }
+    
                 
-}      
+   
 
 
 
@@ -224,7 +262,7 @@ public boolean isValidTile(int x, int y) {
         List<Position> res = new ArrayList<>();
         for (int i=0;i<this.grid.length;i++){
             for(int j=0;j<this.grid[i].length;j++){
-                if ( ! this.grid[i][j].getType().equals("SeaTile")){
+                if ( ! this.grid[i][j].getType().equals("SeaTile") && this.grid[i][j].getBuilding() == null){
                     res.add(new Position(i, j));
                 }
             }
@@ -310,15 +348,22 @@ public Island getIsland(Position pos){
     return this.grid[pos.getX()][pos.getY()];
 }
 
-/**manage the yield of all the islands in the board */
-public void displayYield(){
+/**manage the yield of all the islands in the board
+ * @param p the player who recolts
+ */
+public void displayYield(Player p){
 
     for(int i=0;i<this.rows;i++){
         for(int j=0;j<this.columns;j++){
-            if(this.grid[i][j].getBuilding() != null){
-                Yield res = this.grid[i][j].produceRessource();
-                System.out.println("Tile(" + i + "," + j +") produces " + res.getQuantity() +" "+ res.getRessources());
-            }
+           Island ile = this.grid[i][j];
+           Building b = ile.getBuilding();
+           if(b != null && b.getOwner().equals(p)){
+            Yield y = ile.produceRessource();
+            p.addRessource(y.getRessources(), y.getQuantity());
+            System.out.println("Tile(" + i + "," + j + ") produit " + y.getQuantity() + " " + y.getRessources());
+
+           }
+          
 
         }
     }

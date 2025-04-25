@@ -1,14 +1,16 @@
 package demeter.actionDemeter;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
+
 
 import demeter.PlayerDemeter;
 import util.Action;
 import util.CantMakeThisActionException;
 import util.GameManager;
 import util.Ressources;
+import util.listChooser.ListChooser;
 
 public class PlayRobber implements Action {
 
@@ -38,36 +40,80 @@ public class PlayRobber implements Action {
      */
     public void act() throws CantMakeThisActionException {
 
-        System.out.println("quelle ressource voulez vous obtenir ? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        @SuppressWarnings("resource")
-        Scanner scanner = new Scanner(System.in);
-        int value = scanner.nextInt() -1;
-        HashMap<Ressources,Integer> ressource = new HashMap<>();
-        ArrayList<Ressources> ressourcesOfGame = new ArrayList<>();
-        ressourcesOfGame.add(Ressources.ORE);
-        ressourcesOfGame.add(Ressources.WHEAT);
-        ressourcesOfGame.add(Ressources.SHEEP);
-        ressourcesOfGame.add(Ressources.WOOD);
+        ListChooser list = this.gamemanager.getConsoleChoose();
 
-        PlayerDemeter p1 =  (PlayerDemeter)this.gamemanager.getCurrentPlayer();
-        PlayerDemeter p2 =  (PlayerDemeter)this.gamemanager.getOtherPlayer();
+        List<Ressources> ressource = new ArrayList<>();
+        ressource.add(Ressources.ORE);
+        ressource.add(Ressources.SHEEP);
+        ressource.add(Ressources.WHEAT);
+        ressource.add(Ressources.WOOD);
 
-        if (p1.getNbRobber()>=1){
-            if(0 <= value && value < 4){
-                Map<Ressources,Integer> cost = new HashMap<>();
-                int valeur = p2.getNumberOfRessources(ressourcesOfGame.get(value));
-                cost.put(ressourcesOfGame.get(value),valeur);
-                p2.spendRessources(cost);
-                p1.addRessource(ressourcesOfGame.get(value), valeur);
+        PlayerDemeter p1 = (PlayerDemeter) this.gamemanager.getCurrentPlayer();
+        PlayerDemeter p2 = (PlayerDemeter) this.gamemanager.choosePlayer(list);
+
+
+        if(p1.getNbRobber() >= 1){
+
+
+
+            System.out.println("Quelle ressource voulez vous obtenir ?");
+            for (int i = 0; i < ressource.size(); i++) {
+                System.out.println((i + 1) + ". " + ressource.get(i));
             }
+
+            Ressources selectedRessources = list.choose("Entrez le numéro de votre choix :", ressource);
+
+            
+
+            
+
+            Ressources steal = null;
+            switch (selectedRessources) {
+                case WOOD :
+                    steal = Ressources.WOOD;
+                    break;
+
+                case ORE :
+                    steal = Ressources.ORE;
+                    break;
+
+                case WHEAT :
+                    steal = Ressources.WHEAT;
+                    break;
+                
+                case SHEEP :
+                    steal = Ressources.SHEEP;
+                    break;
         
-            else{
-                throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressoure");
             }
+
+            if (steal != null) {
+                Map<Ressources, Integer> cost = new HashMap<>();
+                int valeur = p2.getNumberOfRessources(steal);
+                cost.put(steal, valeur);
+                p2.spendRessources(cost);
+                p1.addRessource(steal, valeur);
+                System.out.println("Vous avez volé "+ valeur + " "+steal+ "au joueur " +p2.getName());
+            } else {
+                throw new CantMakeThisActionException("La ressource choisie n'est pas valide.");
+            }
+        } else {
+            throw new CantMakeThisActionException("Vous n'avez pas encore acheté de voleur.");
         }
-        else {
-            throw new CantMakeThisActionException("Vous n'avez pas encore acheté de voleur");
+    }
+
+
+
+
+
         }
 
-    }
-}
+
+
+
+
+
+
+        
+
+    

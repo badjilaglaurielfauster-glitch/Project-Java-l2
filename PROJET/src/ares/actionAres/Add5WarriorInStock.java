@@ -17,8 +17,9 @@ public class Add5WarriorInStock implements Action {
         this.g = g;
     }
 
-    /**return add 5 warriors to your stock
-     * @return add 5 warriors to your stock
+    /**
+     * add 5 warriors to your stock
+     *@throws CantMakeThisActionException if the player does not have enough money to add 5 warrior 
      */
     @Override
     public void act() throws CantMakeThisActionException{
@@ -34,6 +35,7 @@ public class Add5WarriorInStock implements Action {
             p1.spendRessources(cost);
             p1.addWarrior(5);
             System.out.println("ajout de 5 guerriers dans le stock");
+            System.out.println("Vous avez maintenant "+p1.getWarrior()+" guerriers dans votre stock");
 
         }
 

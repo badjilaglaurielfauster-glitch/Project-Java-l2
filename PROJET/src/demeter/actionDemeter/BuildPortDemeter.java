@@ -6,6 +6,7 @@ import java.util.*;
 import demeter.PlayerDemeter;
 import demeter.buildingDemeter.PortDemeter;
 import util.*;
+import util.listChooser.ListChooser;
 
 public class BuildPortDemeter implements Action {
 
@@ -21,36 +22,38 @@ public class BuildPortDemeter implements Action {
     public String getActionName() {
        return "Construire un port (cout : 1 blé, 2 moutons)";
     }
-    
-    /**return the position given by the player
-     * @return the position given by the player
+
+
+     /**return the position choosen by the player
+     * @param list the listChooser
+     * @return the position choosen by the player
      */
-    public Position getPosition(Scanner scanner){
+    public Position choosePosition(ListChooser list){
+        List<Position> poses = this.g.gePositionsForPort();
 
-        System.out.println("Entrez deux nombres separes par un espace (position) : ");
-        String input = scanner.nextLine().trim();
-        String [] li = input.split(" ");
-        if(li.length != 2){
-            System.out.println("Invalid input. We need two numbers");
+        if(poses.isEmpty()){
             return null;
-            
         }
-        try  {
-             int l = Integer.parseInt(li[0] );
-             int c = Integer.parseInt(li[1] );
 
-             Position pos = new Position(l, c);
+        System.out.println("===Choisissez une position pour le port :");
+        for(int i=0;i<poses.size();i++){
+            Position test = poses.get(i);
+            System.out.println("[ "+(i+1)+"- "+"("+test.getX()+","+test.getY()+")");
 
-        
+        }
+
+        String res = "Selectionnez une numero de votre choix :";
+        Position pos = list.choose(res, poses); 
         return pos;
-            
-        } catch (Exception e) {
-           System.out.println("Entrez invalide veuillez rentrez deux nombres valides.");
-        }
-                return null;
 
-    }
+   }
 
+
+
+
+
+
+   
     @Override
     public void act() throws CantMakeThisActionException {
 
@@ -61,27 +64,37 @@ public class BuildPortDemeter implements Action {
         PlayerDemeter p1 = (PlayerDemeter) this.g.getCurrentPlayer();
 
         if (!p1.hasEnoughMoney(cost)) {
-            System.out.println("Vous n'avez pas assez de ressources.");
-            return;
+            throw new CantMakeThisActionException("Pas assez de ressources pour la construction du port");
         }
 
-        Scanner scanner = new Scanner(System.in);
-        Position pos = getPosition(scanner);
-        if (pos == null) return;
+        
+        ListChooser list =this.g.getConsoleChoose();
+
+        Position pos = this.choosePosition(list);
+
+        if(pos==null){
+            throw new CantMakeThisActionException ("Aucune possibilité de construction ici la position choisie est invalide");
+        }
 
         try {
+
             PortDemeter port = new PortDemeter(pos);
+            port.setPosition(pos);
+            port.setOwner(p1);
             this.g.setBuildingAtPosition(port, pos.getX(), pos.getY());
             p1.addBuilding(port);
-            port.setOwner(p1);
             p1.spendRessources(cost);
-            System.out.println("Le port a été construit à la position : (" + pos.getX() + ", " + pos.getY() + ")");
+            System.out.println("Port construit avec succes");
+            
+
+
         } catch (Exception e) {
-            throw new CantMakeThisActionException("Le port ne peut pas être construit ici");
+           throw new CantMakeThisActionException("Erreur lors de la creation du port");
         }
+
+
+
     }
-
-
         
     }
 

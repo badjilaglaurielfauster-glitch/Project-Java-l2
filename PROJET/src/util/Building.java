@@ -12,7 +12,6 @@ public abstract class Building {
 
     /**create a building with
      * @param type the type of this building
-     * @param position the position of this building
      * @param dimension the dimension of this building
      */
     public Building(String type,int dimension){
@@ -74,15 +73,26 @@ public abstract class Building {
 
 
 
-    /**return true if this building can evolve */
+    /**
+     * true if the building can evolve
+     * @return true if the building can evolve else false
+     */
     public abstract boolean canEvolve();
 
 
-    /**add a the warrior to this building */
+    /**
+     * adds warrior to the building 
+     * @param n the number of warriors you want to add
+     */
     public abstract void addWarrior(int n);
 
 
-    /**this building evolve in other type */
+    /**
+     * make the building evole
+     * @param playerhasRessources the number of ressources the player has
+     * @return the building evolved
+     * @throws CantEvolveException if the player does not have enough ressources
+     */
     public abstract Building evolve(boolean playerhasRessources) throws CantEvolveException;
 
 

@@ -2,7 +2,7 @@ package ares.buildingAres ;
 
 import util.*;
 
-public class Camp extends Building{
+public class Camp extends MilitaryBuilding{
     private int wr;  
 
     public Camp( int wr) {
@@ -19,6 +19,14 @@ public class Camp extends Building{
        return false;
     }
 
+    /**
+     * provide the number of warriors of this camp
+     * @return the number of warriors
+     */
+    public int getWarriorNumber(){
+        return this.wr;
+    }
+
     
     /**add a warrior to this building (special ares)
      * @param warr nb warrior to add
@@ -26,6 +34,15 @@ public class Camp extends Building{
     public void addWarrior(int warr){
          this.wr += warr;
          this.dimension = this.wr;
+    }
+
+
+    /**
+     * sets the camp value to the wanted value
+     * @param value the wanted value
+     */
+    public void setWarriorValue(int value){
+        this.wr = value;
     }
 
     @Override

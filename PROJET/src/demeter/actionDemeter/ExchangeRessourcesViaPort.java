@@ -2,15 +2,11 @@ package demeter.actionDemeter;
 import util.*;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Scanner;
+import java.util.List;
+import java.util.Map;
 
-
-
-import util.Building;
-import util.CantMakeThisActionException;
-import util.GameManager;
-import util.Port;
-import util.Ressources;
+import demeter.PlayerDemeter;
+import util.listChooser.ListChooser;
 
 public class ExchangeRessourcesViaPort implements Action{
 
@@ -18,60 +14,106 @@ public class ExchangeRessourcesViaPort implements Action{
     public ExchangeRessourcesViaPort(GameManager gManager) {
         this.gManager = gManager;
     }
+
+    /**return the list of all the ressources
+     * @return the list of all the ressources
+     */
+    public List<Ressources> getRessources(){
+        List<Ressources> ressources = new ArrayList<>();
+        for(Ressources r : Ressources.values()){
+            ressources.add(r);
+        }
+        return ressources;
+       
+    }
+
+    /**Make the exchange of ressources
+     * @param given the ressources we give
+     * @param wanted the ressources we want
+     * @throws CantMakeThisActionException if the player doesn't have enough ressources
+     */
+    public void makeExchange(Ressources given, Ressources wanted) throws CantMakeThisActionException{
+        PlayerDemeter player = (PlayerDemeter)this.gManager.getCurrentPlayer();
+
+        Map<Ressources, Integer> cost = new HashMap<>();
+        cost.put(given, 2);
+
+        if(!player.hasEnoughMoney(cost)){
+            throw new CantMakeThisActionException("Pas assez de ressources nécessaires pour l'échange.");
+        }
+        player.removeResource(given, 2);
+        player.addRessource(wanted, 1);
+       
+
+    }
+
+
+
+    /**return true if the player has a port
+     * @return true if the player has a port
+     */
+    public boolean hasPort(){
+        for(Building b : this.gManager.getCurrentPlayer().getBuildings()){
+            if(b instanceof Port){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**return the ressources wanted by the player
+     * @param list the listchooser
+     * @return the ressources wanted by the player
+     */
+    public Ressources choosewantedRessources(ListChooser list){
+        int i = 1;
+        System.out.println("Ressources disponibles :");
+        for(Ressources r : Ressources.values()){
+            System.out.println(i + ". "+r);
+            i++;
+        }
+        return list.choose("Quelle ressource voulez-vous obtenir ?", this.getRessources());
+    }
+
+
+    /**return the ressources we give
+     * @param list the listchooser
+     * @return the ressources we give
+     */
+    public Ressources chooseGivenRessources(ListChooser list){
+        Map<Ressources, Integer> resources = this.gManager.getCurrentPlayer().getResources();
+        List<Ressources> availableResources = new ArrayList<>(resources.keySet());
+
+        
+        
+        System.out.println("Ressources du joueur " + this.gManager.getCurrentPlayer().getName() + " : ");
+        for (int j = 0; j < availableResources.size(); j++) {
+            Ressources resource = availableResources.get(j);
+            System.out.println((j + 1) + ". " + resource + " : " + resources.get(resource));
+        }
+        return list.choose("Quelle ressource voulez-vous donner ?", availableResources);
+    }
+
+
+
     /*
      * make the player exchange ressources if he has port else throw CantMakeThisActionException
      * if the player tries to exchange more than he has throw CantMakeThisActionException
      * 
      */
     public void act() throws CantMakeThisActionException{
-        boolean hasPort = false;
-        for (Building b : this.gManager.getCurrentPlayer().getBuildings()){
-            if(b instanceof Port) {
-                hasPort = true;
-                break;
-            }
-        }
-        if (!hasPort){
-            throw new CantMakeThisActionException("you don't have a Port");
-        }
-
-        System.out.println("quelle ressource voulez vous obtenir? ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        @SuppressWarnings("resource")
-        Scanner scanner = new Scanner(System.in);
-        int value = scanner.nextInt() -1;
-        HashMap<Ressources,Integer> ressource = new HashMap<>();
-        ArrayList<Ressources> ressourcesOfGame = new ArrayList<>();
-        ressourcesOfGame.add(Ressources.ORE);
-        ressourcesOfGame.add(Ressources.WHEAT);
-        ressourcesOfGame.add(Ressources.SHEEP);
-        ressourcesOfGame.add(Ressources.WOOD);
-        if(value > 0 && value <4){
-            ressource.put(ressourcesOfGame.get(value), 2);
-        }
-        else{
-            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressoure");
-        }
-        System.out.println("contre quelle ressource voulez vous l'echanger ecrivez 1:pour minerais , 2 pour blé , 3 pour mouton , 4 pour bois");
-        int value2 = scanner.nextInt()-1;
-
-        if(value2 > 0 && value2 <4){
-            if (this.gManager.getCurrentPlayer().hasEnoughMoney(ressource)){
-                this.gManager.getCurrentPlayer().removeResource(ressourcesOfGame.get(value2),2);
-                this.gManager.getCurrentPlayer().addRessource(ressourcesOfGame.get(value),1);
-            }
-            else{
-                throw new CantMakeThisActionException("pas assez de ressources necessaires");
-            }
-
-        }
-        else {
-            throw new CantMakeThisActionException("le nombre choisi ne correspond pas a une ressource");
-        }
-
-
-
         
-    } 
+
+        if(!this.hasPort()){
+            throw new CantMakeThisActionException("Vous n'avez pas de port.");
+        }
+        ListChooser list = this.gManager.getConsoleChoose();
+        Ressources wanted = this.choosewantedRessources(list);
+        Ressources given = this.chooseGivenRessources(list);
+        this.makeExchange(given, wanted);
+        System.out.println("Échange effectué : 2 " + given + " contre 1 " + wanted + ".");
+        
+    }
 
 
     /**

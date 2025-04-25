@@ -3,17 +3,27 @@ package util;
 public class Island {
     private Tiles tile;
     private Building building;
+    private Position position;
 
 
    /**create a tile
     * @param tile the type of this Island
+    * @param position the position of the island
     */
-    public Island(Tiles tile){
+    public Island(Tiles tile,Position position){
         this.tile = tile;
-       
+        this.position = position;
         this.building = null;
     }
 
+
+    /**
+     * provide the position of the island
+     * @return the position on the board of the island
+     */
+    public Position getPosition(){
+        return this.position;
+    }
 
    
 

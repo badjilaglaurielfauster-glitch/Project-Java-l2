@@ -3,6 +3,11 @@ package ares;
 
 
 
+
+import java.util.ArrayList;
+import java.util.Map;
+
+import ares.objective.Objective;
 import util.*;
 
 public class PlayerAres extends Player {
@@ -10,11 +15,13 @@ public class PlayerAres extends Player {
     
     protected int nbWarriors;
     protected boolean bHasSecretWeapon;
+    protected Objective objective;
 
     public PlayerAres(String name, int nbWarriors) {
         super(name);
         this.nbWarriors = nbWarriors;
         this.bHasSecretWeapon = false;
+        this.objective = null;
     }
     
 
@@ -24,11 +31,43 @@ public class PlayerAres extends Player {
     public void addWarrior(int quantity) {
         nbWarriors += quantity;
     }
+
+
+    /**add an objective to the player
+     * @param obj the objective to add
+     */
+    public void setObjective(Objective obj){
+        this.objective = obj;
+    }
+
+
+    
+    /**return the objective of the player
+     * @return the objective of the player
+     */
+    public Objective getObjective(){
+        return this.objective; 
+    }
+
+
+
+    
+    /**return true if the objectif is accomplished
+     * @param gm the game manager to check the objective
+     * @return true if the objective is accomplished, false otherwise
+     */
+    public boolean isObjectiveAccomplished(GameManager gm){
+        if(this.objective != null){
+            return this.objective.isAccomplished(this, gm);
+        }
+        return false;
+    }
     
 
 
     /**add a warrior to the building
-     * @param warr the number of warrior to add
+     * @param pos the position of the building that is getting grand the warrior
+     * @param number the number of warrior to add
      */
     public void addWarriorToBuilding(Position pos, int number){
         for (Building b : buildings) {
@@ -54,13 +93,7 @@ public class PlayerAres extends Player {
         }
     }
 
-    //public int getWarriorEngaged(int armyNumberWanted){
-       
-
-        
-
-    //}
-   
+    
     
     /**return the number of warrior for this player
      * @return the number of warrior for this player
@@ -98,6 +131,45 @@ public class PlayerAres extends Player {
     public void setSecretWeaponValueto(boolean value){
         this.bHasSecretWeapon = value;
     }
+
+    /**return true if the player can go to another island
+     * @param gm the game manager to get access to the board
+     * @return true if the player can go to another island, false otherwise
+     */
+    public boolean canExpandToNewIsland(GameManager gm){
+    
+        Map<Integer, ArrayList<Island>> detectedIslands = gm.getDetectedIslands();
+
+        boolean hasPortOnCurrentIsland = false;
+
+        for(ArrayList<Island> islandGroup : detectedIslands.values()){
+            int playerBuildings = 0;
+            boolean hasPort = false;
+
+            for(Island tile : islandGroup){
+                Building b = tile.getBuilding();
+
+                if(b != null && b.getOwner()== this){
+                    playerBuildings++;
+                    if(b instanceof Port){
+                        hasPort = true;
+                    }
+                }
+            }
+
+            if(playerBuildings > 0){
+                 if(playerBuildings <2){
+                    return false;
+                 }
+
+                    if(hasPort){
+                        hasPortOnCurrentIsland = true;
+                    }
+            }
+        }
+        return hasPortOnCurrentIsland;
+    }
+     
 
    
 

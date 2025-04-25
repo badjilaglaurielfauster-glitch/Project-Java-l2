@@ -5,7 +5,7 @@ import ares.WarriorMinimumException;
 import util.*;
 
 
-public class Army extends Building{
+public class Army extends MilitaryBuilding{
     private int wr;
 
     public Army(int wr) throws WarriorMinimumException{
@@ -24,6 +24,25 @@ public class Army extends Building{
      return this.wr >= 5  ;        
 
     }
+
+    /**
+     * return the number of warrior of this Army
+     * @return the nummber of warriors
+     * 
+     */
+    public int getWarriorNumber(){
+        return this.wr;
+    }
+
+
+    /**
+     * sets the camp value to the wanted value
+     * @param value the wanted value
+     */
+    public void setWarriorValue(int value){
+        this.wr = value;
+    }
+
     
     
     /**add a warrior to this building (special ares)

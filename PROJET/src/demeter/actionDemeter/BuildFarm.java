@@ -1,11 +1,13 @@
 package demeter.actionDemeter;
 import util.*;
+import util.listChooser.ListChooser;
 import demeter.PlayerDemeter;
 import demeter.buildingDemeter.Farm;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
+
 
 
 
@@ -27,9 +29,35 @@ public class BuildFarm implements Action {
         return "Construire une ferme (coût : 1 bois / 1 minerai)";
     }
 
+     /**return the position choosen by the player
+     * @param list the listChooser
+     * @return the list choosen by the player
+     */
+    public Position choosePosition(ListChooser list){
+
+        List<Position> poses = this.gamemanager.getBoard().getPositions();
+
+        if(poses.isEmpty()){
+            return null;
+        }
+        System.out.println("===Choisiseez une position pour la ferme");
+        for(int i=0;i<poses.size();i++){
+            Position test = poses.get(i);
+            System.out.println("[ "+ (i+1)+ ". ("+test.getX()+","+test.getY()+") ]");
+        }
+        String res = "Sélectionnez une position pour la ferme :";
+        Position pos = list.choose(res, poses);
+        
+        return pos;
+    }
+
+
+
+
     @Override
     /**
      * method to verify if the action is possible to do and do the action if it's possible
+     * @throws CantMakeThisActionException if the current player don't have enough ressources 
      */
     public void act() throws CantMakeThisActionException {
 
@@ -39,35 +67,35 @@ public class BuildFarm implements Action {
 
         PlayerDemeter p1 =  (PlayerDemeter)this.gamemanager.getCurrentPlayer();
 
-        if(p1.hasEnoughMoney(cost)){
-            System.out.println("Selectionnez une position dans le plateau");
-            System.out.println("Quel est la coordonnée de X voulu pour votre action ?");
-            @SuppressWarnings("resource")
-            Scanner scanner1 = new Scanner(System.in);
-            int valueX = scanner1.nextInt();
 
-            System.out.println("Quel est la coordonnée de Y voulu pour votre action ?");
-            @SuppressWarnings("resource")
-            Scanner scanner2 = new Scanner(System.in);
-            int valueY = scanner2.nextInt();
-
-            try {
-                Farm farm = new Farm(1);
-                gamemanager.setBuildingAtPosition(farm, valueX, valueY);
-                p1.addBuilding(farm);
-                farm.setOwner(p1);
-                p1.spendRessources(cost);
-            }
-            catch(Exception CantMakeThisActionException){
-                throw new CantMakeThisActionException("Vous ne pouvez pas placer de ferme à cette position");
-            }
+        if(!p1.hasEnoughMoney(cost)){
+            throw new CantMakeThisActionException("Pas assez de ressources pour la construction de la ferme");
         }
 
-        else {
-            throw new CantMakeThisActionException("Vous n'avez pas les ressources nécéssaires pour cette action");
+        ListChooser list =this.gamemanager.getConsoleChoose();
+
+        Position pos = this.choosePosition(list);
+
+        if(pos==null){
+            throw new CantMakeThisActionException ("Aucune possibilité de construction ici la position choisie est invalide");
         }
-        
+
+        try {
+
+            Farm farm = new Farm(1);
+            farm.setOwner(p1);
+            farm.setPosition(pos);
+            this.gamemanager.setBuildingAtPosition(farm, pos.getX(), pos.getY());
+            p1.addBuilding(farm);
+            p1.spendRessources(cost);
+            System.out.println("Ferme construite avec succes");
+        } catch (Exception e) {
+            throw new CantMakeThisActionException("Action annulée");
+        }
+
     }
+
+
 
 
 }

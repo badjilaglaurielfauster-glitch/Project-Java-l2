@@ -56,15 +56,60 @@ Les objectifs ont tous été atteints, cependant, il nous restera à résoudre l
 
 ## Livrable 3
 
+![Texte alternatif](./PROJET/pictures/D5.png) ![Texte alternatif](./PROJET/pictures/D6.png)
+
 ### Atteinte des objectifs
 
+Nous avons atteints tous les objectifs, à savoir, les actions qu'on nous a demandés. Pour cela, nous avons fait une interface Action, où toutes les actions implementent l'interface Action.
+Nous avons du modifier quelques méthodes dans les classes GameManager et Player également. Le Exchange3Ressources est une action qui se trouve dans util car elle est commune au deux modes de jeu, pour le reste des action, celles-ci se trouvent dans les dossier respectif : "actionAres" et "actionDemeter".
+Pour les tests, nous avons fait des classes de test, mais nous avons surtout créé un MainAres et un MainDemeter afin de tester nos actions.
+Nous avons créé une seule Exception afin de ne pas être embetté avec l'interface de la methode act().
+
+
+Dans le Makefile nous avons differente commande pour executer les mains de tests et ceux attendu dans livrable
+Le plus simple restant de faire all pour effectuer toute les commandes mais neanmoins je vous laisse les commandes ci besoin
+Pour executer le main test de Ares : execMainTestares
+Pour executer le main test de Demeter : execMainTestdemeter
+Pour executer le main attendu pour le livrable 3 ares : execmainares
+Pour executer le main attendu pour le livrable 3 demeter : execmaindemeter
+
 ### Difficultés restant à résoudre
+Nous devons revoir nos tests et utiliser le listChooser, à modifier pour le livrable 4 et fin de projet.
+
 
 ## Livrable 4
 
+
+
+
+
 ### Atteinte des objectifs
 
+Nous avons atteint les objectifs c'est a dire finir les deux jeux ares et demeter. Nous avons crée deux jar executables qui prend 3 arguments la longueur la largeur et le nombre de joueur comme indiqué dans le rendu. Cela permet de lancer plus rapidement le jeu.
+
+
+Nous avons ajouté dans le Game Manager un attribut qui associe un identifiant à une liste d'ile (Ici une ile dans notre implementation actuelle represente une tuile).
+Nous avons egalement realise l'algorithme qui detecte les iles sur le plateau.
+
+Des messages clairs dans le terminal guident les joueurs tout au long de la partie pour que meme s'ils ne connaissent pas les regles et le jeu ils ne soient pas perdu.
+
+
+Nous avons dans notre Game manager deux methodes qui permettent respectivement de jouer au jeu ares et demeter. Elles permettent de tester rapidement les mecaniques specifique à chaque variante.
+
+
+Les dernieres regles du jeu Ares ont été ajouté ; notamment la mise en place des objectifs. Ici nous avons choisi de la modeliser comme une interface et nous avons 3 classes pour les 3 objectifs distincts su jeux. Le choix de l'interface repose sur le fait que les objectifs sont drastiquement differents et donc que l'implementation sera trop differente.
+
+
+Nous avons modelises le jeu de telle sorte que les extensions soient possibles que ce soit pour l'ajout de nouvelles actions ou pour de nouveaux objectifs dans le jeu, l'ajout de nouveaux types de batiments etc.
+
+
+
+
+
+
 ### Difficultés restant à résoudre
+
+Toutes les difficultés pour ce livrable ont été atteintes. Le jeu est a present fini et optimal.
 
 # Journal de bord
 
@@ -98,10 +143,7 @@ Nous avons avancé sur notre classe Board, nous avons fini les classes et les te
 ### Difficultés rencontrées
 
 Nous rencontrons encore des difficultés sur le board au niveau de la fonction principale qui gère la création aléatoire du tableau.
-
-### Objectifs pour la semaine
-
-Finir sur la classe board afin de pouvoir continuer sur les règles et le reste du jeux.
+![Texte alternatif](./PROJET/pictures/D3.png)
 
 ## Semaine 3
 
@@ -130,10 +172,7 @@ La réflexion sur les classes Building et sur la vision différentes des 2 mode 
 ### Objectifs pour la semaine
 
 Finir les diagrammes UML et commencer le code, les test et la doc pour la partie Building.
-
-## Semaine 5
-
-### Ce qui a été réalisé
+![Texte alternatif](./PROJET/pictures/D3.png)
 
 Nous avons continuer la conception des buildings avec le choix de faire un héritage d'une classe abstraite. Nous avons également changé la méthode display du board afin d'améliorer visuellement le plateau et de voir les buildings présent sur chaque tuiles.
 
@@ -156,10 +195,7 @@ Nous avons notament modifié le main pour qu'il laisse une trace d'execution plu
 La modelisation des recoltes par batiment a été au debut un probleme majeur mais que nous avons pu regler en fin de seance, ainsi que l'affichage des informations propres aux batiments sur des iles.
 
 ### Objectifs pour la semaine
-Pour la semaine prochaine nous chercherons a afficher sur le terminal les informations des tuiles et batiments qui y soont avec leur informations telles que leur positions et cout d'achat
-
-## Semaine 7
-
+Pour la semaine prochaine nous chercherons a afficher sur le terminal les informations des tui![Texte alternatif](./PROJET/pictures/D3.png)
 ### Ce qui a été réalisé
 
 Nous avons avancé sur les différents port, sur l'affichage au niveau du Board. La documentation et les tests seront bientôt terminé en vu du livrable 2.
@@ -180,10 +216,7 @@ Nous avons ensuite crée deux methodes dans player notamment pour verifier si le
 Nous avons enfin commencé la modelisation des Actions. Pour cela nous avons créer une interface Action avec une methode act et une methode renvoyant le nom de l'action choisie. Nous avons choisi de modeliser l'action comme Interface car nous n'avons pas besoin de beaucoup d'element pour les actions juste de ses deux methodes donc pas de necessité de creer une classe Abstraite. Nous avons ensuite creer differentes classes selon le jeu choisie qui implementes les methodes de l'interface
 
 ### Difficultés rencontrées
-
-L'implementation de la methode principale act selon l'action choisie par le joueur notamment le fait qu'on doit gerer les entrées sur le terminal du joueur autrement dit l'interaction avec le jouer.
-
-### Objectifs pour la semaine
+![Texte alternatif](./PROJET/pictures/D3.png)
 
 Finir la methode principale des actions et pouvoir ensuite gerer la relation player action et plateau. Gerer l'affichage  de tous les elements necessaire et avancer sur le livrable 3
 
@@ -218,15 +251,29 @@ Finir le livrable 3 notamment avec la realisation des differents mains dans les 
 ## Semaine 11
 
 ### Ce qui a été réalisé
+Nous avons fait les digramme UML du livrable 3, nous avons fait les tests et finis les classes et la doc pour le livrable 3.
 
 ### Difficultés rencontrées
 
+La classe AttackNeigthbour nous a posé des problèmes avec les différentes tuiles, etc.
+
 ### Objectifs pour la semaine
+
+Commencer les nouveaux tests, et commencer à mettre en place une bonne synergie entre l'utilisateur et le jeu pour que le jeu soit le plus agréable possible.
+Notamment avec la mise en place de la structure listChooser pour un mode de jeu aleatoire et un mode interactif avec le joueur qui n'auras qu'à choisir parmi plusieurs options ainsi le coté scanner et interaction sera gerer hors des methodes et par consequent plus propement.
 
 ## Semaine 12
 
 ### Ce qui a été réalisé
 
+Nous avons mis a jour le Board pour qu'a la creation des valeurs soit saisie directement depuis le terminal pour avoir ainsi un tableau de taille voulue par l'utilisateur. Nous avons egalement mis en place la stucture ListChooser. Pour cela nous avons deux modes un mode interactif et un mode aleatoire (random), pour le jeu nous avons preféré utiliser le mode interactif pour que le joueur puisse faire ses propres choix. Nous avons egalement modifie les actions des deux jeux pour qu'a la place du scanner une listChooser soit utilisé et ainsi les tests ont pu commencer a etre mis en place avec ses structures (celle en mode aleatoire pour les tests des actions).
+Nous avons egalement modifié le jeux de telle sorte qu'a chaque tour le joueur recolte les ressources sur les iles ou il est present.
+
 ### Difficultés rencontrées
 
+La principale difficulté rencontré était de modifier le board pour un affichage un peu plus clair les couleurs par rapport aux joueurs. 
+
 ### Objectifs pour finaliser le projet
+
+Pour finaliser nous allons tester les derniers points telle que gerer les points des joueurs dans Demeter et la destruction des camps dans Ares.
+Nous allons egalment mettre a jour le fait qu'une ile peut avoir plusieurs Building (2 au max)

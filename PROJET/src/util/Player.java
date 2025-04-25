@@ -12,6 +12,7 @@ public abstract class Player {
     protected List<Building> buildings;
     protected Map<Ressources, Integer> resources;
     protected List<Action> actions;
+    
     /**
      * Constructor for the Player class.
      * Initializes a player with a name, an empty list of buildings, an empty resource map,
@@ -26,6 +27,7 @@ public Player(String name) {
         this.buildings = new ArrayList<>();
         this.resources = new HashMap<>();
         this.actions = new ArrayList<>();
+        
     }  
     /**
      * Returns the name of the player.
@@ -44,6 +46,15 @@ public String getName() {
     public List<Building> getBuildings(){
         return this.buildings;
     }
+
+    /**
+     * Returns the map of resources for the player.
+     *
+     * @return The map of resources as a Map of Ressources and Integer
+     */
+    public Map<Ressources, Integer> getResources() {
+        return this.resources;
+     }
 
 
 
@@ -64,20 +75,6 @@ public void addRessource(Ressources res, int quantity) {
         this.resources.put(res, currentQuantity + quantity);
     }
     
-    /**
-     * Retrieves the amount of a specific resource the player has.
-     *
-     * @param res The resource to check the amount of.
-     * @return The quantity of the resource, or 0 if the player does not have that resource.
-     */
-
-
-public int recolte(Ressources res) {
-        if (this.resources.containsKey(res)) {
-            return this.resources.get(res);
-        }
-        return 0;
-    }
 
         /**
      * Removes a quantity of resources from the player.
@@ -141,6 +138,7 @@ public void addAction(Action action) {
      * by classes that extend Player.
      *
      * @param action The action the player will perform.
+     * @throws CantMakeThisActionException if the player tries to enter a position or a number that does not respect game rules
      */
     public abstract void act(Action action) throws CantMakeThisActionException;
 
@@ -154,7 +152,7 @@ public void addAction(Action action) {
             System.out.println("Aucune ressource disponible.");
             return;
         }
-        System.out.println("Ressources du joueur :");
+        System.out.println("Ressources du joueur " + this.name + " : ");
         for (Map.Entry<Ressources, Integer> entry : this.resources.entrySet()) {
             System.out.println("- " + entry.getKey() + " : " + entry.getValue());
         }}
@@ -164,7 +162,7 @@ public void addAction(Action action) {
         public void displayBuildings(){
             
             for(Building b : this.buildings){
-                System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + b.getPosition().getX() + " " + b.getPosition().getY()));
+                System.out.println((b.getType() + " for "+ b.getOwner().getName() + " est a la position " + "(" +b.getPosition().getX() + " " + b.getPosition().getY()+")"));
         }
     }
 
